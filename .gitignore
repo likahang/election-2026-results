@@ -1,0 +1,5 @@
+previews/
+.DS_Store
+.env
+.env.*
+*.log

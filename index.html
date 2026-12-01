@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>2026九合一選舉 縣市長選舉結果</title>
+  <style>
+    @font-face {
+      font-family: "TASA Orbiter";
+      font-style: normal;
+      font-weight: 600;
+      font-display: swap;
+      src: url("assets/fonts/tasa-orbiter-600-latin.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Noto Sans TC";
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+      src: local("Noto Sans CJK TC"), local("Noto Sans CJK TC Regular"),
+           url("assets/fonts/noto-sans-tc-regular-subset.woff") format("woff");
+    }
+    @font-face {
+      font-family: "Noto Sans TC";
+      font-style: normal;
+      font-weight: 600;
+      font-display: swap;
+      src: local("Noto Sans CJK TC Bold"), local("Noto Sans CJK TC"),
+           url("assets/fonts/noto-sans-tc-bold-subset.woff") format("woff");
+    }
+
+    :root {
+      color-scheme: dark;
+      --ink: #f9fbff;
+      --muted: rgba(249, 251, 255, 0.72);
+      --line: rgba(255, 255, 255, 0.15);
+      --panel: rgba(7, 13, 28, 0.92);
+      --gold: #ffd45a;
+      --dark: #071226;
+      --card-nat-w: 231px;
+      --card-nat-h: 269.828125px;
+      --card-ratio: 231 / 269.828125;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; max-width: 100%; }
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 18% 10%, rgba(34, 118, 255, 0.28), transparent 28%),
+        radial-gradient(circle at 86% 18%, rgba(255, 59, 72, 0.18), transparent 30%),
+        linear-gradient(135deg, #030812 0%, #071226 54%, #0b1220 100%);
+      color: var(--ink);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      font-weight: 500;
+    }
+    img { max-width: 100%; height: auto; }
+    button, select { font: inherit; color: inherit; }
+    a { color: var(--gold); }
+
+    .skip {
+      position: absolute;
+      left: 12px;
+      top: -40px;
+      z-index: 20;
+      padding: 8px 12px;
+      background: #111;
+      color: #fff;
+      border-radius: 6px;
+    }
+    .skip:focus { top: 12px; }
+
+    .page {
+      width: min(1280px, 100%);
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+    @media (min-width: 768px) {
+      .page { padding: 28px 24px 64px; }
+    }
+    @media (min-width: 1440px) {
+      .page { width: min(1360px, 100%); padding: 32px 32px 72px; }
+    }
+
+    .site-header {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .site-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    .site-nav a {
+      display: inline-flex; align-items: center;
+      padding: 7px 14px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.05);
+      color: var(--ink); text-decoration: none;
+      font-size: 14px; font-weight: 600;
+    }
+    .site-nav a[aria-current="page"] {
+      background: #f9fbff; color: #071226; border-color: #f9fbff;
+    }
+    .site-nav a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .kicker {
+      margin: 0;
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+    }
+    .site-header h1 {
+      margin: 0;
+      font-size: clamp(26px, 5vw, 42px);
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: 0.02em;
+    }
+    .site-header h1 .title-rest { margin-left: 0.35em; }
+    @media (max-width: 560px) {
+      .site-header h1 .title-rest { display: block; margin-left: 0; }
+    }
+    .source-line .snap { white-space: nowrap; }
+    @media (max-width: 560px) {
+      .source-line .dot { display: none; }
+      .source-line .snap { display: block; }
+    }
+    .source-line {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .source-line strong { color: var(--ink); font-weight: 600; }
+
+    .tally {
+      display: grid;
+      gap: 14px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(7, 13, 28, 0.72);
+      margin-bottom: 16px;
+    }
+    .tally-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: baseline;
+    }
+    .tally-head h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .tally-head p { margin: 0; color: var(--muted); font-size: 13px; }
+    .tally-seats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (min-width: 700px) {
+      .tally-seats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .seat {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-top: 3px solid var(--seat-color);
+    }
+    .seat .label { font-size: 13px; color: var(--muted); }
+    .seat .count {
+      font-family: "TASA Orbiter", "Noto Sans TC", sans-serif;
+      font-weight: 600;
+      font-size: 32px;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    .seat .count span { font-size: 14px; margin-left: 4px; color: var(--muted); font-family: "Noto Sans TC", sans-serif; font-weight: 500; }
+    .seat-blocks {
+      display: grid;
+      grid-template-columns: repeat(22, minmax(0, 1fr));
+      gap: 3px;
+      min-height: 12px;
+    }
+    .seat-blocks span {
+      display: block;
+      height: 12px;
+      border-radius: 2px;
+      background: var(--seat-color, #9aa4b2);
+    }
+
+    .close-box {
+      padding: 14px 16px;
+      border: 1px solid rgba(255, 212, 90, 0.35);
+      border-radius: 16px;
+      background: rgba(255, 212, 90, 0.06);
+      margin-bottom: 16px;
+    }
+    .close-box h2 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .close-list {
+      display: grid;
+      gap: 8px;
+    }
+    @media (min-width: 768px) {
+      .close-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1100px) {
+      .close-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .close-item {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      background: rgba(0,0,0,0.25);
+      cursor: pointer;
+    }
+    .close-item:hover, .close-item:focus-visible {
+      border-color: var(--gold);
+      outline: none;
+    }
+    .close-item .c-name { display: block; font-weight: 600; }
+    .close-item .c-meta { display: block; margin-top: 4px; color: var(--muted); font-size: 13px; line-height: 1.45; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 12px;
+      align-items: center;
+      margin: 0 0 16px;
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .filters .legend {
+      margin-right: 2px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .chip {
+      appearance: none;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.05);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      line-height: 1.2;
+    }
+    .chip[aria-pressed="true"] {
+      background: #f9fbff;
+      color: #071226;
+      border-color: #f9fbff;
+    }
+    .chip:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .toggle-wrap, .sort-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sort-wrap label { color: var(--muted); font-size: 13px; }
+    .sort-wrap select {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+    }
+    .result-count {
+      margin-left: auto;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .region-block { margin: 0 0 22px; }
+    .region-block h2 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .cities-grid {
+      display: grid;
+      gap: 14px 12px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    @media (min-width: 600px) {
+      .cities-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (min-width: 800px) {
+      .cities-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1100px) {
+      .cities-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    }
+
+    .empty {
+      margin: 24px 0;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .card-slot {
+      display: block;
+      width: 100%;
+      aspect-ratio: var(--card-ratio);
+      position: relative;
+      container-type: inline-size;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+    .card-slot:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .city-card {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: var(--card-nat-w);
+      height: var(--card-nat-h);
+      min-width: var(--card-nat-w);
+      min-height: var(--card-nat-h);
+      max-width: var(--card-nat-w);
+      max-height: var(--card-nat-h);
+      padding: 0;
+      border: 1px solid color-mix(in srgb, var(--lead-color) 68%, #2de4f4);
+      border-radius: 8px;
+      background: var(--card-bg, #0d1525);
+      overflow: hidden;
+      transform-origin: top left;
+      transform: scale(calc(100cqi / 231));
+    }
+
+    .city-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      right: 0;
+      height: 37px;
+      background: var(--lead-color, #114fff);
+    }
+
+    .city-topline {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .city-name {
+      position: absolute;
+      right: 5px;
+      top: 6px;
+      color: var(--header-text, #ffffff);
+      font-size: 26px;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-weight: 600;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .elected-mark {
+      position: absolute;
+      right: 8px;
+      top: 43px;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      pointer-events: none;
+    }
+    .elected-mark .seal {
+      padding: 2px 6px;
+      background: #ffde43;
+      color: #1b1430;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.15;
+      border-radius: 3px;
+      letter-spacing: 0.08em;
+    }
+    .elected-mark .share {
+      color: var(--rate-color, #ffde43);
+      font-size: 17px;
+      font-family: "TASA Orbiter", "Noto Sans TC", sans-serif;
+      font-weight: 600;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .leader-line { position: absolute; inset: 0; display: block; }
+    .leader-avatar {
+      position: absolute;
+      z-index: 2;
+      left: -16px;
+      top: var(--portrait-top, -12px);
+      width: 238px;
+      height: 297.5px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      border-radius: 0;
+      background: none;
+      box-shadow: none;
+      overflow: visible;
+    }
+    .leader-avatar img {
+      grid-area: 1 / 1;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center top;
+      display: block;
+      border-radius: 0;
+      filter: var(--portrait-outline-filter, url("#portraitOutline-blue"));
+    }
+    .portrait-art {
+      grid-area: 1 / 1;
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+    .leader-info { position: absolute; z-index: 3; inset: 0; }
+    .leader-info::before {
+      content: "";
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(0deg, var(--card-bg, #0d1525) 0%, color-mix(in srgb, var(--card-bg, #0d1525) 94%, transparent) 21%, color-mix(in srgb, var(--card-bg, #0d1525) 45%, transparent) 37%, transparent 50%);
+    }
+    .leader-name-row {
+      position: absolute;
+      z-index: 3;
+      left: 5px;
+      top: 39px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+    }
+    .leader-name {
+      color: var(--ink);
+      max-height: 133px;
+      font-size: var(--candidate-name-size, 32px);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-weight: 500;
+      line-height: 1;
+      overflow: hidden;
+      writing-mode: vertical-rl;
+      white-space: nowrap;
+    }
+    .city-party {
+      position: absolute;
+      z-index: 1;
+      right: 7px;
+      top: 80px;
+      width: 80px;
+      height: 80px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: none;
+      pointer-events: none;
+    }
+    .city-party img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .leader-votes {
+      position: absolute;
+      left: 10px;
+      right: 7px;
+      bottom: 35px;
+      margin: 0;
+      color: var(--vote-color, #00d8ff);
+      font-size: var(--leader-vote-size, 54px);
+      font-family: "TASA Orbiter", "TASA Orbiter SemiBold", "Noto Sans TC", sans-serif;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: 0;
+      display: flex;
+      justify-content: flex-end;
+      text-align: right;
+      text-shadow: 0 4px 0 rgba(0, 0, 0, 0.34);
+      white-space: nowrap;
+      z-index: 4;
+      font-variant-numeric: tabular-nums;
+    }
+    .leader-vote-value {
+      display: block;
+      flex: 0 0 auto;
+      transform: scaleX(var(--vote-width-scale, 1));
+      transform-origin: right center;
+    }
+    .vote-share-label {
+      position: absolute;
+      right: 0;
+      bottom: 100%;
+      color: var(--vote-color, #00d8ff);
+      font-size: 16px;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-weight: 500;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .leader-runner {
+      position: absolute;
+      z-index: 4;
+      right: 7px;
+      bottom: 4px;
+      display: flex;
+      align-items: baseline;
+      justify-content: flex-end;
+      gap: 2px;
+      max-width: calc(100% - 12px);
+      color: var(--runner-color, #cdcdcd);
+      font-family: "TASA Orbiter", "Noto Sans TC", sans-serif;
+      font-size: var(--runner-vote-size, 27px);
+      font-weight: 600;
+      line-height: 1;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .runner-name {
+      padding: 0 2px;
+      color: #07132c;
+      background: var(--runner-color, #cdcdcd);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 20px;
+      font-weight: 500;
+      line-height: 1.15;
+    }
+    .runner-vote-value { font-variant-numeric: tabular-nums; }
+
+    dialog {
+      width: min(640px, 100%);
+      max-height: min(90dvh, 900px);
+      margin: auto;
+      padding: 0;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 18px;
+      background: #0c1528;
+      color: var(--ink);
+      box-shadow: 0 24px 80px rgba(0,0,0,0.55);
+    }
+    dialog::backdrop { background: rgba(0,0,0,0.72); }
+    .dialog-inner { padding: 20px 18px 18px; }
+    .dialog-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 14px;
+    }
+    .dialog-head h2 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .dialog-sub { margin: 6px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+    .dialog-close {
+      flex: 0 0 auto;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.06);
+      cursor: pointer;
+      font-size: 22px;
+      line-height: 1;
+    }
+    .dialog-close:focus-visible { outline: 2px solid var(--gold); }
+    .margin-note {
+      margin: 0 0 14px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.05);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .cand-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .cand-row {
+      display: grid;
+      grid-template-columns: 52px minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(0,0,0,0.28);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .cand-row.is-winner {
+      border-color: color-mix(in srgb, var(--row-color) 70%, white 12%);
+      background: color-mix(in srgb, var(--row-color) 16%, rgba(0,0,0,0.28));
+    }
+    .cand-photo {
+      width: 52px;
+      height: 64px;
+      overflow: hidden;
+    }
+    .cand-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center top;
+      filter: var(--row-outline, none);
+    }
+    .cand-main { min-width: 0; }
+    .cand-name { font-size: 18px; font-weight: 600; }
+    .cand-party { margin-top: 2px; font-size: 13px; color: var(--muted); }
+    .cand-win {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 6px;
+      border-radius: 3px;
+      background: #ffde43;
+      color: #1b1430;
+      font-size: 12px;
+      font-weight: 600;
+      vertical-align: 2px;
+    }
+    .cand-votes { text-align: right; }
+    .cand-votes .n {
+      font-family: "TASA Orbiter", "Noto Sans TC", sans-serif;
+      font-weight: 600;
+      font-size: 22px;
+      font-variant-numeric: tabular-nums;
+      color: var(--row-vote, var(--ink));
+    }
+    .cand-votes .p { display: block; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+    .bar {
+      grid-column: 1 / -1;
+      height: 6px;
+      border-radius: 99px;
+      background: rgba(255,255,255,0.08);
+      overflow: hidden;
+    }
+    .bar > span { display: block; height: 100%; background: var(--row-color); border-radius: inherit; }
+
+    .site-footer {
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+      overflow-wrap: anywhere;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#results">跳到選舉結果</a>
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none">
+    <defs>
+      <filter id="portraitOutline-blue" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+        <feMorphology in="SourceAlpha" operator="dilate" radius="2" result="expanded"/>
+        <feComposite in="expanded" in2="SourceAlpha" operator="out" result="outerEdge"/>
+        <feFlood flood-color="#114fff" result="outlineColor"/>
+        <feComposite in="outlineColor" in2="outerEdge" operator="in" result="outline"/>
+        <feMerge><feMergeNode in="outline"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <filter id="portraitOutline-green" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+        <feMorphology in="SourceAlpha" operator="dilate" radius="2" result="expanded"/>
+        <feComposite in="expanded" in2="SourceAlpha" operator="out" result="outerEdge"/>
+        <feFlood flood-color="#30ff48" result="outlineColor"/>
+        <feComposite in="outlineColor" in2="outerEdge" operator="in" result="outline"/>
+        <feMerge><feMergeNode in="outline"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <filter id="portraitOutline-white" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+        <feMorphology in="SourceAlpha" operator="dilate" radius="2" result="expanded"/>
+        <feComposite in="expanded" in2="SourceAlpha" operator="out" result="outerEdge"/>
+        <feFlood flood-color="#6ffdff" result="outlineColor"/>
+        <feComposite in="outlineColor" in2="outerEdge" operator="in" result="outline"/>
+        <feMerge><feMergeNode in="outline"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <filter id="portraitOutline-other" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+        <feMorphology in="SourceAlpha" operator="dilate" radius="2" result="expanded"/>
+        <feComposite in="expanded" in2="SourceAlpha" operator="out" result="outerEdge"/>
+        <feFlood flood-color="#454545" result="outlineColor"/>
+        <feComposite in="outlineColor" in2="outerEdge" operator="in" result="outline"/>
+        <feMerge><feMergeNode in="outline"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="page">
+    <header class="site-header">
+      <p class="kicker">開票結束 · 縣市長</p>
+      <nav class="site-nav" aria-label="結果頁面">
+        <a href="index.html" aria-current="page">縣市結果</a>
+        <a href="map.html">政黨版圖</a>
+      </nav>
+      <h1>2026九合一選舉<span class="title-rest">縣市長選舉結果</span></h1>
+      <p class="source-line">
+        <strong>票數來源：中選會</strong>
+        <span id="snapshotTime"></span>
+      </p>
+    </header>
+
+    <section class="tally" aria-labelledby="tallyTitle">
+      <div class="tally-head">
+        <h2 id="tallyTitle">政黨席次</h2>
+        <p>22 席縣市長，依各縣市得票最高者計算</p>
+      </div>
+      <div class="tally-seats" id="tallySeats"></div>
+      <div class="seat-blocks" id="seatBlocks" aria-hidden="true"></div>
+    </section>
+
+    <section class="close-box" aria-labelledby="closeTitle">
+      <h2 id="closeTitle">膠著選區（差距未滿 3%）</h2>
+      <div class="close-list" id="closeList"></div>
+    </section>
+
+    <div class="toolbar">
+      <div class="filters" role="group" aria-label="依政黨篩選">
+        <span class="legend">政黨</span>
+        <button type="button" class="chip" data-party="all" aria-pressed="true">全部</button>
+        <button type="button" class="chip" data-party="blue" aria-pressed="false">國民黨</button>
+        <button type="button" class="chip" data-party="green" aria-pressed="false">民進黨</button>
+        <button type="button" class="chip" data-party="white" aria-pressed="false">民眾黨</button>
+        <button type="button" class="chip" data-party="other" aria-pressed="false">無黨籍</button>
+        <button type="button" class="chip" data-party="close" aria-pressed="false">膠著選區</button>
+      </div>
+      <div class="toggle-wrap">
+        <button type="button" class="chip" id="regionToggle" aria-pressed="false">北／中／南／東／離島 分組</button>
+      </div>
+      <div class="sort-wrap">
+        <label for="sortBy">排序</label>
+        <select id="sortBy">
+          <option value="official">縣市順序</option>
+          <option value="margin">差距由小到大</option>
+          <option value="share">當選人得票率</option>
+        </select>
+      </div>
+      <div class="result-count" id="resultCount"></div>
+    </div>
+
+    <main id="results"></main>
+
+    <footer class="site-footer" id="siteFooter"></footer>
+  </div>
+
+  <dialog id="detailDialog" aria-labelledby="dialogTitle">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <div>
+          <h2 id="dialogTitle"></h2>
+          <p class="dialog-sub" id="dialogSub"></p>
+        </div>
+        <button type="button" class="dialog-close" id="dialogClose" aria-label="關閉">×</button>
+      </div>
+      <p class="margin-note" id="dialogMargin"></p>
+      <ul class="cand-list" id="dialogCands"></ul>
+    </div>
+  </dialog>
+
+  <script type="application/json" id="election-data">{"title":"2026九合一選舉 縣市長選舉結果","election":"2026 九合一 縣市長","source":"中央選舉委員會 vote.cec.gov.tw","source_note":"票數來源：中選會","fetched_from":"https://election-2026-live-stream.onrender.com/api/live","updated_at":"2026-12-01T10:37:46+08:00","cec_updated":null,"timezone":"Asia/Taipei","stale":false,"counties_count":22,"all_complete":true,"tally":{"國民黨":11,"民進黨":10,"民眾黨":0,"無黨籍":1},"regions":{"北部":["臺北市","新北市","基隆市","桃園市","新竹市","新竹縣","宜蘭縣"],"中部":["苗栗縣","臺中市","彰化縣","南投縣","雲林縣"],"南部":["嘉義市","嘉義縣","臺南市","高雄市","屏東縣"],"東部":["花蓮縣","臺東縣"],"離島":["澎湖縣","金門縣","連江縣"]},"close_races":[{"code":"10009","county":"雲林縣","leader":"劉建國","leader_party_short":"民進黨","runner":"張嘉郡","runner_party_short":"國民黨","margin":173,"margin_pct":0.05},{"code":"10015","county":"花蓮縣","leader":"游淑貞","leader_party_short":"國民黨","runner":"張峻","runner_party_short":"無黨籍","margin":357,"margin_pct":0.21},{"code":"66000","county":"臺中市","leader":"何欣純","leader_party_short":"民進黨","runner":"江啟臣","runner_party_short":"國民黨","margin":35079,"margin_pct":2.29},{"code":"65000","county":"新北市","leader":"李四川","leader_party_short":"國民黨","runner":"蘇巧慧","runner_party_short":"民進黨","margin":64925,"margin_pct":2.96}],"notes":["API 回傳的 elected 欄位對所有候選人皆為 true，屬資料標記錯誤，並非全部當選。本頁當選者依各縣市開票率 100%，且得票最高者認定。","API 的 cec_updated 欄位為 null，資料快照時間使用 updated_at。","頁面不顯示已送投票所數。","舊直播頁檔案中沒有 2022 年對照資料，本頁未列入相對 2022 翻盤比較。"],"portraits":{"何欣純":{"file":"assets/portraits/何欣純.webp","top":-12.52},"劉建國":{"file":"assets/portraits/劉建國.webp","top":-10.18},"吳品叡":{"file":"assets/portraits/吳品叡.webp","top":-12.52},"吳宗憲":{"file":"assets/portraits/吳宗憲.webp","top":-16.33},"吳淑瑾":{"file":"assets/portraits/吳淑瑾.webp","top":-14.21},"吳秀華":{"file":"assets/portraits/吳秀華.webp","top":-11.88},"周春米":{"file":"assets/portraits/周春米.webp","top":-19.73},"張啓楷":{"file":"assets/portraits/張啓楷.webp","top":-8.48},"張善政":{"file":"assets/portraits/張善政.webp","top":-7.85},"張嘉郡":{"file":"assets/portraits/張嘉郡.webp","top":-9.76},"徐欣瑩":{"file":"assets/portraits/徐欣瑩.webp","top":-12.3},"曹爾元":{"file":"assets/portraits/曹爾元.webp","top":-12.09},"李四川":{"file":"assets/portraits/李四川.webp","top":-14.21},"李文良":{"file":"assets/portraits/李文良.webp","top":-12.73},"林國漳":{"file":"assets/portraits/林國漳.webp","top":-15.91},"柯志恩":{"file":"assets/portraits/柯志恩.webp","top":-12.09},"江啓臣":{"file":"assets/portraits/江啓臣.webp","top":-11.88},"沈伯洋":{"file":"assets/portraits/沈伯洋.webp","top":-12.3},"游淑貞":{"file":"assets/portraits/游淑貞.webp","top":-11.24},"温世政":{"file":"assets/portraits/温世政.webp","top":-11.67},"王忠銘":{"file":"assets/portraits/王忠銘.webp","top":-12.09},"王美惠":{"file":"assets/portraits/王美惠.webp","top":-14.42},"童子瑋":{"file":"assets/portraits/童子瑋.webp","top":-10.82},"莊競程":{"file":"assets/portraits/莊競程.webp","top":-10.18},"蔡易餘":{"file":"assets/portraits/蔡易餘.webp","top":-20.36},"蔣萬安":{"file":"assets/portraits/蔣萬安.webp","top":-11.88},"蘇巧慧":{"file":"assets/portraits/蘇巧慧.webp","top":-12.09},"蘇清泉":{"file":"assets/portraits/蘇清泉.webp","top":-12.3},"許淑華":{"file":"assets/portraits/許淑華.webp","top":-8.27},"謝國樑":{"file":"assets/portraits/謝國樑.webp","top":-13.36},"謝龍介":{"file":"assets/portraits/謝龍介.webp","top":-10.61},"賴瑞隆":{"file":"assets/portraits/賴瑞隆.webp","top":-13.58},"邱建富":{"file":"assets/portraits/邱建富.webp","top":-11.03},"鄭朝方":{"file":"assets/portraits/鄭朝方.webp","top":-12.94},"鍾東錦":{"file":"assets/portraits/鍾東錦.webp","top":-10.61},"陳亭妃":{"file":"assets/portraits/陳亭妃.webp","top":-8.7},"陳品安":{"file":"assets/portraits/陳品安.webp","top":-12.94},"陳振中":{"file":"assets/portraits/陳振中.webp","top":-14.42},"陳玉珍":{"file":"assets/portraits/陳玉珍.webp","top":-18.03},"陳瑩":{"file":"assets/portraits/陳瑩.webp","top":-13.15},"陳素月":{"file":"assets/portraits/陳素月.webp","top":-6.79},"高虹安":{"file":"assets/portraits/高虹安.webp","top":-5.52},"魏嘉賢":{"file":"assets/portraits/魏嘉賢.webp","top":-12.52},"魏平政":{"file":"assets/portraits/魏平政.webp","top":-10.61},"黃世杰":{"file":"assets/portraits/黃世杰.webp","top":-10.18}},"logos":{"blue":"assets/logos/blue.webp","green":"assets/logos/green.webp","white":"assets/logos/white.webp","other":"assets/logos/other.webp"},"silhouettes":{"male":{"file":"assets/silhouettes/male.webp","top":-12.09},"female":{"file":"assets/silhouettes/female.webp","top":-12.3}},"counties":[{"code":"63000","county":"臺北市","type":"直轄市長","region":"北部","progress_pct":100.0,"total_votes":1454408,"winner":"蔣萬安","winner_party":"中國國民黨","winner_party_short":"國民黨","winner_camp":"blue","margin":116726,"margin_pct":8.03,"close":false,"candidates":[{"no":5,"name":"蔣萬安","gender":"男","party":"中國國民黨","party_short":"國民黨","camp":"blue","votes":781312,"vote_pct":53.72,"rank":1,"portrait":{"file":"assets/portraits/蔣萬安.webp","top":-11.88,"kind":"provided"}},{"no":3,"name":"沈伯洋","gender":"男","party":"民主進步黨","party_short":"民進黨","camp":"green","votes":664586,"vote_pct":45.69,"rank":2,"portrait":{"file":"assets/portraits/沈伯洋.webp","top":-12.3,"kind":"provided"}},{"no":6,"name":"唐新民","gender":"男","party":"三勢團結促進聯盟","party_short":"三勢聯盟","camp":"other","votes":2911,"vote_pct":0.2,"rank":3,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}},{"no":1,"name":"郭璽","gender":"男","party":"台灣麻將最大黨","party_short":"麻將黨","camp":"other","votes":2547,"vote_pct":0.18,"rank":4,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}},{"no":4,"name":"蕭文乾","gender":"男","party":"臺灣SoR無法黨","party_short":"SoR無法黨","camp":"other","votes":2017,"vote_pct":0.14,"rank":5,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}},{"no":2,"name":"林志成","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":1035,"vote_pct":0.07,"rank":6,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}}],"source_url":"https://vote.cec.gov.tw/2026-local/zh-TW/TC/63000000000000000.html"},{"code":"65000","county":"新北市","type":"直轄市長","region":"北部","progress_pct":100.0,"total_votes":2188018,"winner":"李四川","winner_party":"中國國民黨","winner_party_short":"國民黨","winner_camp":"blue","margin":64925,"margin_pct":2.96,"close":true,"candidates":[{"no":3,"name":"李四川","gender":"男","party":"中國國民黨","party_short":"國民黨","camp":"blue","votes":1120555,"vote_pct":51.21,"rank":1,"portrait":{"file":"assets/portraits/李四川.webp","top":-14.21,"kind":"provided"}},{"no":1,"name":"蘇巧慧","gender":"女","party":"民主進步黨","party_short":"民進黨","camp":"green","votes":1055630,"vote_pct":48.25,"rank":2,"portrait":{"file":"assets/portraits/蘇巧慧.webp","top":-12.09,"kind":"provided"}},{"no":2,"name":"蘇輝湟","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":11833,"vote_pct":0.54,"rank":3,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}}],"source_url":"https://vote.cec.gov.tw/2026-local/zh-TW/TC/65000000000000000.html"},{"code":"68000","county":"桃園市","type":"直轄市長","region":"北部","progress_pct":100.0,"total_votes":1162951,"winner":"張善政","winner_party":"中國國民黨","winner_party_short":"國民黨","winner_camp":"blue","margin":132045,"margin_pct":11.36,"close":false,"candidates":[{"no":2,"name":"張善政","gender":"男","party":"中國國民黨","party_short":"國民黨","camp":"blue","votes":647498,"vote_pct":55.68,"rank":1,"portrait":{"file":"assets/portraits/張善政.webp","top":-7.85,"kind":"provided"}},{"no":1,"name":"黃世杰","gender":"男","party":"民主進步黨","party_short":"民進黨","camp":"green","votes":515453,"vote_pct":44.32,"rank":2,"portrait":{"file":"assets/portraits/黃世杰.webp","top":-10.18,"kind":"provided"}}],"source_url":"https://vote.cec.gov.tw/2026-local/zh-TW/TC/68000000000000000.html"},{"code":"66000","county":"臺中市","type":"直轄市長","region":"中部","progress_pct":100.0,"total_votes":1531654,"winner":"何欣純","winner_party":"民主進步黨","winner_party_short":"民進黨","winner_camp":"green","margin":35079,"margin_pct":2.29,"close":true,"candidates":[{"no":1,"name":"何欣純","gender":"女","party":"民主進步黨","party_short":"民進黨","camp":"green","votes":776310,"vote_pct":50.68,"rank":1,"portrait":{"file":"assets/portraits/何欣純.webp","top":-12.52,"kind":"provided"}},{"no":3,"name":"江啟臣","gender":"男","party":"中國國民黨","party_short":"國民黨","camp":"blue","votes":741231,"vote_pct":48.39,"rank":2,"portrait":{"file":"assets/portraits/江啓臣.webp","top":-11.88,"kind":"provided"}},{"no":2,"name":"洪麗華","gender":"女","party":"司法正義黨","party_short":"司法正義黨","camp":"other","votes":14113,"vote_pct":0.92,"rank":3,"portrait":{"file":"assets/silhouettes/female.webp","top":-12.3,"kind":"silhouette"}}],"source_url":"https://vote.cec.gov.tw/2026-local/zh-TW/TC/66000000000000000.html"},{"code":"67000","county":"臺南市","type":"直轄市長","region":"南部","progress_pct":100.0,"total_votes":993441,"winner":"陳亭妃","winner_party":"民主進步黨","winner_party_short":"民進黨","winner_camp":"green","margin":77321,"margin_pct":7.79,"close":false,"candidates":[{"no":3,"name":"陳亭妃","gender":"女","party":"民主進步黨","party_short":"民進黨","camp":"green","votes":521419,"vote_pct":52.49,"rank":1,"portrait":{"file":"assets/portraits/陳亭妃.webp","top":-8.7,"kind":"provided"}},{"no":2,"name":"謝龍介","gender":"男","party":"中國國民黨","party_short":"國民黨","camp":"blue","votes":444098,"vote_pct":44.7,"rank":2,"portrait":{"file":"assets/portraits/謝龍介.webp","top":-10.61,"kind":"provided"}},{"no":4,"name":"葉人文","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":22664,"vote_pct":2.28,"rank":3,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}},{"no":1,"name":"蕭燐洪","gender":"男","party":"臺灣SoR無法黨","party_short":"SoR無法黨","camp":"other","votes":5260,"vote_pct":0.53,"rank":4,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}}],"source_url":"https://vote.cec.gov.tw/2026-local/zh-TW/TC/67000000000000000.html"},{"code":"64000","county":"高雄市","type":"直轄市長","region":"南部","progress_pct":100.0,"total_votes":1464871,"winner":"賴瑞隆","winner_party":"民主進步黨","winner_party_short":"民進黨","winner_camp":"green","margin":104154,"margin_pct":7.11,"close":false,"candidates":[{"no":5,"name":"賴瑞隆","gender":"男","party":"民主進步黨","party_short":"民進黨","camp":"green","votes":774882,"vote_pct":52.9,"rank":1,"portrait":{"file":"assets/portraits/賴瑞隆.webp","top":-13.58,"kind":"provided"}},{"no":3,"name":"柯志恩","gender":"女","party":"中國國民黨","party_short":"國民黨","camp":"blue","votes":670728,"vote_pct":45.79,"rank":2,"portrait":{"file":"assets/portraits/柯志恩.webp","top":-12.09,"kind":"provided"}},{"no":1,"name":"張靜","gender":"男","party":"司法改革黨","party_short":"司法改革黨","camp":"other","votes":7245,"vote_pct":0.49,"rank":3,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}},{"no":4,"name":"洪方隆","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":6452,"vote_pct":0.44,"rank":4,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}},{"no":2,"name":"王肇民","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":5564,"vote_pct":0.38,"rank":5,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}}],"source_url":"https://vote.cec.gov.tw/2026-local/zh-TW/TC/64000000000000000.html"},{"code":"10004","county":"新竹縣","type":"縣長","region":"北部","progress_pct":100.0,"total_votes":304057,"winner":"鄭朝方","winner_party":"民主進步黨","winner_party_short":"民進黨","winner_camp":"green","margin":51599,"margin_pct":16.97,"close":false,"candidates":[{"no":1,"name":"鄭朝方","gender":"男","party":"民主進步黨","party_short":"民進黨","camp":"green","votes":174384,"vote_pct":57.35,"rank":1,"portrait":{"file":"assets/portraits/鄭朝方.webp","top":-12.94,"kind":"provided"}},{"no":2,"name":"徐欣瑩","gender":"女","party":"中國國民黨","party_short":"國民黨","camp":"blue","votes":122785,"vote_pct":40.38,"rank":2,"portrait":{"file":"assets/portraits/徐欣瑩.webp","top":-12.3,"kind":"provided"}},{"no":3,"name":"朱定瑀","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":6888,"vote_pct":2.27,"rank":3,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}}],"source_url":"https://vote.cec.gov.tw/2026-local/zh-TW/TC/10004000000000000.html"},{"code":"10005","county":"苗栗縣","type":"縣長","region":"中部","progress_pct":100.0,"total_votes":284378,"winner":"鍾東錦","winner_party":"中國國民黨","winner_party_short":"國民黨","winner_camp":"blue","margin":69456,"margin_pct":24.42,"close":false,"candidates":[{"no":2,"name":"鍾東錦","gender":"男","party":"中國國民黨","party_short":"國民黨","camp":"blue","votes":176917,"vote_pct":62.21,"rank":1,"portrait":{"file":"assets/portraits/鍾東錦.webp","top":-10.61,"kind":"provided"}},{"no":1,"name":"陳品安","gender":"女","party":"民主進步黨","party_short":"民進黨","camp":"green","votes":107461,"vote_pct":37.79,"rank":2,"portrait":{"file":"assets/portraits/陳品安.webp","top":-12.94,"kind":"provided"}}],"source_url":"https://vote.cec.gov.tw/2026-local/zh-TW/TC/10005000000000000.html"},{"code":"10007","county":"彰化縣","type":"縣長","region":"中部","progress_pct":100.0,"total_votes":650833,"winner":"陳素月","winner_party":"民主進步黨","winner_party_short":"民進黨","winner_camp":"green","margin":35443,"margin_pct":5.45,"close":false,"candidates":[{"no":1,"name":"陳素月","gender":"女","party":"民主進步黨","party_short":"民進黨","camp":"green","votes":300929,"vote_pct":46.24,"rank":1,"portrait":{"file":"assets/portraits/陳素月.webp","top":-6.79,"kind":"provided"}},{"no":2,"name":"魏平政","gender":"男","party":"中國國民黨","party_short":"國民黨","camp":"blue","votes":265486,"vote_pct":40.79,"rank":2,"portrait":{"file":"assets/portraits/魏平政.webp","top":-10.61,"kind":"provided"}},{"no":3,"name":"邱建富","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":75633,"vote_pct":11.62,"rank":3,"portrait":{"file":"assets/portraits/邱建富.webp","top":-11.03,"kind":"provided"}},{"no":4,"name":"陳重嘉","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":8785,"vote_pct":1.35,"rank":4,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}}],"source_url":"https://vote.cec.gov.tw/2026-local/zh-TW/TC/10007000000000000.html"},{"code":"10008","county":"南投縣","type":"縣長","region":"中部","progress_pct":100.0,"total_votes":271863,"winner":"許淑華","winner_party":"中國國民黨","winner_party_short":"國民黨","winner_camp":"blue","margin":67947,"margin_pct":25.0,"close":false,"candidates":[{"no":1,"name":"許淑華","gender":"女","party":"中國國民黨","party_short":"國民黨","camp":"blue","votes":169905,"vote_pct":62.5,"rank":1,"portrait":{"file":"assets/portraits/許淑華.webp","top":-8.27,"kind":"provided"}},{"no":2,"name":"温世政","gender":"男","party":"民主進步黨","party_short":"民進黨","camp":"green","votes":101958,"vote_pct":37.5,"rank":2,"portrait":{"file":"assets/portraits/温世政.webp","top":-11.67,"kind":"provided"}}],"source_url":"https://vote.cec.gov.tw/2026-local/zh-TW/TC/10008000000000000.html"},{"code":"10009","county":"雲林縣","type":"縣長","region":"中部","progress_pct":100.0,"total_votes":362473,"winner":"劉建國","winner_party":"民主進步黨","winner_party_short":"民進黨","winner_camp":"green","margin":173,"margin_pct":0.05,"close":true,"candidates":[{"no":3,"name":"劉建國","gender":"男","party":"民主進步黨","party_short":"民進黨","camp":"green","votes":178357,"vote_pct":49.21,"rank":1,"portrait":{"file":"assets/portraits/劉建國.webp","top":-10.18,"kind":"provided"}},{"no":2,"name":"張嘉郡","gender":"女","party":"中國國民黨","party_short":"國民黨","camp":"blue","votes":178184,"vote_pct":49.16,"rank":2,"portrait":{"file":"assets/portraits/張嘉郡.webp","top":-9.76,"kind":"provided"}},{"no":1,"name":"吳炳輝","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":3103,"vote_pct":0.86,"rank":3,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}},{"no":4,"name":"林佳瑜","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":2829,"vote_pct":0.78,"rank":4,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}}],"source_url":"https://vote.cec.gov.tw/2026-local/zh-TW/TC/10009000000000000.html"},{"code":"10010","county":"嘉義縣","type":"縣長","region":"南部","progress_pct":100.0,"total_votes":266783,"winner":"蔡易餘","winner_party":"民主進步黨","winner_party_short":"民進黨","winner_camp":"green","margin":31297,"margin_pct":11.74,"close":false,"candidates":[{"no":2,"name":"蔡易餘","gender":"男","party":"民主進步黨","party_short":"民進黨","camp":"green","votes":149040,"vote_pct":55.87,"rank":1,"portrait":{"file":"assets/portraits/蔡易餘.webp","top":-20.36,"kind":"provided"}},{"no":1,"name":"吳品叡","gender":"女","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":117743,"vote_pct":44.13,"rank":2,"portrait":{"file":"assets/portraits/吳品叡.webp","top":-12.52,"kind":"provided"}}],"source_url":"https://vote.cec.gov.tw/2026-local/zh-TW/TC/10010000000000000.html"},{"code":"10013","county":"屏東縣","type":"縣長","region":"南部","progress_pct":100.0,"total_votes":440972,"winner":"周春米","winner_party":"民主進步黨","winner_party_short":"民進黨","winner_camp":"green","margin":101066,"margin_pct":22.92,"close":false,"candidates":[{"no":2,"name":"周春米","gender":"女","party":"民主進步黨","party_short":"民進黨","camp":"green","votes":271019,"vote_pct":61.46,"rank":1,"portrait":{"file":"assets/portraits/周春米.webp","top":-19.73,"kind":"provided"}},{"no":1,"name":"蘇清泉","gender":"男","party":"中國國民黨","party_short":"國民黨","camp":"blue","votes":169953,"vote_pct":38.54,"rank":2,"portrait":{"file":"assets/portraits/蘇清泉.webp","top":-12.3,"kind":"provided"}}],"source_url":"https://vote.cec.gov.tw/2026-local/zh-TW/TC/10013000000000000.html"},{"code":"10002","county":"宜蘭縣","type":"縣長","region":"北部","progress_pct":100.0,"total_votes":245288,"winner":"林國漳","winner_party":"民主進步黨","winner_party_short":"民進黨","winner_camp":"green","margin":23093,"margin_pct":9.41,"close":false,"candidates":[{"no":1,"name":"林國漳","gender":"男","party":"民主進步黨","party_short":"民進黨","camp":"green","votes":131828,"vote_pct":53.74,"rank":1,"portrait":{"file":"assets/portraits/林國漳.webp","top":-15.91,"kind":"provided"}},{"no":3,"name":"吳宗憲","gender":"男","party":"中國國民黨","party_short":"國民黨","camp":"blue","votes":108735,"vote_pct":44.33,"rank":2,"portrait":{"file":"assets/portraits/吳宗憲.webp","top":-16.33,"kind":"provided"}},{"no":5,"name":"楊鉯婷","gender":"女","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":2278,"vote_pct":0.93,"rank":3,"portrait":{"file":"assets/silhouettes/female.webp","top":-12.3,"kind":"silhouette"}},{"no":2,"name":"陳宏毅","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":1570,"vote_pct":0.64,"rank":4,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}},{"no":4,"name":"劉燦輝","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":877,"vote_pct":0.36,"rank":5,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}}],"source_url":"https://vote.cec.gov.tw/2026-local/zh-TW/TC/10002000000000000.html"},{"code":"10015","county":"花蓮縣","type":"縣長","region":"東部","progress_pct":100.0,"total_votes":167302,"winner":"游淑貞","winner_party":"中國國民黨","winner_party_short":"國民黨","winner_camp":"blue","margin":357,"margin_pct":0.21,"close":true,"candidates":[{"no":3,"name":"游淑貞","gender":"女","party":"中國國民黨","party_short":"國民黨","camp":"blue","votes":63013,"vote_pct":37.66,"rank":1,"portrait":{"file":"assets/portraits/游淑貞.webp","top":-11.24,"kind":"provided"}},{"no":2,"name":"張峻","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":62656,"vote_pct":37.45,"rank":2,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}},{"no":1,"name":"魏嘉賢","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":41013,"vote_pct":24.51,"rank":3,"portrait":{"file":"assets/portraits/魏嘉賢.webp","top":-12.52,"kind":"provided"}},{"no":4,"name":"羅佩秦","gender":"男","party":"台灣工黨","party_short":"台灣工黨","camp":"other","votes":620,"vote_pct":0.37,"rank":4,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}}],"source_url":"https://vote.cec.gov.tw/2026-local/zh-TW/TC/10015000000000000.html"},{"code":"10014","county":"臺東縣","type":"縣長","region":"東部","progress_pct":100.0,"total_votes":112213,"winner":"吳秀華","winner_party":"中國國民黨","winner_party_short":"國民黨","winner_camp":"blue","margin":28013,"margin_pct":24.96,"close":false,"candidates":[{"no":4,"name":"吳秀華","gender":"女","party":"中國國民黨","party_short":"國民黨","camp":"blue","votes":68845,"vote_pct":61.35,"rank":1,"portrait":{"file":"assets/portraits/吳秀華.webp","top":-11.88,"kind":"provided"}},{"no":2,"name":"陳瑩","gender":"女","party":"民主進步黨","party_short":"民進黨","camp":"green","votes":40832,"vote_pct":36.39,"rank":2,"portrait":{"file":"assets/portraits/陳瑩.webp","top":-13.15,"kind":"provided"}},{"no":1,"name":"李吳穎智","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":1374,"vote_pct":1.22,"rank":3,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}},{"no":3,"name":"王志偉","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":1162,"vote_pct":1.04,"rank":4,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}}],"source_url":"https://vote.cec.gov.tw/2026-local/zh-TW/TC/10014000000000000.html"},{"code":"10016","county":"澎湖縣","type":"縣長","region":"離島","progress_pct":100.0,"total_votes":51688,"winner":"陳振中","winner_party":"中國國民黨","winner_party_short":"國民黨","winner_camp":"blue","margin":5634,"margin_pct":10.9,"close":false,"candidates":[{"no":5,"name":"陳振中","gender":"男","party":"中國國民黨","party_short":"國民黨","camp":"blue","votes":21832,"vote_pct":42.24,"rank":1,"portrait":{"file":"assets/portraits/陳振中.webp","top":-14.42,"kind":"provided"}},{"no":4,"name":"吳淑瑾","gender":"女","party":"民主進步黨","party_short":"民進黨","camp":"green","votes":16198,"vote_pct":31.34,"rank":2,"portrait":{"file":"assets/portraits/吳淑瑾.webp","top":-14.21,"kind":"provided"}},{"no":3,"name":"葉竹林","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":10313,"vote_pct":19.95,"rank":3,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}},{"no":1,"name":"許智富","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":2106,"vote_pct":4.07,"rank":4,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}},{"no":2,"name":"周倪安","gender":"女","party":"台聯黨","party_short":"台聯黨","camp":"other","votes":790,"vote_pct":1.53,"rank":5,"portrait":{"file":"assets/silhouettes/female.webp","top":-12.3,"kind":"silhouette"}},{"no":6,"name":"陳盡川","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":449,"vote_pct":0.87,"rank":6,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}}],"source_url":"https://vote.cec.gov.tw/2026-local/zh-TW/TC/10016000000000000.html"},{"code":"09020","county":"金門縣","type":"縣長","region":"離島","progress_pct":100.0,"total_votes":45277,"winner":"陳玉珍","winner_party":"中國國民黨","winner_party_short":"國民黨","winner_camp":"blue","margin":15497,"margin_pct":34.23,"close":false,"candidates":[{"no":5,"name":"陳玉珍","gender":"女","party":"中國國民黨","party_short":"國民黨","camp":"blue","votes":28750,"vote_pct":63.5,"rank":1,"portrait":{"file":"assets/portraits/陳玉珍.webp","top":-18.03,"kind":"provided"}},{"no":2,"name":"李文良","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":13253,"vote_pct":29.27,"rank":2,"portrait":{"file":"assets/portraits/李文良.webp","top":-12.73,"kind":"provided"}},{"no":1,"name":"張國威","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":1040,"vote_pct":2.3,"rank":3,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}},{"no":6,"name":"梁文韜","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":763,"vote_pct":1.69,"rank":4,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}},{"no":7,"name":"黃世團","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":720,"vote_pct":1.59,"rank":5,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}},{"no":3,"name":"洪和成","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":606,"vote_pct":1.34,"rank":6,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}},{"no":4,"name":"張火木","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":145,"vote_pct":0.32,"rank":7,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}}],"source_url":"https://vote.cec.gov.tw/2026-local/zh-TW/TC/09020000000000000.html"},{"code":"09007","county":"連江縣","type":"縣長","region":"離島","progress_pct":100.0,"total_votes":7705,"winner":"王忠銘","winner_party":"中國國民黨","winner_party_short":"國民黨","winner_camp":"blue","margin":1283,"margin_pct":16.66,"close":false,"candidates":[{"no":1,"name":"王忠銘","gender":"男","party":"中國國民黨","party_short":"國民黨","camp":"blue","votes":4494,"vote_pct":58.33,"rank":1,"portrait":{"file":"assets/portraits/王忠銘.webp","top":-12.09,"kind":"provided"}},{"no":2,"name":"曹爾元","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":3211,"vote_pct":41.67,"rank":2,"portrait":{"file":"assets/portraits/曹爾元.webp","top":-12.09,"kind":"provided"}}],"source_url":"https://vote.cec.gov.tw/2026-local/zh-TW/TC/09007000000000000.html"},{"code":"10017","county":"基隆市","type":"市長","region":"北部","progress_pct":100.0,"total_votes":194905,"winner":"謝國樑","winner_party":"中國國民黨","winner_party_short":"國民黨","winner_camp":"blue","margin":7125,"margin_pct":3.65,"close":false,"candidates":[{"no":3,"name":"謝國樑","gender":"男","party":"中國國民黨","party_short":"國民黨","camp":"blue","votes":99915,"vote_pct":51.26,"rank":1,"portrait":{"file":"assets/portraits/謝國樑.webp","top":-13.36,"kind":"provided"}},{"no":1,"name":"童子瑋","gender":"男","party":"民主進步黨","party_short":"民進黨","camp":"green","votes":92790,"vote_pct":47.61,"rank":2,"portrait":{"file":"assets/portraits/童子瑋.webp","top":-10.82,"kind":"provided"}},{"no":2,"name":"魏造文","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":2200,"vote_pct":1.13,"rank":3,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}}],"source_url":"https://vote.cec.gov.tw/2026-local/zh-TW/TC/10017000000000000.html"},{"code":"10018","county":"新竹市","type":"市長","region":"北部","progress_pct":100.0,"total_votes":224842,"winner":"高虹安","winner_party":"無黨籍及未經政黨推薦","winner_party_short":"無黨籍","winner_camp":"other","margin":39898,"margin_pct":17.74,"close":false,"candidates":[{"no":1,"name":"高虹安","gender":"女","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":129159,"vote_pct":57.44,"rank":1,"portrait":{"file":"assets/portraits/高虹安.webp","top":-5.52,"kind":"provided"}},{"no":3,"name":"莊競程","gender":"男","party":"民主進步黨","party_short":"民進黨","camp":"green","votes":89261,"vote_pct":39.7,"rank":2,"portrait":{"file":"assets/portraits/莊競程.webp","top":-10.18,"kind":"provided"}},{"no":2,"name":"何志勇","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":6422,"vote_pct":2.86,"rank":3,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}}],"source_url":"https://vote.cec.gov.tw/2026-local/zh-TW/TC/10018000000000000.html"},{"code":"10020","county":"嘉義市","type":"市長","region":"南部","progress_pct":100.0,"total_votes":131034,"winner":"王美惠","winner_party":"民主進步黨","winner_party_short":"民進黨","winner_camp":"green","margin":14451,"margin_pct":11.03,"close":false,"candidates":[{"no":4,"name":"王美惠","gender":"女","party":"民主進步黨","party_short":"民進黨","camp":"green","votes":69815,"vote_pct":53.28,"rank":1,"portrait":{"file":"assets/portraits/王美惠.webp","top":-14.42,"kind":"provided"}},{"no":3,"name":"張啓楷","gender":"男","party":"台灣民眾黨","party_short":"民眾黨","camp":"white","votes":55364,"vote_pct":42.25,"rank":2,"portrait":{"file":"assets/portraits/張啓楷.webp","top":-8.48,"kind":"provided"}},{"no":5,"name":"黃宏成台灣阿成世界偉人財神總統","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":3175,"vote_pct":2.42,"rank":3,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}},{"no":2,"name":"陳愷璜","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":2240,"vote_pct":1.71,"rank":4,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}},{"no":1,"name":"王義成","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":440,"vote_pct":0.34,"rank":5,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}}],"source_url":"https://vote.cec.gov.tw/2026-local/zh-TW/TC/10020000000000000.html"}]}</script>
+  <script>
+    const DATA = JSON.parse(document.getElementById("election-data").textContent);
+    const PARTY_META = {
+      blue:  { label: "國民黨", color: "#114fff", vote: "#00d8ff", rate: "#ffde43", background: "#0d1525", headerText: "#ffffff" },
+      green: { label: "民進黨", color: "#30ff48", vote: "#30ff48", rate: "#ffde43", background: "#0d2410", headerText: "#06172b" },
+      white: { label: "民眾黨", color: "#6ffdff", vote: "#6ffdff", rate: "#ffde43", background: "#031c1c", headerText: "#06172b" },
+      other: { label: "無黨籍", color: "#454545", vote: "#cdcdcd", rate: "#ffde43", background: "#1e1e1e", headerText: "#ffffff" }
+    };
+    const PARTY_ORDER = ["blue", "green", "white", "other"];
+    const REGION_ORDER = ["北部", "中部", "南部", "東部", "離島"];
+
+    const state = { party: "all", group: false, sort: "official" };
+    let lastFocus = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[ch]));
+    }
+    function formatNumber(value) {
+      return Math.round(Number(value) || 0).toLocaleString("zh-TW");
+    }
+    function formatPct(value) {
+      if (value === null || value === undefined || Number.isNaN(Number(value))) return "—";
+      return Number(value).toLocaleString("zh-TW", { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + "%";
+    }
+    function formatTime(iso) {
+      if (!iso) return "時間未提供";
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return iso;
+      const parts = new Intl.DateTimeFormat("zh-TW", {
+        timeZone: "Asia/Taipei",
+        year: "numeric", month: "numeric", day: "numeric",
+        hour: "2-digit", minute: "2-digit", hour12: false
+      }).formatToParts(d);
+      const g = (t) => parts.find((p) => p.type === t)?.value;
+      return `${g("year")}年${g("month")}月${g("day")}日 ${g("hour")}:${g("minute")}（台北時間）`;
+    }
+    function nameSize(name) {
+      const n = Array.from(name || "").length;
+      return n <= 3 ? 41 : n === 4 ? 32 : 26;
+    }
+
+    function scaleCards() {
+      document.querySelectorAll(".card-slot").forEach((slot) => {
+        const card = slot.querySelector(".city-card");
+        if (!card) return;
+        const w = slot.clientWidth;
+        const scale = w > 0 ? w / 231 : 1;
+        card.style.transform = `scale(${scale})`;
+        const votes = card.querySelector(".leader-vote-value");
+        if (votes && votes.parentElement) {
+          const available = votes.parentElement.clientWidth;
+          const natural = votes.scrollWidth / (parseFloat(getComputedStyle(votes).getPropertyValue("--vote-width-scale")) || 1);
+          const vs = natural > 0 ? Math.min(1, available / natural) : 1;
+          votes.style.setProperty("--vote-width-scale", String(vs));
+        }
+      });
+    }
+
+    function filteredCounties() {
+      let list = DATA.counties.slice();
+      if (state.party === "close") list = list.filter((c) => c.close);
+      else if (state.party !== "all") list = list.filter((c) => c.winner_camp === state.party);
+      if (state.sort === "margin") list.sort((a, b) => a.margin_pct - b.margin_pct || a.margin - b.margin);
+      else if (state.sort === "share") list.sort((a, b) => (b.candidates[0].vote_pct || 0) - (a.candidates[0].vote_pct || 0));
+      return list;
+    }
+
+    function cardHTML(city) {
+      const leader = city.candidates[0];
+      const runner = city.candidates[1];
+      const meta = PARTY_META[leader.camp] || PARTY_META.other;
+      const runnerMeta = PARTY_META[runner?.camp] || PARTY_META.other;
+      const runnerText = runner ? formatNumber(runner.votes) : "";
+      const runnerSize = runnerText.length > 9 ? 22 : 27;
+      const runnerLabel = runner ? Array.from(String(runner.name || ""))[0] || "—" : "";
+      const label = `${city.county}當選 ${leader.name}（${leader.party_short}）${formatNumber(leader.votes)}票，得票率 ${formatPct(leader.vote_pct)}。開啟詳細票數`;
+      return `
+        <article class="card-slot" role="button" tabindex="0" data-city-id="${escapeHtml(city.code)}" aria-haspopup="dialog" aria-label="${escapeHtml(label)}">
+          <div class="city-card" style="--lead-color:${meta.color};--vote-color:${meta.vote};--rate-color:${meta.rate};--card-bg:${meta.background};--header-text:${meta.headerText};--runner-color:${runnerMeta.vote};--portrait-outline-filter:url(#portraitOutline-${leader.camp});--candidate-name-size:${nameSize(leader.name)}px;--leader-vote-size:54px;--runner-vote-size:${runnerSize}px;--portrait-top:${leader.portrait.top}px">
+            <div class="city-topline">
+              <div class="city-name">${escapeHtml(city.county)}</div>
+            </div>
+            <div class="leader-line">
+              <div class="leader-avatar has-photo" aria-hidden="true">
+                <div class="portrait-art">
+                  <img src="${escapeHtml(leader.portrait.file)}" alt="" width="238" height="298">
+                </div>
+              </div>
+              <div class="city-party has-logo" aria-hidden="true">
+                <img src="${escapeHtml(DATA.logos[leader.camp])}" alt="">
+              </div>
+              <div class="leader-info">
+                <div class="leader-name-row">
+                  <div class="leader-name">${escapeHtml(leader.name)}</div>
+                </div>
+                <div class="elected-mark">
+                  <span class="seal">當選</span>
+                  <span class="share">${escapeHtml(formatPct(leader.vote_pct))}</span>
+                </div>
+                <div class="leader-votes">
+                  <span class="vote-share-label">得票</span>
+                  <span class="leader-vote-value">${escapeHtml(formatNumber(leader.votes))}</span>
+                </div>
+                ${runner ? `<div class="leader-runner" aria-hidden="true"><span class="runner-name">${escapeHtml(runnerLabel)}</span><span class="runner-vote-value">${escapeHtml(runnerText)}</span></div>` : ""}
+              </div>
+            </div>
+          </div>
+        </article>`;
+    }
+
+    function bindCards(root) {
+      root.querySelectorAll(".card-slot").forEach((card) => {
+        const open = () => openDialog(card.dataset.cityId);
+        card.addEventListener("click", open);
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            open();
+          }
+        });
+      });
+    }
+
+    function renderResults() {
+      const list = filteredCounties();
+      const root = $("results");
+      $("resultCount").textContent = `顯示 ${list.length} / 22 縣市`;
+      if (!list.length) {
+        root.innerHTML = `<p class="empty">沒有符合條件的縣市</p>`;
+        return;
+      }
+      if (state.group) {
+        root.innerHTML = REGION_ORDER.map((region) => {
+          const items = list.filter((c) => c.region === region);
+          if (!items.length) return "";
+          return `<section class="region-block"><h2>${region}（${items.length}）</h2><div class="cities-grid">${items.map(cardHTML).join("")}</div></section>`;
+        }).join("");
+      } else {
+        root.innerHTML = `<div class="cities-grid">${list.map(cardHTML).join("")}</div>`;
+      }
+      bindCards(root);
+      requestAnimationFrame(() => requestAnimationFrame(scaleCards));
+    }
+
+    function openDialog(code) {
+      const city = DATA.counties.find((c) => c.code === code);
+      if (!city) return;
+      lastFocus = document.activeElement;
+      const winner = city.candidates[0];
+      const runner = city.candidates[1];
+      $("dialogTitle").textContent = `${city.county} ${city.type}選舉`;
+      $("dialogSub").textContent = `當選：${winner.name}（${winner.party_short}） · 有效票 ${formatNumber(city.total_votes)} 票 · 開票完畢`;
+      $("dialogMargin").textContent = runner
+        ? `第一名與第二名差距 ${formatNumber(city.margin)} 票（${formatPct(city.margin_pct)}）。票數來源：中選會。`
+        : "票數來源：中選會。";
+      const topVotes = winner.votes || 1;
+      $("dialogCands").innerHTML = city.candidates.map((c) => {
+        const meta = PARTY_META[c.camp] || PARTY_META.other;
+        const win = c.rank === 1;
+        const width = Math.max(2, (c.votes / topVotes) * 100);
+        return `<li class="cand-row ${win ? "is-winner" : ""}" style="--row-color:${meta.color};--row-vote:${meta.vote};--row-outline:url(#portraitOutline-${c.camp})">
+          <div class="cand-photo" aria-hidden="true"><img src="${escapeHtml(c.portrait.file)}" alt=""></div>
+          <div class="cand-main">
+            <div class="cand-name">${escapeHtml(c.name)}${win ? '<span class="cand-win">當選</span>' : ""}</div>
+            <div class="cand-party">${escapeHtml(c.party_short)}${c.no ? ` · 號次 ${c.no}` : ""}</div>
+          </div>
+          <div class="cand-votes">
+            <div class="n">${escapeHtml(formatNumber(c.votes))}</div>
+            <span class="p">${escapeHtml(formatPct(c.vote_pct))}</span>
+          </div>
+          <div class="bar" aria-hidden="true"><span style="width:${width}%"></span></div>
+        </li>`;
+      }).join("");
+      const dlg = $("detailDialog");
+      if (!dlg.open) dlg.showModal();
+      $("dialogClose").focus();
+    }
+
+    function closeDialog() {
+      const dlg = $("detailDialog");
+      if (dlg.open) dlg.close();
+    }
+
+    function renderChrome() {
+      $("snapshotTime").innerHTML = `<span class="dot"> · </span><span class="snap">資料快照 ${escapeHtml(formatTime(DATA.updated_at))}</span>`;
+      $("tallySeats").innerHTML = PARTY_ORDER.map((id) => {
+        const meta = PARTY_META[id];
+        const n = DATA.tally[meta.label] || 0;
+        return `<div class="seat" style="--seat-color:${meta.color}">
+          <span class="label">${meta.label}</span>
+          <div class="count">${n}<span>席</span></div>
+        </div>`;
+      }).join("");
+      $("seatBlocks").innerHTML = DATA.counties.map((c) => {
+        const color = (PARTY_META[c.winner_camp] || PARTY_META.other).color;
+        return `<span style="--seat-color:${color}" title="${escapeHtml(c.county + " " + c.winner)}"></span>`;
+      }).join("");
+      $("closeList").innerHTML = DATA.close_races.map((r) => `
+        <button type="button" class="close-item" data-city-id="${escapeHtml(r.code)}">
+          <span class="c-name">${escapeHtml(r.county)}</span>
+          <span class="c-meta">${escapeHtml(r.leader)}（${escapeHtml(r.leader_party_short)}）領先 ${escapeHtml(r.runner)}（${escapeHtml(r.runner_party_short)}）${formatNumber(r.margin)} 票，差距 ${formatPct(r.margin_pct)}</span>
+        </button>`).join("");
+      $("closeList").querySelectorAll(".close-item").forEach((btn) => {
+        btn.addEventListener("click", () => openDialog(btn.dataset.cityId));
+      });
+      const missingCec = DATA.cec_updated ? `中選會頁面標示更新時間：${formatTime(DATA.cec_updated)}。` : "中選會頁面更新時間在資料中未提供。";
+      $("siteFooter").innerHTML = `票數來源：中選會（中央選舉委員會 vote.cec.gov.tw）。資料經 <span>election-2026-live-stream.onrender.com/api/live</span> 於 ${escapeHtml(formatTime(DATA.updated_at))} 快照，22 縣市開票率皆為 100%。${missingCec} 本頁未顯示已送投票所數。API 的當選標記對所有候選人皆為 true，屬資料標記錯誤；本頁僅在開票完畢且有明確領先者時標示當選。`;
+    }
+
+    function bindToolbar() {
+      document.querySelectorAll(".filters .chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.party = btn.dataset.party;
+          document.querySelectorAll(".filters .chip").forEach((b) => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+          renderResults();
+        });
+      });
+      $("regionToggle").addEventListener("click", () => {
+        state.group = !state.group;
+        $("regionToggle").setAttribute("aria-pressed", state.group ? "true" : "false");
+        renderResults();
+      });
+      $("sortBy").addEventListener("change", (e) => {
+        state.sort = e.target.value;
+        renderResults();
+      });
+    }
+
+    $("dialogClose").addEventListener("click", closeDialog);
+    $("detailDialog").addEventListener("close", () => {
+      if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+    });
+    $("detailDialog").addEventListener("click", (e) => {
+      if (e.target === $("detailDialog")) closeDialog();
+    });
+    window.addEventListener("resize", scaleCards);
+
+    renderChrome();
+    bindToolbar();
+    renderResults();
+    const preview = new URLSearchParams(location.search);
+    if (preview.get("preview") === "modal") {
+      requestAnimationFrame(() => openDialog(preview.get("city") || "10009"));
+    }
+  </script>
+</body>
+</html>

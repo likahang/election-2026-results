@@ -1,0 +1,1993 @@
+{
+  "title": "2026九合一選舉 縣市長選舉結果",
+  "election": "2026 九合一 縣市長",
+  "source": "中央選舉委員會 vote.cec.gov.tw",
+  "source_note": "票數來源：中選會",
+  "fetched_from": "https://election-2026-live-stream.onrender.com/api/live",
+  "updated_at": "2026-12-01T10:37:46+08:00",
+  "cec_updated": null,
+  "timezone": "Asia/Taipei",
+  "stale": false,
+  "counties_count": 22,
+  "all_complete": true,
+  "tally": {
+    "國民黨": 11,
+    "民進黨": 10,
+    "民眾黨": 0,
+    "無黨籍": 1
+  },
+  "regions": {
+    "北部": [
+      "臺北市",
+      "新北市",
+      "基隆市",
+      "桃園市",
+      "新竹市",
+      "新竹縣",
+      "宜蘭縣"
+    ],
+    "中部": [
+      "苗栗縣",
+      "臺中市",
+      "彰化縣",
+      "南投縣",
+      "雲林縣"
+    ],
+    "南部": [
+      "嘉義市",
+      "嘉義縣",
+      "臺南市",
+      "高雄市",
+      "屏東縣"
+    ],
+    "東部": [
+      "花蓮縣",
+      "臺東縣"
+    ],
+    "離島": [
+      "澎湖縣",
+      "金門縣",
+      "連江縣"
+    ]
+  },
+  "close_races": [
+    {
+      "code": "10009",
+      "county": "雲林縣",
+      "leader": "劉建國",
+      "leader_party_short": "民進黨",
+      "runner": "張嘉郡",
+      "runner_party_short": "國民黨",
+      "margin": 173,
+      "margin_pct": 0.05
+    },
+    {
+      "code": "10015",
+      "county": "花蓮縣",
+      "leader": "游淑貞",
+      "leader_party_short": "國民黨",
+      "runner": "張峻",
+      "runner_party_short": "無黨籍",
+      "margin": 357,
+      "margin_pct": 0.21
+    },
+    {
+      "code": "66000",
+      "county": "臺中市",
+      "leader": "何欣純",
+      "leader_party_short": "民進黨",
+      "runner": "江啟臣",
+      "runner_party_short": "國民黨",
+      "margin": 35079,
+      "margin_pct": 2.29
+    },
+    {
+      "code": "65000",
+      "county": "新北市",
+      "leader": "李四川",
+      "leader_party_short": "國民黨",
+      "runner": "蘇巧慧",
+      "runner_party_short": "民進黨",
+      "margin": 64925,
+      "margin_pct": 2.96
+    }
+  ],
+  "notes": [
+    "API 回傳的 elected 欄位對所有候選人皆為 true，屬資料標記錯誤，並非全部當選。本頁當選者依各縣市開票率 100%，且得票最高者認定。",
+    "API 的 cec_updated 欄位為 null，資料快照時間使用 updated_at。",
+    "頁面不顯示已送投票所數。",
+    "舊直播頁檔案中沒有 2022 年對照資料，本頁未列入相對 2022 翻盤比較。"
+  ],
+  "portraits": {
+    "何欣純": {
+      "file": "assets/portraits/何欣純.webp",
+      "top": -12.52
+    },
+    "劉建國": {
+      "file": "assets/portraits/劉建國.webp",
+      "top": -10.18
+    },
+    "吳品叡": {
+      "file": "assets/portraits/吳品叡.webp",
+      "top": -12.52
+    },
+    "吳宗憲": {
+      "file": "assets/portraits/吳宗憲.webp",
+      "top": -16.33
+    },
+    "吳淑瑾": {
+      "file": "assets/portraits/吳淑瑾.webp",
+      "top": -14.21
+    },
+    "吳秀華": {
+      "file": "assets/portraits/吳秀華.webp",
+      "top": -11.88
+    },
+    "周春米": {
+      "file": "assets/portraits/周春米.webp",
+      "top": -19.73
+    },
+    "張啓楷": {
+      "file": "assets/portraits/張啓楷.webp",
+      "top": -8.48
+    },
+    "張善政": {
+      "file": "assets/portraits/張善政.webp",
+      "top": -7.85
+    },
+    "張嘉郡": {
+      "file": "assets/portraits/張嘉郡.webp",
+      "top": -9.76
+    },
+    "徐欣瑩": {
+      "file": "assets/portraits/徐欣瑩.webp",
+      "top": -12.3
+    },
+    "曹爾元": {
+      "file": "assets/portraits/曹爾元.webp",
+      "top": -12.09
+    },
+    "李四川": {
+      "file": "assets/portraits/李四川.webp",
+      "top": -14.21
+    },
+    "李文良": {
+      "file": "assets/portraits/李文良.webp",
+      "top": -12.73
+    },
+    "林國漳": {
+      "file": "assets/portraits/林國漳.webp",
+      "top": -15.91
+    },
+    "柯志恩": {
+      "file": "assets/portraits/柯志恩.webp",
+      "top": -12.09
+    },
+    "江啓臣": {
+      "file": "assets/portraits/江啓臣.webp",
+      "top": -11.88
+    },
+    "沈伯洋": {
+      "file": "assets/portraits/沈伯洋.webp",
+      "top": -12.3
+    },
+    "游淑貞": {
+      "file": "assets/portraits/游淑貞.webp",
+      "top": -11.24
+    },
+    "温世政": {
+      "file": "assets/portraits/温世政.webp",
+      "top": -11.67
+    },
+    "王忠銘": {
+      "file": "assets/portraits/王忠銘.webp",
+      "top": -12.09
+    },
+    "王美惠": {
+      "file": "assets/portraits/王美惠.webp",
+      "top": -14.42
+    },
+    "童子瑋": {
+      "file": "assets/portraits/童子瑋.webp",
+      "top": -10.82
+    },
+    "莊競程": {
+      "file": "assets/portraits/莊競程.webp",
+      "top": -10.18
+    },
+    "蔡易餘": {
+      "file": "assets/portraits/蔡易餘.webp",
+      "top": -20.36
+    },
+    "蔣萬安": {
+      "file": "assets/portraits/蔣萬安.webp",
+      "top": -11.88
+    },
+    "蘇巧慧": {
+      "file": "assets/portraits/蘇巧慧.webp",
+      "top": -12.09
+    },
+    "蘇清泉": {
+      "file": "assets/portraits/蘇清泉.webp",
+      "top": -12.3
+    },
+    "許淑華": {
+      "file": "assets/portraits/許淑華.webp",
+      "top": -8.27
+    },
+    "謝國樑": {
+      "file": "assets/portraits/謝國樑.webp",
+      "top": -13.36
+    },
+    "謝龍介": {
+      "file": "assets/portraits/謝龍介.webp",
+      "top": -10.61
+    },
+    "賴瑞隆": {
+      "file": "assets/portraits/賴瑞隆.webp",
+      "top": -13.58
+    },
+    "邱建富": {
+      "file": "assets/portraits/邱建富.webp",
+      "top": -11.03
+    },
+    "鄭朝方": {
+      "file": "assets/portraits/鄭朝方.webp",
+      "top": -12.94
+    },
+    "鍾東錦": {
+      "file": "assets/portraits/鍾東錦.webp",
+      "top": -10.61
+    },
+    "陳亭妃": {
+      "file": "assets/portraits/陳亭妃.webp",
+      "top": -8.7
+    },
+    "陳品安": {
+      "file": "assets/portraits/陳品安.webp",
+      "top": -12.94
+    },
+    "陳振中": {
+      "file": "assets/portraits/陳振中.webp",
+      "top": -14.42
+    },
+    "陳玉珍": {
+      "file": "assets/portraits/陳玉珍.webp",
+      "top": -18.03
+    },
+    "陳瑩": {
+      "file": "assets/portraits/陳瑩.webp",
+      "top": -13.15
+    },
+    "陳素月": {
+      "file": "assets/portraits/陳素月.webp",
+      "top": -6.79
+    },
+    "高虹安": {
+      "file": "assets/portraits/高虹安.webp",
+      "top": -5.52
+    },
+    "魏嘉賢": {
+      "file": "assets/portraits/魏嘉賢.webp",
+      "top": -12.52
+    },
+    "魏平政": {
+      "file": "assets/portraits/魏平政.webp",
+      "top": -10.61
+    },
+    "黃世杰": {
+      "file": "assets/portraits/黃世杰.webp",
+      "top": -10.18
+    }
+  },
+  "logos": {
+    "blue": "assets/logos/blue.webp",
+    "green": "assets/logos/green.webp",
+    "white": "assets/logos/white.webp",
+    "other": "assets/logos/other.webp"
+  },
+  "silhouettes": {
+    "male": {
+      "file": "assets/silhouettes/male.webp",
+      "top": -12.09
+    },
+    "female": {
+      "file": "assets/silhouettes/female.webp",
+      "top": -12.3
+    }
+  },
+  "counties": [
+    {
+      "code": "63000",
+      "county": "臺北市",
+      "type": "直轄市長",
+      "region": "北部",
+      "progress_pct": 100.0,
+      "total_votes": 1454408,
+      "winner": "蔣萬安",
+      "winner_party": "中國國民黨",
+      "winner_party_short": "國民黨",
+      "winner_camp": "blue",
+      "margin": 116726,
+      "margin_pct": 8.03,
+      "close": false,
+      "candidates": [
+        {
+          "no": 5,
+          "name": "蔣萬安",
+          "gender": "男",
+          "party": "中國國民黨",
+          "party_short": "國民黨",
+          "camp": "blue",
+          "votes": 781312,
+          "vote_pct": 53.72,
+          "rank": 1,
+          "portrait": {
+            "file": "assets/portraits/蔣萬安.webp",
+            "top": -11.88,
+            "kind": "provided"
+          }
+        },
+        {
+          "no": 3,
+          "name": "沈伯洋",
+          "gender": "男",
+          "party": "民主進步黨",
+          "party_short": "民進黨",
+          "camp": "green",
+          "votes": 664586,
+          "vote_pct": 45.69,
+          "rank": 2,
+          "portrait": {
+            "file": "assets/portraits/沈伯洋.webp",
+            "top": -12.3,
+            "kind": "provided"
+          }
+        },
+        {
+          "no": 6,
+          "name": "唐新民",
+          "gender": "男",
+          "party": "三勢團結促進聯盟",
+          "party_short": "三勢聯盟",
+          "camp": "other",
+          "votes": 2911,
+          "vote_pct": 0.2,
+          "rank": 3,
+          "portrait": {
+            "file": "assets/silhouettes/male.webp",
+            "top": -12.09,
+            "kind": "silhouette"
+          }
+        },
+        {
+          "no": 1,
+          "name": "郭璽",
+          "gender": "男",
+          "party": "台灣麻將最大黨",
+          "party_short": "麻將黨",
+          "camp": "other",
+          "votes": 2547,
+          "vote_pct": 0.18,
+          "rank": 4,
+          "portrait": {
+            "file": "assets/silhouettes/male.webp",
+            "top": -12.09,
+            "kind": "silhouette"
+          }
+        },
+        {
+          "no": 4,
+          "name": "蕭文乾",
+          "gender": "男",
+          "party": "臺灣SoR無法黨",
+          "party_short": "SoR無法黨",
+          "camp": "other",
+          "votes": 2017,
+          "vote_pct": 0.14,
+          "rank": 5,
+          "portrait": {
+            "file": "assets/silhouettes/male.webp",
+            "top": -12.09,
+            "kind": "silhouette"
+          }
+        },
+        {
+          "no": 2,
+          "name": "林志成",
+          "gender": "男",
+          "party": "無黨籍及未經政黨推薦",
+          "party_short": "無黨籍",
+          "camp": "other",
+          "votes": 1035,
+          "vote_pct": 0.07,
+          "rank": 6,
+          "portrait": {
+            "file": "assets/silhouettes/male.webp",
+            "top": -12.09,
+            "kind": "silhouette"
+          }
+        }
+      ],
+      "source_url": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/63000000000000000.html"
+    },
+    {
+      "code": "65000",
+      "county": "新北市",
+      "type": "直轄市長",
+      "region": "北部",
+      "progress_pct": 100.0,
+      "total_votes": 2188018,
+      "winner": "李四川",
+      "winner_party": "中國國民黨",
+      "winner_party_short": "國民黨",
+      "winner_camp": "blue",
+      "margin": 64925,
+      "margin_pct": 2.96,
+      "close": true,
+      "candidates": [
+        {
+          "no": 3,
+          "name": "李四川",
+          "gender": "男",
+          "party": "中國國民黨",
+          "party_short": "國民黨",
+          "camp": "blue",
+          "votes": 1120555,
+          "vote_pct": 51.21,
+          "rank": 1,
+          "portrait": {
+            "file": "assets/portraits/李四川.webp",
+            "top": -14.21,
+            "kind": "provided"
+          }
+        },
+        {
+          "no": 1,
+          "name": "蘇巧慧",
+          "gender": "女",
+          "party": "民主進步黨",
+          "party_short": "民進黨",
+          "camp": "green",
+          "votes": 1055630,
+          "vote_pct": 48.25,
+          "rank": 2,
+          "portrait": {
+            "file": "assets/portraits/蘇巧慧.webp",
+            "top": -12.09,
+            "kind": "provided"
+          }
+        },
+        {
+          "no": 2,
+          "name": "蘇輝湟",
+          "gender": "男",
+          "party": "無黨籍及未經政黨推薦",
+          "party_short": "無黨籍",
+          "camp": "other",
+          "votes": 11833,
+          "vote_pct": 0.54,
+          "rank": 3,
+          "portrait": {
+            "file": "assets/silhouettes/male.webp",
+            "top": -12.09,
+            "kind": "silhouette"
+          }
+        }
+      ],
+      "source_url": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/65000000000000000.html"
+    },
+    {
+      "code": "68000",
+      "county": "桃園市",
+      "type": "直轄市長",
+      "region": "北部",
+      "progress_pct": 100.0,
+      "total_votes": 1162951,
+      "winner": "張善政",
+      "winner_party": "中國國民黨",
+      "winner_party_short": "國民黨",
+      "winner_camp": "blue",
+      "margin": 132045,
+      "margin_pct": 11.36,
+      "close": false,
+      "candidates": [
+        {
+          "no": 2,
+          "name": "張善政",
+          "gender": "男",
+          "party": "中國國民黨",
+          "party_short": "國民黨",
+          "camp": "blue",
+          "votes": 647498,
+          "vote_pct": 55.68,
+          "rank": 1,
+          "portrait": {
+            "file": "assets/portraits/張善政.webp",
+            "top": -7.85,
+            "kind": "provided"
+          }
+        },
+        {
+          "no": 1,
+          "name": "黃世杰",
+          "gender": "男",
+          "party": "民主進步黨",
+          "party_short": "民進黨",
+          "camp": "green",
+          "votes": 515453,
+          "vote_pct": 44.32,
+          "rank": 2,
+          "portrait": {
+            "file": "assets/portraits/黃世杰.webp",
+            "top": -10.18,
+            "kind": "provided"
+          }
+        }
+      ],
+      "source_url": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/68000000000000000.html"
+    },
+    {
+      "code": "66000",
+      "county": "臺中市",
+      "type": "直轄市長",
+      "region": "中部",
+      "progress_pct": 100.0,
+      "total_votes": 1531654,
+      "winner": "何欣純",
+      "winner_party": "民主進步黨",
+      "winner_party_short": "民進黨",
+      "winner_camp": "green",
+      "margin": 35079,
+      "margin_pct": 2.29,
+      "close": true,
+      "candidates": [
+        {
+          "no": 1,
+          "name": "何欣純",
+          "gender": "女",
+          "party": "民主進步黨",
+          "party_short": "民進黨",
+          "camp": "green",
+          "votes": 776310,
+          "vote_pct": 50.68,
+          "rank": 1,
+          "portrait": {
+            "file": "assets/portraits/何欣純.webp",
+            "top": -12.52,
+            "kind": "provided"
+          }
+        },
+        {
+          "no": 3,
+          "name": "江啟臣",
+          "gender": "男",
+          "party": "中國國民黨",
+          "party_short": "國民黨",
+          "camp": "blue",
+          "votes": 741231,
+          "vote_pct": 48.39,
+          "rank": 2,
+          "portrait": {
+            "file": "assets/portraits/江啓臣.webp",
+            "top": -11.88,
+            "kind": "provided"
+          }
+        },
+        {
+          "no": 2,
+          "name": "洪麗華",
+          "gender": "女",
+          "party": "司法正義黨",
+          "party_short": "司法正義黨",
+          "camp": "other",
+          "votes": 14113,
+          "vote_pct": 0.92,
+          "rank": 3,
+          "portrait": {
+            "file": "assets/silhouettes/female.webp",
+            "top": -12.3,
+            "kind": "silhouette"
+          }
+        }
+      ],
+      "source_url": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/66000000000000000.html"
+    },
+    {
+      "code": "67000",
+      "county": "臺南市",
+      "type": "直轄市長",
+      "region": "南部",
+      "progress_pct": 100.0,
+      "total_votes": 993441,
+      "winner": "陳亭妃",
+      "winner_party": "民主進步黨",
+      "winner_party_short": "民進黨",
+      "winner_camp": "green",
+      "margin": 77321,
+      "margin_pct": 7.79,
+      "close": false,
+      "candidates": [
+        {
+          "no": 3,
+          "name": "陳亭妃",
+          "gender": "女",
+          "party": "民主進步黨",
+          "party_short": "民進黨",
+          "camp": "green",
+          "votes": 521419,
+          "vote_pct": 52.49,
+          "rank": 1,
+          "portrait": {
+            "file": "assets/portraits/陳亭妃.webp",
+            "top": -8.7,
+            "kind": "provided"
+          }
+        },
+        {
+          "no": 2,
+          "name": "謝龍介",
+          "gender": "男",
+          "party": "中國國民黨",
+          "party_short": "國民黨",
+          "camp": "blue",
+          "votes": 444098,
+          "vote_pct": 44.7,
+          "rank": 2,
+          "portrait": {
+            "file": "assets/portraits/謝龍介.webp",
+            "top": -10.61,
+            "kind": "provided"
+          }
+        },
+        {
+          "no": 4,
+          "name": "葉人文",
+          "gender": "男",
+          "party": "無黨籍及未經政黨推薦",
+          "party_short": "無黨籍",
+          "camp": "other",
+          "votes": 22664,
+          "vote_pct": 2.28,
+          "rank": 3,
+          "portrait": {
+            "file": "assets/silhouettes/male.webp",
+            "top": -12.09,
+            "kind": "silhouette"
+          }
+        },
+        {
+          "no": 1,
+          "name": "蕭燐洪",
+          "gender": "男",
+          "party": "臺灣SoR無法黨",
+          "party_short": "SoR無法黨",
+          "camp": "other",
+          "votes": 5260,
+          "vote_pct": 0.53,
+          "rank": 4,
+          "portrait": {
+            "file": "assets/silhouettes/male.webp",
+            "top": -12.09,
+            "kind": "silhouette"
+          }
+        }
+      ],
+      "source_url": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/67000000000000000.html"
+    },
+    {
+      "code": "64000",
+      "county": "高雄市",
+      "type": "直轄市長",
+      "region": "南部",
+      "progress_pct": 100.0,
+      "total_votes": 1464871,
+      "winner": "賴瑞隆",
+      "winner_party": "民主進步黨",
+      "winner_party_short": "民進黨",
+      "winner_camp": "green",
+      "margin": 104154,
+      "margin_pct": 7.11,
+      "close": false,
+      "candidates": [
+        {
+          "no": 5,
+          "name": "賴瑞隆",
+          "gender": "男",
+          "party": "民主進步黨",
+          "party_short": "民進黨",
+          "camp": "green",
+          "votes": 774882,
+          "vote_pct": 52.9,
+          "rank": 1,
+          "portrait": {
+            "file": "assets/portraits/賴瑞隆.webp",
+            "top": -13.58,
+            "kind": "provided"
+          }
+        },
+        {
+          "no": 3,
+          "name": "柯志恩",
+          "gender": "女",
+          "party": "中國國民黨",
+          "party_short": "國民黨",
+          "camp": "blue",
+          "votes": 670728,
+          "vote_pct": 45.79,
+          "rank": 2,
+          "portrait": {
+            "file": "assets/portraits/柯志恩.webp",
+            "top": -12.09,
+            "kind": "provided"
+          }
+        },
+        {
+          "no": 1,
+          "name": "張靜",
+          "gender": "男",
+          "party": "司法改革黨",
+          "party_short": "司法改革黨",
+          "camp": "other",
+          "votes": 7245,
+          "vote_pct": 0.49,
+          "rank": 3,
+          "portrait": {
+            "file": "assets/silhouettes/male.webp",
+            "top": -12.09,
+            "kind": "silhouette"
+          }
+        },
+        {
+          "no": 4,
+          "name": "洪方隆",
+          "gender": "男",
+          "party": "無黨籍及未經政黨推薦",
+          "party_short": "無黨籍",
+          "camp": "other",
+          "votes": 6452,
+          "vote_pct": 0.44,
+          "rank": 4,
+          "portrait": {
+            "file": "assets/silhouettes/male.webp",
+            "top": -12.09,
+            "kind": "silhouette"
+          }
+        },
+        {
+          "no": 2,
+          "name": "王肇民",
+          "gender": "男",
+          "party": "無黨籍及未經政黨推薦",
+          "party_short": "無黨籍",
+          "camp": "other",
+          "votes": 5564,
+          "vote_pct": 0.38,
+          "rank": 5,
+          "portrait": {
+            "file": "assets/silhouettes/male.webp",
+            "top": -12.09,
+            "kind": "silhouette"
+          }
+        }
+      ],
+      "source_url": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/64000000000000000.html"
+    },
+    {
+      "code": "10004",
+      "county": "新竹縣",
+      "type": "縣長",
+      "region": "北部",
+      "progress_pct": 100.0,
+      "total_votes": 304057,
+      "winner": "鄭朝方",
+      "winner_party": "民主進步黨",
+      "winner_party_short": "民進黨",
+      "winner_camp": "green",
+      "margin": 51599,
+      "margin_pct": 16.97,
+      "close": false,
+      "candidates": [
+        {
+          "no": 1,
+          "name": "鄭朝方",
+          "gender": "男",
+          "party": "民主進步黨",
+          "party_short": "民進黨",
+          "camp": "green",
+          "votes": 174384,
+          "vote_pct": 57.35,
+          "rank": 1,
+          "portrait": {
+            "file": "assets/portraits/鄭朝方.webp",
+            "top": -12.94,
+            "kind": "provided"
+          }
+        },
+        {
+          "no": 2,
+          "name": "徐欣瑩",
+          "gender": "女",
+          "party": "中國國民黨",
+          "party_short": "國民黨",
+          "camp": "blue",
+          "votes": 122785,
+          "vote_pct": 40.38,
+          "rank": 2,
+          "portrait": {
+            "file": "assets/portraits/徐欣瑩.webp",
+            "top": -12.3,
+            "kind": "provided"
+          }
+        },
+        {
+          "no": 3,
+          "name": "朱定瑀",
+          "gender": "男",
+          "party": "無黨籍及未經政黨推薦",
+          "party_short": "無黨籍",
+          "camp": "other",
+          "votes": 6888,
+          "vote_pct": 2.27,
+          "rank": 3,
+          "portrait": {
+            "file": "assets/silhouettes/male.webp",
+            "top": -12.09,
+            "kind": "silhouette"
+          }
+        }
+      ],
+      "source_url": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/10004000000000000.html"
+    },
+    {
+      "code": "10005",
+      "county": "苗栗縣",
+      "type": "縣長",
+      "region": "中部",
+      "progress_pct": 100.0,
+      "total_votes": 284378,
+      "winner": "鍾東錦",
+      "winner_party": "中國國民黨",
+      "winner_party_short": "國民黨",
+      "winner_camp": "blue",
+      "margin": 69456,
+      "margin_pct": 24.42,
+      "close": false,
+      "candidates": [
+        {
+          "no": 2,
+          "name": "鍾東錦",
+          "gender": "男",
+          "party": "中國國民黨",
+          "party_short": "國民黨",
+          "camp": "blue",
+          "votes": 176917,
+          "vote_pct": 62.21,
+          "rank": 1,
+          "portrait": {
+            "file": "assets/portraits/鍾東錦.webp",
+            "top": -10.61,
+            "kind": "provided"
+          }
+        },
+        {
+          "no": 1,
+          "name": "陳品安",
+          "gender": "女",
+          "party": "民主進步黨",
+          "party_short": "民進黨",
+          "camp": "green",
+          "votes": 107461,
+          "vote_pct": 37.79,
+          "rank": 2,
+          "portrait": {
+            "file": "assets/portraits/陳品安.webp",
+            "top": -12.94,
+            "kind": "provided"
+          }
+        }
+      ],
+      "source_url": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/10005000000000000.html"
+    },
+    {
+      "code": "10007",
+      "county": "彰化縣",
+      "type": "縣長",
+      "region": "中部",
+      "progress_pct": 100.0,
+      "total_votes": 650833,
+      "winner": "陳素月",
+      "winner_party": "民主進步黨",
+      "winner_party_short": "民進黨",
+      "winner_camp": "green",
+      "margin": 35443,
+      "margin_pct": 5.45,
+      "close": false,
+      "candidates": [
+        {
+          "no": 1,
+          "name": "陳素月",
+          "gender": "女",
+          "party": "民主進步黨",
+          "party_short": "民進黨",
+          "camp": "green",
+          "votes": 300929,
+          "vote_pct": 46.24,
+          "rank": 1,
+          "portrait": {
+            "file": "assets/portraits/陳素月.webp",
+            "top": -6.79,
+            "kind": "provided"
+          }
+        },
+        {
+          "no": 2,
+          "name": "魏平政",
+          "gender": "男",
+          "party": "中國國民黨",
+          "party_short": "國民黨",
+          "camp": "blue",
+          "votes": 265486,
+          "vote_pct": 40.79,
+          "rank": 2,
+          "portrait": {
+            "file": "assets/portraits/魏平政.webp",
+            "top": -10.61,
+            "kind": "provided"
+          }
+        },
+        {
+          "no": 3,
+          "name": "邱建富",
+          "gender": "男",
+          "party": "無黨籍及未經政黨推薦",
+          "party_short": "無黨籍",
+          "camp": "other",
+          "votes": 75633,
+          "vote_pct": 11.62,
+          "rank": 3,
+          "portrait": {
+            "file": "assets/portraits/邱建富.webp",
+            "top": -11.03,
+            "kind": "provided"
+          }
+        },
+        {
+          "no": 4,
+          "name": "陳重嘉",
+          "gender": "男",
+          "party": "無黨籍及未經政黨推薦",
+          "party_short": "無黨籍",
+          "camp": "other",
+          "votes": 8785,
+          "vote_pct": 1.35,
+          "rank": 4,
+          "portrait": {
+            "file": "assets/silhouettes/male.webp",
+            "top": -12.09,
+            "kind": "silhouette"
+          }
+        }
+      ],
+      "source_url": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/10007000000000000.html"
+    },
+    {
+      "code": "10008",
+      "county": "南投縣",
+      "type": "縣長",
+      "region": "中部",
+      "progress_pct": 100.0,
+      "total_votes": 271863,
+      "winner": "許淑華",
+      "winner_party": "中國國民黨",
+      "winner_party_short": "國民黨",
+      "winner_camp": "blue",
+      "margin": 67947,
+      "margin_pct": 25.0,
+      "close": false,
+      "candidates": [
+        {
+          "no": 1,
+          "name": "許淑華",
+          "gender": "女",
+          "party": "中國國民黨",
+          "party_short": "國民黨",
+          "camp": "blue",
+          "votes": 169905,
+          "vote_pct": 62.5,
+          "rank": 1,
+          "portrait": {
+            "file": "assets/portraits/許淑華.webp",
+            "top": -8.27,
+            "kind": "provided"
+          }
+        },
+        {
+          "no": 2,
+          "name": "温世政",
+          "gender": "男",
+          "party": "民主進步黨",
+          "party_short": "民進黨",
+          "camp": "green",
+          "votes": 101958,
+          "vote_pct": 37.5,
+          "rank": 2,
+          "portrait": {
+            "file": "assets/portraits/温世政.webp",
+            "top": -11.67,
+            "kind": "provided"
+          }
+        }
+      ],
+      "source_url": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/10008000000000000.html"
+    },
+    {
+      "code": "10009",
+      "county": "雲林縣",
+      "type": "縣長",
+      "region": "中部",
+      "progress_pct": 100.0,
+      "total_votes": 362473,
+      "winner": "劉建國",
+      "winner_party": "民主進步黨",
+      "winner_party_short": "民進黨",
+      "winner_camp": "green",
+      "margin": 173,
+      "margin_pct": 0.05,
+      "close": true,
+      "candidates": [
+        {
+          "no": 3,
+          "name": "劉建國",
+          "gender": "男",
+          "party": "民主進步黨",
+          "party_short": "民進黨",
+          "camp": "green",
+          "votes": 178357,
+          "vote_pct": 49.21,
+          "rank": 1,
+          "portrait": {
+            "file": "assets/portraits/劉建國.webp",
+            "top": -10.18,
+            "kind": "provided"
+          }
+        },
+        {
+          "no": 2,
+          "name": "張嘉郡",
+          "gender": "女",
+          "party": "中國國民黨",
+          "party_short": "國民黨",
+          "camp": "blue",
+          "votes": 178184,
+          "vote_pct": 49.16,
+          "rank": 2,
+          "portrait": {
+            "file": "assets/portraits/張嘉郡.webp",
+            "top": -9.76,
+            "kind": "provided"
+          }
+        },
+        {
+          "no": 1,
+          "name": "吳炳輝",
+          "gender": "男",
+          "party": "無黨籍及未經政黨推薦",
+          "party_short": "無黨籍",
+          "camp": "other",
+          "votes": 3103,
+          "vote_pct": 0.86,
+          "rank": 3,
+          "portrait": {
+            "file": "assets/silhouettes/male.webp",
+            "top": -12.09,
+            "kind": "silhouette"
+          }
+        },
+        {
+          "no": 4,
+          "name": "林佳瑜",
+          "gender": "男",
+          "party": "無黨籍及未經政黨推薦",
+          "party_short": "無黨籍",
+          "camp": "other",
+          "votes": 2829,
+          "vote_pct": 0.78,
+          "rank": 4,
+          "portrait": {
+            "file": "assets/silhouettes/male.webp",
+            "top": -12.09,
+            "kind": "silhouette"
+          }
+        }
+      ],
+      "source_url": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/10009000000000000.html"
+    },
+    {
+      "code": "10010",
+      "county": "嘉義縣",
+      "type": "縣長",
+      "region": "南部",
+      "progress_pct": 100.0,
+      "total_votes": 266783,
+      "winner": "蔡易餘",
+      "winner_party": "民主進步黨",
+      "winner_party_short": "民進黨",
+      "winner_camp": "green",
+      "margin": 31297,
+      "margin_pct": 11.74,
+      "close": false,
+      "candidates": [
+        {
+          "no": 2,
+          "name": "蔡易餘",
+          "gender": "男",
+          "party": "民主進步黨",
+          "party_short": "民進黨",
+          "camp": "green",
+          "votes": 149040,
+          "vote_pct": 55.87,
+          "rank": 1,
+          "portrait": {
+            "file": "assets/portraits/蔡易餘.webp",
+            "top": -20.36,
+            "kind": "provided"
+          }
+        },
+        {
+          "no": 1,
+          "name": "吳品叡",
+          "gender": "女",
+          "party": "無黨籍及未經政黨推薦",
+          "party_short": "無黨籍",
+          "camp": "other",
+          "votes": 117743,
+          "vote_pct": 44.13,
+          "rank": 2,
+          "portrait": {
+            "file": "assets/portraits/吳品叡.webp",
+            "top": -12.52,
+            "kind": "provided"
+          }
+        }
+      ],
+      "source_url": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/10010000000000000.html"
+    },
+    {
+      "code": "10013",
+      "county": "屏東縣",
+      "type": "縣長",
+      "region": "南部",
+      "progress_pct": 100.0,
+      "total_votes": 440972,
+      "winner": "周春米",
+      "winner_party": "民主進步黨",
+      "winner_party_short": "民進黨",
+      "winner_camp": "green",
+      "margin": 101066,
+      "margin_pct": 22.92,
+      "close": false,
+      "candidates": [
+        {
+          "no": 2,
+          "name": "周春米",
+          "gender": "女",
+          "party": "民主進步黨",
+          "party_short": "民進黨",
+          "camp": "green",
+          "votes": 271019,
+          "vote_pct": 61.46,
+          "rank": 1,
+          "portrait": {
+            "file": "assets/portraits/周春米.webp",
+            "top": -19.73,
+            "kind": "provided"
+          }
+        },
+        {
+          "no": 1,
+          "name": "蘇清泉",
+          "gender": "男",
+          "party": "中國國民黨",
+          "party_short": "國民黨",
+          "camp": "blue",
+          "votes": 169953,
+          "vote_pct": 38.54,
+          "rank": 2,
+          "portrait": {
+            "file": "assets/portraits/蘇清泉.webp",
+            "top": -12.3,
+            "kind": "provided"
+          }
+        }
+      ],
+      "source_url": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/10013000000000000.html"
+    },
+    {
+      "code": "10002",
+      "county": "宜蘭縣",
+      "type": "縣長",
+      "region": "北部",
+      "progress_pct": 100.0,
+      "total_votes": 245288,
+      "winner": "林國漳",
+      "winner_party": "民主進步黨",
+      "winner_party_short": "民進黨",
+      "winner_camp": "green",
+      "margin": 23093,
+      "margin_pct": 9.41,
+      "close": false,
+      "candidates": [
+        {
+          "no": 1,
+          "name": "林國漳",
+          "gender": "男",
+          "party": "民主進步黨",
+          "party_short": "民進黨",
+          "camp": "green",
+          "votes": 131828,
+          "vote_pct": 53.74,
+          "rank": 1,
+          "portrait": {
+            "file": "assets/portraits/林國漳.webp",
+            "top": -15.91,
+            "kind": "provided"
+          }
+        },
+        {
+          "no": 3,
+          "name": "吳宗憲",
+          "gender": "男",
+          "party": "中國國民黨",
+          "party_short": "國民黨",
+          "camp": "blue",
+          "votes": 108735,
+          "vote_pct": 44.33,
+          "rank": 2,
+          "portrait": {
+            "file": "assets/portraits/吳宗憲.webp",
+            "top": -16.33,
+            "kind": "provided"
+          }
+        },
+        {
+          "no": 5,
+          "name": "楊鉯婷",
+          "gender": "女",
+          "party": "無黨籍及未經政黨推薦",
+          "party_short": "無黨籍",
+          "camp": "other",
+          "votes": 2278,
+          "vote_pct": 0.93,
+          "rank": 3,
+          "portrait": {
+            "file": "assets/silhouettes/female.webp",
+            "top": -12.3,
+            "kind": "silhouette"
+          }
+        },
+        {
+          "no": 2,
+          "name": "陳宏毅",
+          "gender": "男",
+          "party": "無黨籍及未經政黨推薦",
+          "party_short": "無黨籍",
+          "camp": "other",
+          "votes": 1570,
+          "vote_pct": 0.64,
+          "rank": 4,
+          "portrait": {
+            "file": "assets/silhouettes/male.webp",
+            "top": -12.09,
+            "kind": "silhouette"
+          }
+        },
+        {
+          "no": 4,
+          "name": "劉燦輝",
+          "gender": "男",
+          "party": "無黨籍及未經政黨推薦",
+          "party_short": "無黨籍",
+          "camp": "other",
+          "votes": 877,
+          "vote_pct": 0.36,
+          "rank": 5,
+          "portrait": {
+            "file": "assets/silhouettes/male.webp",
+            "top": -12.09,
+            "kind": "silhouette"
+          }
+        }
+      ],
+      "source_url": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/10002000000000000.html"
+    },
+    {
+      "code": "10015",
+      "county": "花蓮縣",
+      "type": "縣長",
+      "region": "東部",
+      "progress_pct": 100.0,
+      "total_votes": 167302,
+      "winner": "游淑貞",
+      "winner_party": "中國國民黨",
+      "winner_party_short": "國民黨",
+      "winner_camp": "blue",
+      "margin": 357,
+      "margin_pct": 0.21,
+      "close": true,
+      "candidates": [
+        {
+          "no": 3,
+          "name": "游淑貞",
+          "gender": "女",
+          "party": "中國國民黨",
+          "party_short": "國民黨",
+          "camp": "blue",
+          "votes": 63013,
+          "vote_pct": 37.66,
+          "rank": 1,
+          "portrait": {
+            "file": "assets/portraits/游淑貞.webp",
+            "top": -11.24,
+            "kind": "provided"
+          }
+        },
+        {
+          "no": 2,
+          "name": "張峻",
+          "gender": "男",
+          "party": "無黨籍及未經政黨推薦",
+          "party_short": "無黨籍",
+          "camp": "other",
+          "votes": 62656,
+          "vote_pct": 37.45,
+          "rank": 2,
+          "portrait": {
+            "file": "assets/silhouettes/male.webp",
+            "top": -12.09,
+            "kind": "silhouette"
+          }
+        },
+        {
+          "no": 1,
+          "name": "魏嘉賢",
+          "gender": "男",
+          "party": "無黨籍及未經政黨推薦",
+          "party_short": "無黨籍",
+          "camp": "other",
+          "votes": 41013,
+          "vote_pct": 24.51,
+          "rank": 3,
+          "portrait": {
+            "file": "assets/portraits/魏嘉賢.webp",
+            "top": -12.52,
+            "kind": "provided"
+          }
+        },
+        {
+          "no": 4,
+          "name": "羅佩秦",
+          "gender": "男",
+          "party": "台灣工黨",
+          "party_short": "台灣工黨",
+          "camp": "other",
+          "votes": 620,
+          "vote_pct": 0.37,
+          "rank": 4,
+          "portrait": {
+            "file": "assets/silhouettes/male.webp",
+            "top": -12.09,
+            "kind": "silhouette"
+          }
+        }
+      ],
+      "source_url": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/10015000000000000.html"
+    },
+    {
+      "code": "10014",
+      "county": "臺東縣",
+      "type": "縣長",
+      "region": "東部",
+      "progress_pct": 100.0,
+      "total_votes": 112213,
+      "winner": "吳秀華",
+      "winner_party": "中國國民黨",
+      "winner_party_short": "國民黨",
+      "winner_camp": "blue",
+      "margin": 28013,
+      "margin_pct": 24.96,
+      "close": false,
+      "candidates": [
+        {
+          "no": 4,
+          "name": "吳秀華",
+          "gender": "女",
+          "party": "中國國民黨",
+          "party_short": "國民黨",
+          "camp": "blue",
+          "votes": 68845,
+          "vote_pct": 61.35,
+          "rank": 1,
+          "portrait": {
+            "file": "assets/portraits/吳秀華.webp",
+            "top": -11.88,
+            "kind": "provided"
+          }
+        },
+        {
+          "no": 2,
+          "name": "陳瑩",
+          "gender": "女",
+          "party": "民主進步黨",
+          "party_short": "民進黨",
+          "camp": "green",
+          "votes": 40832,
+          "vote_pct": 36.39,
+          "rank": 2,
+          "portrait": {
+            "file": "assets/portraits/陳瑩.webp",
+            "top": -13.15,
+            "kind": "provided"
+          }
+        },
+        {
+          "no": 1,
+          "name": "李吳穎智",
+          "gender": "男",
+          "party": "無黨籍及未經政黨推薦",
+          "party_short": "無黨籍",
+          "camp": "other",
+          "votes": 1374,
+          "vote_pct": 1.22,
+          "rank": 3,
+          "portrait": {
+            "file": "assets/silhouettes/male.webp",
+            "top": -12.09,
+            "kind": "silhouette"
+          }
+        },
+        {
+          "no": 3,
+          "name": "王志偉",
+          "gender": "男",
+          "party": "無黨籍及未經政黨推薦",
+          "party_short": "無黨籍",
+          "camp": "other",
+          "votes": 1162,
+          "vote_pct": 1.04,
+          "rank": 4,
+          "portrait": {
+            "file": "assets/silhouettes/male.webp",
+            "top": -12.09,
+            "kind": "silhouette"
+          }
+        }
+      ],
+      "source_url": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/10014000000000000.html"
+    },
+    {
+      "code": "10016",
+      "county": "澎湖縣",
+      "type": "縣長",
+      "region": "離島",
+      "progress_pct": 100.0,
+      "total_votes": 51688,
+      "winner": "陳振中",
+      "winner_party": "中國國民黨",
+      "winner_party_short": "國民黨",
+      "winner_camp": "blue",
+      "margin": 5634,
+      "margin_pct": 10.9,
+      "close": false,
+      "candidates": [
+        {
+          "no": 5,
+          "name": "陳振中",
+          "gender": "男",
+          "party": "中國國民黨",
+          "party_short": "國民黨",
+          "camp": "blue",
+          "votes": 21832,
+          "vote_pct": 42.24,
+          "rank": 1,
+          "portrait": {
+            "file": "assets/portraits/陳振中.webp",
+            "top": -14.42,
+            "kind": "provided"
+          }
+        },
+        {
+          "no": 4,
+          "name": "吳淑瑾",
+          "gender": "女",
+          "party": "民主進步黨",
+          "party_short": "民進黨",
+          "camp": "green",
+          "votes": 16198,
+          "vote_pct": 31.34,
+          "rank": 2,
+          "portrait": {
+            "file": "assets/portraits/吳淑瑾.webp",
+            "top": -14.21,
+            "kind": "provided"
+          }
+        },
+        {
+          "no": 3,
+          "name": "葉竹林",
+          "gender": "男",
+          "party": "無黨籍及未經政黨推薦",
+          "party_short": "無黨籍",
+          "camp": "other",
+          "votes": 10313,
+          "vote_pct": 19.95,
+          "rank": 3,
+          "portrait": {
+            "file": "assets/silhouettes/male.webp",
+            "top": -12.09,
+            "kind": "silhouette"
+          }
+        },
+        {
+          "no": 1,
+          "name": "許智富",
+          "gender": "男",
+          "party": "無黨籍及未經政黨推薦",
+          "party_short": "無黨籍",
+          "camp": "other",
+          "votes": 2106,
+          "vote_pct": 4.07,
+          "rank": 4,
+          "portrait": {
+            "file": "assets/silhouettes/male.webp",
+            "top": -12.09,
+            "kind": "silhouette"
+          }
+        },
+        {
+          "no": 2,
+          "name": "周倪安",
+          "gender": "女",
+          "party": "台聯黨",
+          "party_short": "台聯黨",
+          "camp": "other",
+          "votes": 790,
+          "vote_pct": 1.53,
+          "rank": 5,
+          "portrait": {
+            "file": "assets/silhouettes/female.webp",
+            "top": -12.3,
+            "kind": "silhouette"
+          }
+        },
+        {
+          "no": 6,
+          "name": "陳盡川",
+          "gender": "男",
+          "party": "無黨籍及未經政黨推薦",
+          "party_short": "無黨籍",
+          "camp": "other",
+          "votes": 449,
+          "vote_pct": 0.87,
+          "rank": 6,
+          "portrait": {
+            "file": "assets/silhouettes/male.webp",
+            "top": -12.09,
+            "kind": "silhouette"
+          }
+        }
+      ],
+      "source_url": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/10016000000000000.html"
+    },
+    {
+      "code": "09020",
+      "county": "金門縣",
+      "type": "縣長",
+      "region": "離島",
+      "progress_pct": 100.0,
+      "total_votes": 45277,
+      "winner": "陳玉珍",
+      "winner_party": "中國國民黨",
+      "winner_party_short": "國民黨",
+      "winner_camp": "blue",
+      "margin": 15497,
+      "margin_pct": 34.23,
+      "close": false,
+      "candidates": [
+        {
+          "no": 5,
+          "name": "陳玉珍",
+          "gender": "女",
+          "party": "中國國民黨",
+          "party_short": "國民黨",
+          "camp": "blue",
+          "votes": 28750,
+          "vote_pct": 63.5,
+          "rank": 1,
+          "portrait": {
+            "file": "assets/portraits/陳玉珍.webp",
+            "top": -18.03,
+            "kind": "provided"
+          }
+        },
+        {
+          "no": 2,
+          "name": "李文良",
+          "gender": "男",
+          "party": "無黨籍及未經政黨推薦",
+          "party_short": "無黨籍",
+          "camp": "other",
+          "votes": 13253,
+          "vote_pct": 29.27,
+          "rank": 2,
+          "portrait": {
+            "file": "assets/portraits/李文良.webp",
+            "top": -12.73,
+            "kind": "provided"
+          }
+        },
+        {
+          "no": 1,
+          "name": "張國威",
+          "gender": "男",
+          "party": "無黨籍及未經政黨推薦",
+          "party_short": "無黨籍",
+          "camp": "other",
+          "votes": 1040,
+          "vote_pct": 2.3,
+          "rank": 3,
+          "portrait": {
+            "file": "assets/silhouettes/male.webp",
+            "top": -12.09,
+            "kind": "silhouette"
+          }
+        },
+        {
+          "no": 6,
+          "name": "梁文韜",
+          "gender": "男",
+          "party": "無黨籍及未經政黨推薦",
+          "party_short": "無黨籍",
+          "camp": "other",
+          "votes": 763,
+          "vote_pct": 1.69,
+          "rank": 4,
+          "portrait": {
+            "file": "assets/silhouettes/male.webp",
+            "top": -12.09,
+            "kind": "silhouette"
+          }
+        },
+        {
+          "no": 7,
+          "name": "黃世團",
+          "gender": "男",
+          "party": "無黨籍及未經政黨推薦",
+          "party_short": "無黨籍",
+          "camp": "other",
+          "votes": 720,
+          "vote_pct": 1.59,
+          "rank": 5,
+          "portrait": {
+            "file": "assets/silhouettes/male.webp",
+            "top": -12.09,
+            "kind": "silhouette"
+          }
+        },
+        {
+          "no": 3,
+          "name": "洪和成",
+          "gender": "男",
+          "party": "無黨籍及未經政黨推薦",
+          "party_short": "無黨籍",
+          "camp": "other",
+          "votes": 606,
+          "vote_pct": 1.34,
+          "rank": 6,
+          "portrait": {
+            "file": "assets/silhouettes/male.webp",
+            "top": -12.09,
+            "kind": "silhouette"
+          }
+        },
+        {
+          "no": 4,
+          "name": "張火木",
+          "gender": "男",
+          "party": "無黨籍及未經政黨推薦",
+          "party_short": "無黨籍",
+          "camp": "other",
+          "votes": 145,
+          "vote_pct": 0.32,
+          "rank": 7,
+          "portrait": {
+            "file": "assets/silhouettes/male.webp",
+            "top": -12.09,
+            "kind": "silhouette"
+          }
+        }
+      ],
+      "source_url": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/09020000000000000.html"
+    },
+    {
+      "code": "09007",
+      "county": "連江縣",
+      "type": "縣長",
+      "region": "離島",
+      "progress_pct": 100.0,
+      "total_votes": 7705,
+      "winner": "王忠銘",
+      "winner_party": "中國國民黨",
+      "winner_party_short": "國民黨",
+      "winner_camp": "blue",
+      "margin": 1283,
+      "margin_pct": 16.66,
+      "close": false,
+      "candidates": [
+        {
+          "no": 1,
+          "name": "王忠銘",
+          "gender": "男",
+          "party": "中國國民黨",
+          "party_short": "國民黨",
+          "camp": "blue",
+          "votes": 4494,
+          "vote_pct": 58.33,
+          "rank": 1,
+          "portrait": {
+            "file": "assets/portraits/王忠銘.webp",
+            "top": -12.09,
+            "kind": "provided"
+          }
+        },
+        {
+          "no": 2,
+          "name": "曹爾元",
+          "gender": "男",
+          "party": "無黨籍及未經政黨推薦",
+          "party_short": "無黨籍",
+          "camp": "other",
+          "votes": 3211,
+          "vote_pct": 41.67,
+          "rank": 2,
+          "portrait": {
+            "file": "assets/portraits/曹爾元.webp",
+            "top": -12.09,
+            "kind": "provided"
+          }
+        }
+      ],
+      "source_url": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/09007000000000000.html"
+    },
+    {
+      "code": "10017",
+      "county": "基隆市",
+      "type": "市長",
+      "region": "北部",
+      "progress_pct": 100.0,
+      "total_votes": 194905,
+      "winner": "謝國樑",
+      "winner_party": "中國國民黨",
+      "winner_party_short": "國民黨",
+      "winner_camp": "blue",
+      "margin": 7125,
+      "margin_pct": 3.65,
+      "close": false,
+      "candidates": [
+        {
+          "no": 3,
+          "name": "謝國樑",
+          "gender": "男",
+          "party": "中國國民黨",
+          "party_short": "國民黨",
+          "camp": "blue",
+          "votes": 99915,
+          "vote_pct": 51.26,
+          "rank": 1,
+          "portrait": {
+            "file": "assets/portraits/謝國樑.webp",
+            "top": -13.36,
+            "kind": "provided"
+          }
+        },
+        {
+          "no": 1,
+          "name": "童子瑋",
+          "gender": "男",
+          "party": "民主進步黨",
+          "party_short": "民進黨",
+          "camp": "green",
+          "votes": 92790,
+          "vote_pct": 47.61,
+          "rank": 2,
+          "portrait": {
+            "file": "assets/portraits/童子瑋.webp",
+            "top": -10.82,
+            "kind": "provided"
+          }
+        },
+        {
+          "no": 2,
+          "name": "魏造文",
+          "gender": "男",
+          "party": "無黨籍及未經政黨推薦",
+          "party_short": "無黨籍",
+          "camp": "other",
+          "votes": 2200,
+          "vote_pct": 1.13,
+          "rank": 3,
+          "portrait": {
+            "file": "assets/silhouettes/male.webp",
+            "top": -12.09,
+            "kind": "silhouette"
+          }
+        }
+      ],
+      "source_url": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/10017000000000000.html"
+    },
+    {
+      "code": "10018",
+      "county": "新竹市",
+      "type": "市長",
+      "region": "北部",
+      "progress_pct": 100.0,
+      "total_votes": 224842,
+      "winner": "高虹安",
+      "winner_party": "無黨籍及未經政黨推薦",
+      "winner_party_short": "無黨籍",
+      "winner_camp": "other",
+      "margin": 39898,
+      "margin_pct": 17.74,
+      "close": false,
+      "candidates": [
+        {
+          "no": 1,
+          "name": "高虹安",
+          "gender": "女",
+          "party": "無黨籍及未經政黨推薦",
+          "party_short": "無黨籍",
+          "camp": "other",
+          "votes": 129159,
+          "vote_pct": 57.44,
+          "rank": 1,
+          "portrait": {
+            "file": "assets/portraits/高虹安.webp",
+            "top": -5.52,
+            "kind": "provided"
+          }
+        },
+        {
+          "no": 3,
+          "name": "莊競程",
+          "gender": "男",
+          "party": "民主進步黨",
+          "party_short": "民進黨",
+          "camp": "green",
+          "votes": 89261,
+          "vote_pct": 39.7,
+          "rank": 2,
+          "portrait": {
+            "file": "assets/portraits/莊競程.webp",
+            "top": -10.18,
+            "kind": "provided"
+          }
+        },
+        {
+          "no": 2,
+          "name": "何志勇",
+          "gender": "男",
+          "party": "無黨籍及未經政黨推薦",
+          "party_short": "無黨籍",
+          "camp": "other",
+          "votes": 6422,
+          "vote_pct": 2.86,
+          "rank": 3,
+          "portrait": {
+            "file": "assets/silhouettes/male.webp",
+            "top": -12.09,
+            "kind": "silhouette"
+          }
+        }
+      ],
+      "source_url": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/10018000000000000.html"
+    },
+    {
+      "code": "10020",
+      "county": "嘉義市",
+      "type": "市長",
+      "region": "南部",
+      "progress_pct": 100.0,
+      "total_votes": 131034,
+      "winner": "王美惠",
+      "winner_party": "民主進步黨",
+      "winner_party_short": "民進黨",
+      "winner_camp": "green",
+      "margin": 14451,
+      "margin_pct": 11.03,
+      "close": false,
+      "candidates": [
+        {
+          "no": 4,
+          "name": "王美惠",
+          "gender": "女",
+          "party": "民主進步黨",
+          "party_short": "民進黨",
+          "camp": "green",
+          "votes": 69815,
+          "vote_pct": 53.28,
+          "rank": 1,
+          "portrait": {
+            "file": "assets/portraits/王美惠.webp",
+            "top": -14.42,
+            "kind": "provided"
+          }
+        },
+        {
+          "no": 3,
+          "name": "張啓楷",
+          "gender": "男",
+          "party": "台灣民眾黨",
+          "party_short": "民眾黨",
+          "camp": "white",
+          "votes": 55364,
+          "vote_pct": 42.25,
+          "rank": 2,
+          "portrait": {
+            "file": "assets/portraits/張啓楷.webp",
+            "top": -8.48,
+            "kind": "provided"
+          }
+        },
+        {
+          "no": 5,
+          "name": "黃宏成台灣阿成世界偉人財神總統",
+          "gender": "男",
+          "party": "無黨籍及未經政黨推薦",
+          "party_short": "無黨籍",
+          "camp": "other",
+          "votes": 3175,
+          "vote_pct": 2.42,
+          "rank": 3,
+          "portrait": {
+            "file": "assets/silhouettes/male.webp",
+            "top": -12.09,
+            "kind": "silhouette"
+          }
+        },
+        {
+          "no": 2,
+          "name": "陳愷璜",
+          "gender": "男",
+          "party": "無黨籍及未經政黨推薦",
+          "party_short": "無黨籍",
+          "camp": "other",
+          "votes": 2240,
+          "vote_pct": 1.71,
+          "rank": 4,
+          "portrait": {
+            "file": "assets/silhouettes/male.webp",
+            "top": -12.09,
+            "kind": "silhouette"
+          }
+        },
+        {
+          "no": 1,
+          "name": "王義成",
+          "gender": "男",
+          "party": "無黨籍及未經政黨推薦",
+          "party_short": "無黨籍",
+          "camp": "other",
+          "votes": 440,
+          "vote_pct": 0.34,
+          "rank": 5,
+          "portrait": {
+            "file": "assets/silhouettes/male.webp",
+            "top": -12.09,
+            "kind": "silhouette"
+          }
+        }
+      ],
+      "source_url": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/10020000000000000.html"
+    }
+  ]
+}

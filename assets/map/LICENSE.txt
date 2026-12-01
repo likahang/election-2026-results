@@ -1,0 +1,12 @@
+縣市界線來源：內政部國土測繪中心「直轄市、縣市界線（TWD97經緯度）」
+資料版本：COUNTY_MOI_1140318（2025-03-18）
+授權：政府資料開放授權條款第 1 版
+https://data.gov.tw/license
+https://data.gov.tw/datasets/7442
+
+本資料集經 plotdb/pdmaptw v2.4.0 轉為 WGS84 GeoJSON
+（https://github.com/plotdb/pdmaptw ，衍生作品沿用同一授權；產製程式碼為 MIT）
+再由本專案投影、簡化並組成 SVG 插圖，僅供選舉結果示意，不適合作面積量測或套疊分析。
+
+連江縣、金門縣、澎湖縣改列於「離島地區」面板，不畫在本島地圖的真實位置。
+已省略宜蘭縣釣魚臺與高雄市東沙島。

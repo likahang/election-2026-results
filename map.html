@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>2026九合一選舉 政黨版圖</title>
+  <style>
+    @font-face {
+      font-family: "TASA Orbiter";
+      font-style: normal;
+      font-weight: 600;
+      font-display: swap;
+      src: url("assets/fonts/tasa-orbiter-600-latin.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Noto Sans TC";
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+      src: local("Noto Sans CJK TC"), local("Noto Sans CJK TC Regular"),
+           url("assets/fonts/noto-sans-tc-regular-subset.woff") format("woff");
+    }
+    @font-face {
+      font-family: "Noto Sans TC";
+      font-style: normal;
+      font-weight: 600;
+      font-display: swap;
+      src: local("Noto Sans CJK TC Bold"), local("Noto Sans CJK TC"),
+           url("assets/fonts/noto-sans-tc-bold-subset.woff") format("woff");
+    }
+    :root {
+      color-scheme: dark;
+      --ink: #f9fbff;
+      --muted: rgba(249, 251, 255, 0.72);
+      --line: rgba(255, 255, 255, 0.15);
+      --panel: rgba(7, 13, 28, 0.92);
+      --gold: #ffd45a;
+      --dark: #071226;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; max-width: 100%; }
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 18% 10%, rgba(34, 118, 255, 0.28), transparent 28%),
+        radial-gradient(circle at 86% 18%, rgba(255, 59, 72, 0.18), transparent 30%),
+        linear-gradient(135deg, #030812 0%, #071226 54%, #0b1220 100%);
+      color: var(--ink);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      font-weight: 500;
+    }
+    img { max-width: 100%; height: auto; }
+    button { font: inherit; color: inherit; }
+    a { color: var(--gold); }
+    .skip {
+      position: absolute; left: 12px; top: -40px; z-index: 20;
+      padding: 8px 12px; background: #111; color: #fff; border-radius: 6px;
+    }
+    .skip:focus { top: 12px; }
+    .page {
+      width: min(1280px, 100%);
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+    @media (min-width: 768px) { .page { padding: 28px 24px 64px; } }
+    @media (min-width: 1440px) { .page { width: min(1360px, 100%); padding: 32px 32px 72px; } }
+
+    .site-header { display: grid; gap: 10px; margin-bottom: 20px; }
+    .kicker { margin: 0; color: var(--gold); font-size: 13px; font-weight: 600; letter-spacing: 0.12em; }
+    .site-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    .site-nav a {
+      display: inline-flex; align-items: center;
+      padding: 7px 14px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.05);
+      color: var(--ink); text-decoration: none;
+      font-size: 14px; font-weight: 600;
+    }
+    .site-nav a[aria-current="page"] {
+      background: #f9fbff; color: #071226; border-color: #f9fbff;
+    }
+    .site-nav a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .site-header h1 {
+      margin: 0; font-size: clamp(26px, 5vw, 42px); font-weight: 600;
+      line-height: 1.25; letter-spacing: 0.02em;
+    }
+    .site-header h1 .title-rest { margin-left: 0.35em; }
+    @media (max-width: 560px) {
+      .site-header h1 .title-rest { display: block; margin-left: 0; }
+    }
+    .source-line { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+    .source-line strong { color: var(--ink); font-weight: 600; }
+    .source-line .snap { white-space: nowrap; }
+    @media (max-width: 560px) {
+      .source-line .dot { display: none; }
+      .source-line .snap { display: block; }
+    }
+
+    .tally {
+      display: grid; gap: 14px; padding: 16px;
+      border: 1px solid var(--line); border-radius: 16px;
+      background: rgba(7, 13, 28, 0.72); margin-bottom: 16px;
+    }
+    .tally-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline; }
+    .tally-head h2 { margin: 0; font-size: 16px; font-weight: 600; }
+    .tally-head p { margin: 0; color: var(--muted); font-size: 13px; }
+    .tally-seats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (min-width: 700px) { .tally-seats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .seat {
+      display: flex; flex-direction: column; gap: 2px;
+      padding: 12px 14px; border-radius: 12px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-top: 3px solid var(--seat-color);
+    }
+    .seat .label { font-size: 13px; color: var(--muted); }
+    .seat .count {
+      font-family: "TASA Orbiter", "Noto Sans TC", sans-serif;
+      font-weight: 600; font-size: 32px; line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    .seat .count span { font-size: 14px; margin-left: 4px; color: var(--muted); font-family: "Noto Sans TC", sans-serif; font-weight: 500; }
+    .seat-blocks { display: grid; grid-template-columns: repeat(22, minmax(0, 1fr)); gap: 3px; min-height: 12px; }
+    .seat-blocks span { display: block; height: 12px; border-radius: 2px; background: var(--seat-color, #9aa4b2); }
+
+    .map-toolbar {
+      display: flex; flex-wrap: wrap; gap: 10px 16px;
+      align-items: center; margin: 0 0 14px;
+    }
+    .legend { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+    .legend .lg {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 13px; color: var(--muted);
+    }
+    .legend i {
+      display: block; width: 14px; height: 14px; border-radius: 3px;
+      background: var(--swatch); border: 1px solid rgba(255,255,255,0.2);
+    }
+    .legend .lg.close i {
+      background: transparent;
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 0 1px rgba(0,0,0,0.4);
+    }
+    .chip {
+      appearance: none; border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.05); color: var(--ink);
+      border-radius: 999px; padding: 7px 12px;
+      font-size: 13px; font-weight: 600; cursor: pointer; line-height: 1.2;
+    }
+    .chip[aria-pressed="true"] { background: #f9fbff; color: #071226; border-color: #f9fbff; }
+    .chip:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+    .map-layout {
+      width: 100%;
+      margin: 0 auto 8px;
+    }
+    .map-stage {
+      position: relative;
+      width: max-content;
+      max-width: 100%;
+      margin: 0 auto;
+    }
+    .islands-panel {
+      position: absolute;
+      z-index: 2;
+      width: 200px;
+      margin: 0;
+      padding: 14px 8px 6px;
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 14px;
+      background: rgba(8, 16, 32, 0.92);
+    }
+    .islands-title {
+      position: absolute;
+      top: -10px;
+      left: 12px;
+      margin: 0;
+      padding: 0 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      line-height: 1.2;
+      color: var(--ink);
+      background: #0b1428;
+    }
+    .islands-rows { display: grid; }
+    .island-row {
+      display: grid;
+      grid-template-columns: 86px minmax(0, 1fr);
+      gap: 8px;
+      align-items: center;
+      width: 100%;
+      margin: 0;
+      padding: 10px 8px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+    }
+    .island-row + .island-row {
+      border-top: 1px solid rgba(255,255,255,0.12);
+      border-radius: 0;
+    }
+    .island-row svg { display: block; width: 86px; height: 50px; overflow: visible; }
+    .island-row .island-shape { stroke: #c5d2ea; stroke-width: 0.7; stroke-linejoin: round; }
+    .island-row.is-close .island-shape { stroke: #ffd45a; stroke-width: 2.2; }
+    .island-row .island-name { font-size: 15px; font-weight: 600; }
+    .island-row:hover { background: rgba(255,255,255,0.05); }
+    .island-row:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 2px;
+      background: rgba(255,255,255,0.06);
+    }
+    @media (max-width: 559px) {
+      .map-stage { width: 100%; }
+      .map-wrap { width: 100%; max-width: none; }
+      .islands-panel {
+        left: 0;
+        top: -6px;
+        width: min(158px, 42vw);
+        padding: 8px 4px 3px;
+        border-radius: 10px;
+      }
+      .islands-title {
+        font-size: 10px;
+        top: -8px;
+        left: 8px;
+        padding: 0 6px;
+      }
+      .islands-rows {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        align-items: stretch;
+      }
+      .island-row {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1px;
+        min-height: 44px;
+        padding: 2px 1px 3px;
+        border-radius: 6px;
+      }
+      .island-row + .island-row {
+        border-top: 0;
+        border-left: 1px solid rgba(255,255,255,0.12);
+        border-radius: 6px;
+      }
+      .island-row svg { width: 36px; height: 20px; }
+      .island-row .island-name { font-size: 10px; font-weight: 600; letter-spacing: 0; }
+    }
+    .map-wrap {
+      position: relative;
+      width: min(820px, 100%);
+      min-width: 0;
+    }
+    #partyMap {
+      display: block; width: 100%; height: auto;
+      overflow: visible;
+    }
+    .county {
+      stroke: #030812;
+      stroke-width: 1.15;
+      stroke-linejoin: round;
+      cursor: pointer;
+      outline: none;
+    }
+    .county.is-close { stroke: #ffd45a; stroke-width: 2.4; }
+    .county:hover, .county:focus-visible {
+      stroke: #ffffff;
+      stroke-width: 2.6;
+      filter: brightness(1.12);
+    }
+    .county:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 2px;
+    }
+    .map.shade-margin .county.is-close { fill-opacity: 0.62; }
+    .hatch { pointer-events: none; fill: url(#closeHatch); display: none; }
+    .map.shade-margin .hatch { display: inline; }
+    .map-label, .callout-line {
+      pointer-events: none;
+    }
+    .map-label {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-weight: 600;
+      font-size: var(--label-size, 22px);
+      paint-order: stroke;
+      stroke: #071226;
+      stroke-width: var(--label-stroke, 3px);
+      stroke-linejoin: round;
+    }
+    .callout-line { stroke: #f9fbff; stroke-width: 1.1; fill: none; }
+
+    .map-hint { margin: 0 0 16px; color: var(--muted); font-size: 13px; text-align: center; }
+
+    #mapTip {
+      position: fixed; z-index: 30; width: min(280px, calc(100vw - 16px));
+      padding: 10px 12px; border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(8, 16, 32, 0.96);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.45);
+      pointer-events: none;
+    }
+    #mapTip[hidden] { display: none; }
+    .tip-row { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 10px; align-items: center; }
+    .tip-row img { width: 56px; height: 68px; object-fit: contain; object-position: center top; }
+    .tip-county { font-size: 12px; color: var(--muted); }
+    .tip-name { font-size: 18px; font-weight: 600; }
+    .tip-party { font-size: 13px; color: var(--muted); margin-top: 1px; }
+    .tip-votes {
+      margin-top: 4px;
+      font-family: "TASA Orbiter", "Noto Sans TC", sans-serif;
+      font-weight: 600; font-size: 20px;
+      font-variant-numeric: tabular-nums;
+      color: var(--tip-vote, var(--ink));
+    }
+    .tip-share, .tip-margin { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .cand-win {
+      display: inline-block; margin-left: 6px; padding: 1px 6px;
+      border-radius: 3px; background: #ffde43; color: #1b1430;
+      font-size: 12px; font-weight: 600; vertical-align: 2px;
+    }
+
+    dialog {
+      width: min(640px, 100%); max-height: min(90dvh, 900px);
+      margin: auto; padding: 0;
+      border: 1px solid rgba(255,255,255,0.16); border-radius: 18px;
+      background: #0c1528; color: var(--ink);
+      box-shadow: 0 24px 80px rgba(0,0,0,0.55);
+    }
+    dialog::backdrop { background: rgba(0,0,0,0.72); }
+    .dialog-inner { padding: 20px 18px 18px; }
+    .dialog-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; margin-bottom: 14px; }
+    .dialog-head h2 { margin: 0; font-size: 22px; font-weight: 600; line-height: 1.3; }
+    .dialog-sub { margin: 6px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+    .dialog-close {
+      flex: 0 0 auto; width: 40px; height: 40px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.06);
+      cursor: pointer; font-size: 22px; line-height: 1;
+    }
+    .dialog-close:focus-visible { outline: 2px solid var(--gold); }
+    .margin-note { margin: 0 0 14px; padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,0.05); font-size: 14px; line-height: 1.5; }
+    .cand-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .cand-row {
+      display: grid; grid-template-columns: 52px minmax(0, 1fr) auto;
+      gap: 10px; align-items: center; padding: 10px 12px;
+      border-radius: 12px; background: rgba(0,0,0,0.28);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .cand-row.is-winner {
+      border-color: color-mix(in srgb, var(--row-color) 70%, white 12%);
+      background: color-mix(in srgb, var(--row-color) 16%, rgba(0,0,0,0.28));
+    }
+    .cand-photo { width: 52px; height: 64px; overflow: hidden; }
+    .cand-photo img { width: 100%; height: 100%; object-fit: contain; object-position: center top; filter: var(--row-outline, none); }
+    .cand-main { min-width: 0; }
+    .cand-name { font-size: 18px; font-weight: 600; }
+    .cand-party { margin-top: 2px; font-size: 13px; color: var(--muted); }
+    .cand-votes { text-align: right; }
+    .cand-votes .n {
+      font-family: "TASA Orbiter", "Noto Sans TC", sans-serif;
+      font-weight: 600; font-size: 22px; font-variant-numeric: tabular-nums;
+      color: var(--row-vote, var(--ink));
+    }
+    .cand-votes .p { display: block; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+    .bar { grid-column: 1 / -1; height: 6px; border-radius: 99px; background: rgba(255,255,255,0.08); overflow: hidden; }
+    .bar > span { display: block; height: 100%; background: var(--row-color); border-radius: inherit; }
+
+    .site-footer { margin-top: 28px; color: var(--muted); font-size: 12px; line-height: 1.7; overflow-wrap: anywhere; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#partyMap">跳到政黨版圖</a>
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none">
+    <defs>
+      <filter id="portraitOutline-blue" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+        <feMorphology in="SourceAlpha" operator="dilate" radius="2" result="expanded"/>
+        <feComposite in="expanded" in2="SourceAlpha" operator="out" result="outerEdge"/>
+        <feFlood flood-color="#114fff" result="outlineColor"/>
+        <feComposite in="outlineColor" in2="outerEdge" operator="in" result="outline"/>
+        <feMerge><feMergeNode in="outline"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <filter id="portraitOutline-green" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+        <feMorphology in="SourceAlpha" operator="dilate" radius="2" result="expanded"/>
+        <feComposite in="expanded" in2="SourceAlpha" operator="out" result="outerEdge"/>
+        <feFlood flood-color="#30ff48" result="outlineColor"/>
+        <feComposite in="outlineColor" in2="outerEdge" operator="in" result="outline"/>
+        <feMerge><feMergeNode in="outline"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <filter id="portraitOutline-white" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+        <feMorphology in="SourceAlpha" operator="dilate" radius="2" result="expanded"/>
+        <feComposite in="expanded" in2="SourceAlpha" operator="out" result="outerEdge"/>
+        <feFlood flood-color="#6ffdff" result="outlineColor"/>
+        <feComposite in="outlineColor" in2="outerEdge" operator="in" result="outline"/>
+        <feMerge><feMergeNode in="outline"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <filter id="portraitOutline-other" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+        <feMorphology in="SourceAlpha" operator="dilate" radius="2" result="expanded"/>
+        <feComposite in="expanded" in2="SourceAlpha" operator="out" result="outerEdge"/>
+        <feFlood flood-color="#454545" result="outlineColor"/>
+        <feComposite in="outlineColor" in2="outerEdge" operator="in" result="outline"/>
+        <feMerge><feMergeNode in="outline"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="page">
+    <header class="site-header">
+      <p class="kicker">開票結束 · 縣市長</p>
+      <nav class="site-nav" aria-label="結果頁面">
+        <a href="index.html">縣市結果</a>
+        <a href="map.html" aria-current="page">政黨版圖</a>
+      </nav>
+      <h1>2026九合一選舉<span class="title-rest">政黨版圖</span></h1>
+      <p class="source-line">
+        <strong>票數來源：中選會</strong>
+        <span id="snapshotTime"></span>
+      </p>
+    </header>
+
+    <section class="tally" aria-labelledby="tallyTitle">
+      <div class="tally-head">
+        <h2 id="tallyTitle">政黨席次</h2>
+        <p>22 席縣市長，依各縣市得票最高者著色</p>
+      </div>
+      <div class="tally-seats" id="tallySeats"></div>
+      <div class="seat-blocks" id="seatBlocks" aria-hidden="true"></div>
+    </section>
+
+    <div class="map-toolbar">
+      <div class="legend" aria-label="圖例">
+        <span class="lg"><i style="--swatch:#114fff"></i>國民黨</span>
+        <span class="lg"><i style="--swatch:#30ff48"></i>民進黨</span>
+        <span class="lg"><i style="--swatch:#6ffdff"></i>民眾黨</span>
+        <span class="lg"><i style="--swatch:#454545"></i>無黨籍</span>
+        <span class="lg close"><i></i>膠著選區（差距未滿 3%）</span>
+      </div>
+      <button type="button" class="chip" id="shadeToggle" aria-pressed="false">依勝負差距淡化膠著區</button>
+    </div>
+
+    <div class="map-layout">
+      <div class="map-stage">
+        <aside class="islands-panel" aria-label="離島地區">
+          <h2 class="islands-title">離島地區</h2>
+          <div class="islands-rows" id="islandsRows"></div>
+        </aside>
+        <div class="map-wrap">
+          <svg id="partyMap" class="map" viewBox="0 0 700 920" role="group" aria-label="臺灣本島縣市政黨版圖"></svg>
+        </div>
+      </div>
+    </div>
+    <p class="map-hint">將游標移到縣市可看當選人，點選或按 Enter 可開啟詳細票數。</p>
+  </div>
+
+  <div id="mapTip" role="tooltip" hidden></div>
+
+  <dialog id="detailDialog" aria-labelledby="dialogTitle">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <div>
+          <h2 id="dialogTitle"></h2>
+          <p class="dialog-sub" id="dialogSub"></p>
+        </div>
+        <button type="button" class="dialog-close" id="dialogClose" aria-label="關閉">×</button>
+      </div>
+      <p class="margin-note" id="dialogMargin"></p>
+      <ul class="cand-list" id="dialogCands"></ul>
+    </div>
+  </dialog>
+
+  <div class="page" style="padding-top:0">
+    <footer class="site-footer" id="siteFooter"></footer>
+  </div>
+
+  <script type="application/json" id="election-data">{"title":"2026九合一選舉 縣市長選舉結果","election":"2026 九合一 縣市長","source":"中央選舉委員會 vote.cec.gov.tw","source_note":"票數來源：中選會","fetched_from":"https://election-2026-live-stream.onrender.com/api/live","updated_at":"2026-12-01T10:37:46+08:00","cec_updated":null,"timezone":"Asia/Taipei","stale":false,"counties_count":22,"all_complete":true,"tally":{"國民黨":11,"民進黨":10,"民眾黨":0,"無黨籍":1},"regions":{"北部":["臺北市","新北市","基隆市","桃園市","新竹市","新竹縣","宜蘭縣"],"中部":["苗栗縣","臺中市","彰化縣","南投縣","雲林縣"],"南部":["嘉義市","嘉義縣","臺南市","高雄市","屏東縣"],"東部":["花蓮縣","臺東縣"],"離島":["澎湖縣","金門縣","連江縣"]},"close_races":[{"code":"10009","county":"雲林縣","leader":"劉建國","leader_party_short":"民進黨","runner":"張嘉郡","runner_party_short":"國民黨","margin":173,"margin_pct":0.05},{"code":"10015","county":"花蓮縣","leader":"游淑貞","leader_party_short":"國民黨","runner":"張峻","runner_party_short":"無黨籍","margin":357,"margin_pct":0.21},{"code":"66000","county":"臺中市","leader":"何欣純","leader_party_short":"民進黨","runner":"江啟臣","runner_party_short":"國民黨","margin":35079,"margin_pct":2.29},{"code":"65000","county":"新北市","leader":"李四川","leader_party_short":"國民黨","runner":"蘇巧慧","runner_party_short":"民進黨","margin":64925,"margin_pct":2.96}],"notes":["API 回傳的 elected 欄位對所有候選人皆為 true，屬資料標記錯誤，並非全部當選。本頁當選者依各縣市開票率 100%，且得票最高者認定。","API 的 cec_updated 欄位為 null，資料快照時間使用 updated_at。","頁面不顯示已送投票所數。","舊直播頁檔案中沒有 2022 年對照資料，本頁未列入相對 2022 翻盤比較。"],"portraits":{"何欣純":{"file":"assets/portraits/何欣純.webp","top":-12.52},"劉建國":{"file":"assets/portraits/劉建國.webp","top":-10.18},"吳品叡":{"file":"assets/portraits/吳品叡.webp","top":-12.52},"吳宗憲":{"file":"assets/portraits/吳宗憲.webp","top":-16.33},"吳淑瑾":{"file":"assets/portraits/吳淑瑾.webp","top":-14.21},"吳秀華":{"file":"assets/portraits/吳秀華.webp","top":-11.88},"周春米":{"file":"assets/portraits/周春米.webp","top":-19.73},"張啓楷":{"file":"assets/portraits/張啓楷.webp","top":-8.48},"張善政":{"file":"assets/portraits/張善政.webp","top":-7.85},"張嘉郡":{"file":"assets/portraits/張嘉郡.webp","top":-9.76},"徐欣瑩":{"file":"assets/portraits/徐欣瑩.webp","top":-12.3},"曹爾元":{"file":"assets/portraits/曹爾元.webp","top":-12.09},"李四川":{"file":"assets/portraits/李四川.webp","top":-14.21},"李文良":{"file":"assets/portraits/李文良.webp","top":-12.73},"林國漳":{"file":"assets/portraits/林國漳.webp","top":-15.91},"柯志恩":{"file":"assets/portraits/柯志恩.webp","top":-12.09},"江啓臣":{"file":"assets/portraits/江啓臣.webp","top":-11.88},"沈伯洋":{"file":"assets/portraits/沈伯洋.webp","top":-12.3},"游淑貞":{"file":"assets/portraits/游淑貞.webp","top":-11.24},"温世政":{"file":"assets/portraits/温世政.webp","top":-11.67},"王忠銘":{"file":"assets/portraits/王忠銘.webp","top":-12.09},"王美惠":{"file":"assets/portraits/王美惠.webp","top":-14.42},"童子瑋":{"file":"assets/portraits/童子瑋.webp","top":-10.82},"莊競程":{"file":"assets/portraits/莊競程.webp","top":-10.18},"蔡易餘":{"file":"assets/portraits/蔡易餘.webp","top":-20.36},"蔣萬安":{"file":"assets/portraits/蔣萬安.webp","top":-11.88},"蘇巧慧":{"file":"assets/portraits/蘇巧慧.webp","top":-12.09},"蘇清泉":{"file":"assets/portraits/蘇清泉.webp","top":-12.3},"許淑華":{"file":"assets/portraits/許淑華.webp","top":-8.27},"謝國樑":{"file":"assets/portraits/謝國樑.webp","top":-13.36},"謝龍介":{"file":"assets/portraits/謝龍介.webp","top":-10.61},"賴瑞隆":{"file":"assets/portraits/賴瑞隆.webp","top":-13.58},"邱建富":{"file":"assets/portraits/邱建富.webp","top":-11.03},"鄭朝方":{"file":"assets/portraits/鄭朝方.webp","top":-12.94},"鍾東錦":{"file":"assets/portraits/鍾東錦.webp","top":-10.61},"陳亭妃":{"file":"assets/portraits/陳亭妃.webp","top":-8.7},"陳品安":{"file":"assets/portraits/陳品安.webp","top":-12.94},"陳振中":{"file":"assets/portraits/陳振中.webp","top":-14.42},"陳玉珍":{"file":"assets/portraits/陳玉珍.webp","top":-18.03},"陳瑩":{"file":"assets/portraits/陳瑩.webp","top":-13.15},"陳素月":{"file":"assets/portraits/陳素月.webp","top":-6.79},"高虹安":{"file":"assets/portraits/高虹安.webp","top":-5.52},"魏嘉賢":{"file":"assets/portraits/魏嘉賢.webp","top":-12.52},"魏平政":{"file":"assets/portraits/魏平政.webp","top":-10.61},"黃世杰":{"file":"assets/portraits/黃世杰.webp","top":-10.18}},"logos":{"blue":"assets/logos/blue.webp","green":"assets/logos/green.webp","white":"assets/logos/white.webp","other":"assets/logos/other.webp"},"silhouettes":{"male":{"file":"assets/silhouettes/male.webp","top":-12.09},"female":{"file":"assets/silhouettes/female.webp","top":-12.3}},"counties":[{"code":"63000","county":"臺北市","type":"直轄市長","region":"北部","progress_pct":100.0,"total_votes":1454408,"winner":"蔣萬安","winner_party":"中國國民黨","winner_party_short":"國民黨","winner_camp":"blue","margin":116726,"margin_pct":8.03,"close":false,"candidates":[{"no":5,"name":"蔣萬安","gender":"男","party":"中國國民黨","party_short":"國民黨","camp":"blue","votes":781312,"vote_pct":53.72,"rank":1,"portrait":{"file":"assets/portraits/蔣萬安.webp","top":-11.88,"kind":"provided"}},{"no":3,"name":"沈伯洋","gender":"男","party":"民主進步黨","party_short":"民進黨","camp":"green","votes":664586,"vote_pct":45.69,"rank":2,"portrait":{"file":"assets/portraits/沈伯洋.webp","top":-12.3,"kind":"provided"}},{"no":6,"name":"唐新民","gender":"男","party":"三勢團結促進聯盟","party_short":"三勢聯盟","camp":"other","votes":2911,"vote_pct":0.2,"rank":3,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}},{"no":1,"name":"郭璽","gender":"男","party":"台灣麻將最大黨","party_short":"麻將黨","camp":"other","votes":2547,"vote_pct":0.18,"rank":4,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}},{"no":4,"name":"蕭文乾","gender":"男","party":"臺灣SoR無法黨","party_short":"SoR無法黨","camp":"other","votes":2017,"vote_pct":0.14,"rank":5,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}},{"no":2,"name":"林志成","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":1035,"vote_pct":0.07,"rank":6,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}}],"source_url":"https://vote.cec.gov.tw/2026-local/zh-TW/TC/63000000000000000.html"},{"code":"65000","county":"新北市","type":"直轄市長","region":"北部","progress_pct":100.0,"total_votes":2188018,"winner":"李四川","winner_party":"中國國民黨","winner_party_short":"國民黨","winner_camp":"blue","margin":64925,"margin_pct":2.96,"close":true,"candidates":[{"no":3,"name":"李四川","gender":"男","party":"中國國民黨","party_short":"國民黨","camp":"blue","votes":1120555,"vote_pct":51.21,"rank":1,"portrait":{"file":"assets/portraits/李四川.webp","top":-14.21,"kind":"provided"}},{"no":1,"name":"蘇巧慧","gender":"女","party":"民主進步黨","party_short":"民進黨","camp":"green","votes":1055630,"vote_pct":48.25,"rank":2,"portrait":{"file":"assets/portraits/蘇巧慧.webp","top":-12.09,"kind":"provided"}},{"no":2,"name":"蘇輝湟","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":11833,"vote_pct":0.54,"rank":3,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}}],"source_url":"https://vote.cec.gov.tw/2026-local/zh-TW/TC/65000000000000000.html"},{"code":"68000","county":"桃園市","type":"直轄市長","region":"北部","progress_pct":100.0,"total_votes":1162951,"winner":"張善政","winner_party":"中國國民黨","winner_party_short":"國民黨","winner_camp":"blue","margin":132045,"margin_pct":11.36,"close":false,"candidates":[{"no":2,"name":"張善政","gender":"男","party":"中國國民黨","party_short":"國民黨","camp":"blue","votes":647498,"vote_pct":55.68,"rank":1,"portrait":{"file":"assets/portraits/張善政.webp","top":-7.85,"kind":"provided"}},{"no":1,"name":"黃世杰","gender":"男","party":"民主進步黨","party_short":"民進黨","camp":"green","votes":515453,"vote_pct":44.32,"rank":2,"portrait":{"file":"assets/portraits/黃世杰.webp","top":-10.18,"kind":"provided"}}],"source_url":"https://vote.cec.gov.tw/2026-local/zh-TW/TC/68000000000000000.html"},{"code":"66000","county":"臺中市","type":"直轄市長","region":"中部","progress_pct":100.0,"total_votes":1531654,"winner":"何欣純","winner_party":"民主進步黨","winner_party_short":"民進黨","winner_camp":"green","margin":35079,"margin_pct":2.29,"close":true,"candidates":[{"no":1,"name":"何欣純","gender":"女","party":"民主進步黨","party_short":"民進黨","camp":"green","votes":776310,"vote_pct":50.68,"rank":1,"portrait":{"file":"assets/portraits/何欣純.webp","top":-12.52,"kind":"provided"}},{"no":3,"name":"江啟臣","gender":"男","party":"中國國民黨","party_short":"國民黨","camp":"blue","votes":741231,"vote_pct":48.39,"rank":2,"portrait":{"file":"assets/portraits/江啓臣.webp","top":-11.88,"kind":"provided"}},{"no":2,"name":"洪麗華","gender":"女","party":"司法正義黨","party_short":"司法正義黨","camp":"other","votes":14113,"vote_pct":0.92,"rank":3,"portrait":{"file":"assets/silhouettes/female.webp","top":-12.3,"kind":"silhouette"}}],"source_url":"https://vote.cec.gov.tw/2026-local/zh-TW/TC/66000000000000000.html"},{"code":"67000","county":"臺南市","type":"直轄市長","region":"南部","progress_pct":100.0,"total_votes":993441,"winner":"陳亭妃","winner_party":"民主進步黨","winner_party_short":"民進黨","winner_camp":"green","margin":77321,"margin_pct":7.79,"close":false,"candidates":[{"no":3,"name":"陳亭妃","gender":"女","party":"民主進步黨","party_short":"民進黨","camp":"green","votes":521419,"vote_pct":52.49,"rank":1,"portrait":{"file":"assets/portraits/陳亭妃.webp","top":-8.7,"kind":"provided"}},{"no":2,"name":"謝龍介","gender":"男","party":"中國國民黨","party_short":"國民黨","camp":"blue","votes":444098,"vote_pct":44.7,"rank":2,"portrait":{"file":"assets/portraits/謝龍介.webp","top":-10.61,"kind":"provided"}},{"no":4,"name":"葉人文","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":22664,"vote_pct":2.28,"rank":3,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}},{"no":1,"name":"蕭燐洪","gender":"男","party":"臺灣SoR無法黨","party_short":"SoR無法黨","camp":"other","votes":5260,"vote_pct":0.53,"rank":4,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}}],"source_url":"https://vote.cec.gov.tw/2026-local/zh-TW/TC/67000000000000000.html"},{"code":"64000","county":"高雄市","type":"直轄市長","region":"南部","progress_pct":100.0,"total_votes":1464871,"winner":"賴瑞隆","winner_party":"民主進步黨","winner_party_short":"民進黨","winner_camp":"green","margin":104154,"margin_pct":7.11,"close":false,"candidates":[{"no":5,"name":"賴瑞隆","gender":"男","party":"民主進步黨","party_short":"民進黨","camp":"green","votes":774882,"vote_pct":52.9,"rank":1,"portrait":{"file":"assets/portraits/賴瑞隆.webp","top":-13.58,"kind":"provided"}},{"no":3,"name":"柯志恩","gender":"女","party":"中國國民黨","party_short":"國民黨","camp":"blue","votes":670728,"vote_pct":45.79,"rank":2,"portrait":{"file":"assets/portraits/柯志恩.webp","top":-12.09,"kind":"provided"}},{"no":1,"name":"張靜","gender":"男","party":"司法改革黨","party_short":"司法改革黨","camp":"other","votes":7245,"vote_pct":0.49,"rank":3,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}},{"no":4,"name":"洪方隆","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":6452,"vote_pct":0.44,"rank":4,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}},{"no":2,"name":"王肇民","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":5564,"vote_pct":0.38,"rank":5,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}}],"source_url":"https://vote.cec.gov.tw/2026-local/zh-TW/TC/64000000000000000.html"},{"code":"10004","county":"新竹縣","type":"縣長","region":"北部","progress_pct":100.0,"total_votes":304057,"winner":"鄭朝方","winner_party":"民主進步黨","winner_party_short":"民進黨","winner_camp":"green","margin":51599,"margin_pct":16.97,"close":false,"candidates":[{"no":1,"name":"鄭朝方","gender":"男","party":"民主進步黨","party_short":"民進黨","camp":"green","votes":174384,"vote_pct":57.35,"rank":1,"portrait":{"file":"assets/portraits/鄭朝方.webp","top":-12.94,"kind":"provided"}},{"no":2,"name":"徐欣瑩","gender":"女","party":"中國國民黨","party_short":"國民黨","camp":"blue","votes":122785,"vote_pct":40.38,"rank":2,"portrait":{"file":"assets/portraits/徐欣瑩.webp","top":-12.3,"kind":"provided"}},{"no":3,"name":"朱定瑀","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":6888,"vote_pct":2.27,"rank":3,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}}],"source_url":"https://vote.cec.gov.tw/2026-local/zh-TW/TC/10004000000000000.html"},{"code":"10005","county":"苗栗縣","type":"縣長","region":"中部","progress_pct":100.0,"total_votes":284378,"winner":"鍾東錦","winner_party":"中國國民黨","winner_party_short":"國民黨","winner_camp":"blue","margin":69456,"margin_pct":24.42,"close":false,"candidates":[{"no":2,"name":"鍾東錦","gender":"男","party":"中國國民黨","party_short":"國民黨","camp":"blue","votes":176917,"vote_pct":62.21,"rank":1,"portrait":{"file":"assets/portraits/鍾東錦.webp","top":-10.61,"kind":"provided"}},{"no":1,"name":"陳品安","gender":"女","party":"民主進步黨","party_short":"民進黨","camp":"green","votes":107461,"vote_pct":37.79,"rank":2,"portrait":{"file":"assets/portraits/陳品安.webp","top":-12.94,"kind":"provided"}}],"source_url":"https://vote.cec.gov.tw/2026-local/zh-TW/TC/10005000000000000.html"},{"code":"10007","county":"彰化縣","type":"縣長","region":"中部","progress_pct":100.0,"total_votes":650833,"winner":"陳素月","winner_party":"民主進步黨","winner_party_short":"民進黨","winner_camp":"green","margin":35443,"margin_pct":5.45,"close":false,"candidates":[{"no":1,"name":"陳素月","gender":"女","party":"民主進步黨","party_short":"民進黨","camp":"green","votes":300929,"vote_pct":46.24,"rank":1,"portrait":{"file":"assets/portraits/陳素月.webp","top":-6.79,"kind":"provided"}},{"no":2,"name":"魏平政","gender":"男","party":"中國國民黨","party_short":"國民黨","camp":"blue","votes":265486,"vote_pct":40.79,"rank":2,"portrait":{"file":"assets/portraits/魏平政.webp","top":-10.61,"kind":"provided"}},{"no":3,"name":"邱建富","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":75633,"vote_pct":11.62,"rank":3,"portrait":{"file":"assets/portraits/邱建富.webp","top":-11.03,"kind":"provided"}},{"no":4,"name":"陳重嘉","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":8785,"vote_pct":1.35,"rank":4,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}}],"source_url":"https://vote.cec.gov.tw/2026-local/zh-TW/TC/10007000000000000.html"},{"code":"10008","county":"南投縣","type":"縣長","region":"中部","progress_pct":100.0,"total_votes":271863,"winner":"許淑華","winner_party":"中國國民黨","winner_party_short":"國民黨","winner_camp":"blue","margin":67947,"margin_pct":25.0,"close":false,"candidates":[{"no":1,"name":"許淑華","gender":"女","party":"中國國民黨","party_short":"國民黨","camp":"blue","votes":169905,"vote_pct":62.5,"rank":1,"portrait":{"file":"assets/portraits/許淑華.webp","top":-8.27,"kind":"provided"}},{"no":2,"name":"温世政","gender":"男","party":"民主進步黨","party_short":"民進黨","camp":"green","votes":101958,"vote_pct":37.5,"rank":2,"portrait":{"file":"assets/portraits/温世政.webp","top":-11.67,"kind":"provided"}}],"source_url":"https://vote.cec.gov.tw/2026-local/zh-TW/TC/10008000000000000.html"},{"code":"10009","county":"雲林縣","type":"縣長","region":"中部","progress_pct":100.0,"total_votes":362473,"winner":"劉建國","winner_party":"民主進步黨","winner_party_short":"民進黨","winner_camp":"green","margin":173,"margin_pct":0.05,"close":true,"candidates":[{"no":3,"name":"劉建國","gender":"男","party":"民主進步黨","party_short":"民進黨","camp":"green","votes":178357,"vote_pct":49.21,"rank":1,"portrait":{"file":"assets/portraits/劉建國.webp","top":-10.18,"kind":"provided"}},{"no":2,"name":"張嘉郡","gender":"女","party":"中國國民黨","party_short":"國民黨","camp":"blue","votes":178184,"vote_pct":49.16,"rank":2,"portrait":{"file":"assets/portraits/張嘉郡.webp","top":-9.76,"kind":"provided"}},{"no":1,"name":"吳炳輝","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":3103,"vote_pct":0.86,"rank":3,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}},{"no":4,"name":"林佳瑜","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":2829,"vote_pct":0.78,"rank":4,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}}],"source_url":"https://vote.cec.gov.tw/2026-local/zh-TW/TC/10009000000000000.html"},{"code":"10010","county":"嘉義縣","type":"縣長","region":"南部","progress_pct":100.0,"total_votes":266783,"winner":"蔡易餘","winner_party":"民主進步黨","winner_party_short":"民進黨","winner_camp":"green","margin":31297,"margin_pct":11.74,"close":false,"candidates":[{"no":2,"name":"蔡易餘","gender":"男","party":"民主進步黨","party_short":"民進黨","camp":"green","votes":149040,"vote_pct":55.87,"rank":1,"portrait":{"file":"assets/portraits/蔡易餘.webp","top":-20.36,"kind":"provided"}},{"no":1,"name":"吳品叡","gender":"女","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":117743,"vote_pct":44.13,"rank":2,"portrait":{"file":"assets/portraits/吳品叡.webp","top":-12.52,"kind":"provided"}}],"source_url":"https://vote.cec.gov.tw/2026-local/zh-TW/TC/10010000000000000.html"},{"code":"10013","county":"屏東縣","type":"縣長","region":"南部","progress_pct":100.0,"total_votes":440972,"winner":"周春米","winner_party":"民主進步黨","winner_party_short":"民進黨","winner_camp":"green","margin":101066,"margin_pct":22.92,"close":false,"candidates":[{"no":2,"name":"周春米","gender":"女","party":"民主進步黨","party_short":"民進黨","camp":"green","votes":271019,"vote_pct":61.46,"rank":1,"portrait":{"file":"assets/portraits/周春米.webp","top":-19.73,"kind":"provided"}},{"no":1,"name":"蘇清泉","gender":"男","party":"中國國民黨","party_short":"國民黨","camp":"blue","votes":169953,"vote_pct":38.54,"rank":2,"portrait":{"file":"assets/portraits/蘇清泉.webp","top":-12.3,"kind":"provided"}}],"source_url":"https://vote.cec.gov.tw/2026-local/zh-TW/TC/10013000000000000.html"},{"code":"10002","county":"宜蘭縣","type":"縣長","region":"北部","progress_pct":100.0,"total_votes":245288,"winner":"林國漳","winner_party":"民主進步黨","winner_party_short":"民進黨","winner_camp":"green","margin":23093,"margin_pct":9.41,"close":false,"candidates":[{"no":1,"name":"林國漳","gender":"男","party":"民主進步黨","party_short":"民進黨","camp":"green","votes":131828,"vote_pct":53.74,"rank":1,"portrait":{"file":"assets/portraits/林國漳.webp","top":-15.91,"kind":"provided"}},{"no":3,"name":"吳宗憲","gender":"男","party":"中國國民黨","party_short":"國民黨","camp":"blue","votes":108735,"vote_pct":44.33,"rank":2,"portrait":{"file":"assets/portraits/吳宗憲.webp","top":-16.33,"kind":"provided"}},{"no":5,"name":"楊鉯婷","gender":"女","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":2278,"vote_pct":0.93,"rank":3,"portrait":{"file":"assets/silhouettes/female.webp","top":-12.3,"kind":"silhouette"}},{"no":2,"name":"陳宏毅","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":1570,"vote_pct":0.64,"rank":4,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}},{"no":4,"name":"劉燦輝","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":877,"vote_pct":0.36,"rank":5,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}}],"source_url":"https://vote.cec.gov.tw/2026-local/zh-TW/TC/10002000000000000.html"},{"code":"10015","county":"花蓮縣","type":"縣長","region":"東部","progress_pct":100.0,"total_votes":167302,"winner":"游淑貞","winner_party":"中國國民黨","winner_party_short":"國民黨","winner_camp":"blue","margin":357,"margin_pct":0.21,"close":true,"candidates":[{"no":3,"name":"游淑貞","gender":"女","party":"中國國民黨","party_short":"國民黨","camp":"blue","votes":63013,"vote_pct":37.66,"rank":1,"portrait":{"file":"assets/portraits/游淑貞.webp","top":-11.24,"kind":"provided"}},{"no":2,"name":"張峻","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":62656,"vote_pct":37.45,"rank":2,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}},{"no":1,"name":"魏嘉賢","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":41013,"vote_pct":24.51,"rank":3,"portrait":{"file":"assets/portraits/魏嘉賢.webp","top":-12.52,"kind":"provided"}},{"no":4,"name":"羅佩秦","gender":"男","party":"台灣工黨","party_short":"台灣工黨","camp":"other","votes":620,"vote_pct":0.37,"rank":4,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}}],"source_url":"https://vote.cec.gov.tw/2026-local/zh-TW/TC/10015000000000000.html"},{"code":"10014","county":"臺東縣","type":"縣長","region":"東部","progress_pct":100.0,"total_votes":112213,"winner":"吳秀華","winner_party":"中國國民黨","winner_party_short":"國民黨","winner_camp":"blue","margin":28013,"margin_pct":24.96,"close":false,"candidates":[{"no":4,"name":"吳秀華","gender":"女","party":"中國國民黨","party_short":"國民黨","camp":"blue","votes":68845,"vote_pct":61.35,"rank":1,"portrait":{"file":"assets/portraits/吳秀華.webp","top":-11.88,"kind":"provided"}},{"no":2,"name":"陳瑩","gender":"女","party":"民主進步黨","party_short":"民進黨","camp":"green","votes":40832,"vote_pct":36.39,"rank":2,"portrait":{"file":"assets/portraits/陳瑩.webp","top":-13.15,"kind":"provided"}},{"no":1,"name":"李吳穎智","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":1374,"vote_pct":1.22,"rank":3,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}},{"no":3,"name":"王志偉","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":1162,"vote_pct":1.04,"rank":4,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}}],"source_url":"https://vote.cec.gov.tw/2026-local/zh-TW/TC/10014000000000000.html"},{"code":"10016","county":"澎湖縣","type":"縣長","region":"離島","progress_pct":100.0,"total_votes":51688,"winner":"陳振中","winner_party":"中國國民黨","winner_party_short":"國民黨","winner_camp":"blue","margin":5634,"margin_pct":10.9,"close":false,"candidates":[{"no":5,"name":"陳振中","gender":"男","party":"中國國民黨","party_short":"國民黨","camp":"blue","votes":21832,"vote_pct":42.24,"rank":1,"portrait":{"file":"assets/portraits/陳振中.webp","top":-14.42,"kind":"provided"}},{"no":4,"name":"吳淑瑾","gender":"女","party":"民主進步黨","party_short":"民進黨","camp":"green","votes":16198,"vote_pct":31.34,"rank":2,"portrait":{"file":"assets/portraits/吳淑瑾.webp","top":-14.21,"kind":"provided"}},{"no":3,"name":"葉竹林","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":10313,"vote_pct":19.95,"rank":3,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}},{"no":1,"name":"許智富","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":2106,"vote_pct":4.07,"rank":4,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}},{"no":2,"name":"周倪安","gender":"女","party":"台聯黨","party_short":"台聯黨","camp":"other","votes":790,"vote_pct":1.53,"rank":5,"portrait":{"file":"assets/silhouettes/female.webp","top":-12.3,"kind":"silhouette"}},{"no":6,"name":"陳盡川","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":449,"vote_pct":0.87,"rank":6,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}}],"source_url":"https://vote.cec.gov.tw/2026-local/zh-TW/TC/10016000000000000.html"},{"code":"09020","county":"金門縣","type":"縣長","region":"離島","progress_pct":100.0,"total_votes":45277,"winner":"陳玉珍","winner_party":"中國國民黨","winner_party_short":"國民黨","winner_camp":"blue","margin":15497,"margin_pct":34.23,"close":false,"candidates":[{"no":5,"name":"陳玉珍","gender":"女","party":"中國國民黨","party_short":"國民黨","camp":"blue","votes":28750,"vote_pct":63.5,"rank":1,"portrait":{"file":"assets/portraits/陳玉珍.webp","top":-18.03,"kind":"provided"}},{"no":2,"name":"李文良","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":13253,"vote_pct":29.27,"rank":2,"portrait":{"file":"assets/portraits/李文良.webp","top":-12.73,"kind":"provided"}},{"no":1,"name":"張國威","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":1040,"vote_pct":2.3,"rank":3,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}},{"no":6,"name":"梁文韜","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":763,"vote_pct":1.69,"rank":4,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}},{"no":7,"name":"黃世團","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":720,"vote_pct":1.59,"rank":5,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}},{"no":3,"name":"洪和成","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":606,"vote_pct":1.34,"rank":6,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}},{"no":4,"name":"張火木","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":145,"vote_pct":0.32,"rank":7,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}}],"source_url":"https://vote.cec.gov.tw/2026-local/zh-TW/TC/09020000000000000.html"},{"code":"09007","county":"連江縣","type":"縣長","region":"離島","progress_pct":100.0,"total_votes":7705,"winner":"王忠銘","winner_party":"中國國民黨","winner_party_short":"國民黨","winner_camp":"blue","margin":1283,"margin_pct":16.66,"close":false,"candidates":[{"no":1,"name":"王忠銘","gender":"男","party":"中國國民黨","party_short":"國民黨","camp":"blue","votes":4494,"vote_pct":58.33,"rank":1,"portrait":{"file":"assets/portraits/王忠銘.webp","top":-12.09,"kind":"provided"}},{"no":2,"name":"曹爾元","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":3211,"vote_pct":41.67,"rank":2,"portrait":{"file":"assets/portraits/曹爾元.webp","top":-12.09,"kind":"provided"}}],"source_url":"https://vote.cec.gov.tw/2026-local/zh-TW/TC/09007000000000000.html"},{"code":"10017","county":"基隆市","type":"市長","region":"北部","progress_pct":100.0,"total_votes":194905,"winner":"謝國樑","winner_party":"中國國民黨","winner_party_short":"國民黨","winner_camp":"blue","margin":7125,"margin_pct":3.65,"close":false,"candidates":[{"no":3,"name":"謝國樑","gender":"男","party":"中國國民黨","party_short":"國民黨","camp":"blue","votes":99915,"vote_pct":51.26,"rank":1,"portrait":{"file":"assets/portraits/謝國樑.webp","top":-13.36,"kind":"provided"}},{"no":1,"name":"童子瑋","gender":"男","party":"民主進步黨","party_short":"民進黨","camp":"green","votes":92790,"vote_pct":47.61,"rank":2,"portrait":{"file":"assets/portraits/童子瑋.webp","top":-10.82,"kind":"provided"}},{"no":2,"name":"魏造文","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":2200,"vote_pct":1.13,"rank":3,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}}],"source_url":"https://vote.cec.gov.tw/2026-local/zh-TW/TC/10017000000000000.html"},{"code":"10018","county":"新竹市","type":"市長","region":"北部","progress_pct":100.0,"total_votes":224842,"winner":"高虹安","winner_party":"無黨籍及未經政黨推薦","winner_party_short":"無黨籍","winner_camp":"other","margin":39898,"margin_pct":17.74,"close":false,"candidates":[{"no":1,"name":"高虹安","gender":"女","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":129159,"vote_pct":57.44,"rank":1,"portrait":{"file":"assets/portraits/高虹安.webp","top":-5.52,"kind":"provided"}},{"no":3,"name":"莊競程","gender":"男","party":"民主進步黨","party_short":"民進黨","camp":"green","votes":89261,"vote_pct":39.7,"rank":2,"portrait":{"file":"assets/portraits/莊競程.webp","top":-10.18,"kind":"provided"}},{"no":2,"name":"何志勇","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":6422,"vote_pct":2.86,"rank":3,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}}],"source_url":"https://vote.cec.gov.tw/2026-local/zh-TW/TC/10018000000000000.html"},{"code":"10020","county":"嘉義市","type":"市長","region":"南部","progress_pct":100.0,"total_votes":131034,"winner":"王美惠","winner_party":"民主進步黨","winner_party_short":"民進黨","winner_camp":"green","margin":14451,"margin_pct":11.03,"close":false,"candidates":[{"no":4,"name":"王美惠","gender":"女","party":"民主進步黨","party_short":"民進黨","camp":"green","votes":69815,"vote_pct":53.28,"rank":1,"portrait":{"file":"assets/portraits/王美惠.webp","top":-14.42,"kind":"provided"}},{"no":3,"name":"張啓楷","gender":"男","party":"台灣民眾黨","party_short":"民眾黨","camp":"white","votes":55364,"vote_pct":42.25,"rank":2,"portrait":{"file":"assets/portraits/張啓楷.webp","top":-8.48,"kind":"provided"}},{"no":5,"name":"黃宏成台灣阿成世界偉人財神總統","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":3175,"vote_pct":2.42,"rank":3,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}},{"no":2,"name":"陳愷璜","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":2240,"vote_pct":1.71,"rank":4,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}},{"no":1,"name":"王義成","gender":"男","party":"無黨籍及未經政黨推薦","party_short":"無黨籍","camp":"other","votes":440,"vote_pct":0.34,"rank":5,"portrait":{"file":"assets/silhouettes/male.webp","top":-12.09,"kind":"silhouette"}}],"source_url":"https://vote.cec.gov.tw/2026-local/zh-TW/TC/10020000000000000.html"}]}</script>
+  <script type="application/json" id="map-paths">{"viewBox":"0 0 700 920","width":700,"height":920,"source":"內政部國土測繪中心 COUNTY_MOI_1140318（2025-03-18）","derived_via":"plotdb/pdmaptw v2.4.0 GeoJSON","license":"政府資料開放授權條款第 1 版（Open Government Data License, version 1.0）","license_url":"https://data.gov.tw/license","projection":"等距圓柱投影（標準緯線 23.7°N）。本島縣市依真實相對位置；連江、金門、澎湖改於「離島地區」面板以真實相對輪廓縮放顯示。","exclusions":[{"code":"10002","name":"宜蘭縣","centroid":[123.4745,25.743]},{"code":"64000","name":"高雄市","centroid":[116.7237,20.7029]}],"notes":["已省略宜蘭縣釣魚臺與高雄市東沙島，以免地圖範圍被拉得過寬。","連江縣、金門縣、澎湖縣不畫在本島地圖上，改列於離島地區面板。"],"islands":[{"code":"09007","name":"連江縣","path":"M37.55,40.41L39.87,45.03L45.01,45.76L44.34,43.45L52.00,43.24L49.03,48.44L39.81,52.63L35.66,48.75L37.73,46.07L37.55,40.41ZM61.37,19.79L64.34,21.06L64.12,24.67L54.24,28.34L54.42,34.06L52.33,34.11L53.77,28.13L52.67,25.30L57.77,23.77L61.37,19.79ZM59.46,5.43L59.58,5.37L59.62,5.37L58.12,10.51L55.99,8.72L59.46,5.43Z","viewBox":"0 0 100 58"},{"code":"09020","name":"金門縣","path":"M21.67,29.82L27.65,33.17L26.45,39.83L23.77,39.83L19.61,44.32L14.89,46.39L11.20,44.84L12.10,39.52L16.25,31.21L21.67,29.82ZM69.63,5.37L76.19,7.64L76.83,11.06L81.07,12.19L84.57,20.81L85.84,28.26L88.80,30.79L87.76,34.60L82.85,42.25L74.03,45.83L76.05,42.67L74.17,40.14L66.29,36.53L61.36,36.84L52.66,40.54L48.18,46.54L46.88,50.89L43.32,52.63L35.55,49.38L30.25,43.70L34.07,41.90L37.63,35.59L35.19,27.58L32.69,23.87L35.13,18.56L39.86,17.00L46.00,22.48L55.40,24.85L62.07,17.82L61.58,13.13L69.63,5.37Z","viewBox":"0 0 100 58"},{"code":"10016","name":"澎湖縣","path":"M44.91,49.75L45.12,51.49L44.13,51.78L44.17,52.63L43.26,51.87L42.97,50.08L44.91,49.75ZM62.93,46.20L62.55,47.86L62.12,46.42L62.93,46.20ZM52.27,36.97L52.78,37.82L50.93,37.69L52.27,36.97ZM48.97,35.15L50.02,35.56L50.03,37.85L50.50,38.76L48.42,38.58L49.04,37.78L48.97,35.15ZM35.75,33.95L36.58,34.51L35.75,35.08L35.75,33.95ZM52.58,26.94L51.62,27.73L50.30,28.03L51.08,27.24L52.58,26.94ZM63.96,21.54L64.25,22.09L62.78,22.27L62.83,21.66L60.57,21.59L57.51,24.19L57.51,25.96L56.25,25.55L55.13,26.00L55.57,23.98L56.75,24.41L57.29,23.28L56.49,22.28L55.01,22.77L55.10,20.98L53.85,21.58L54.52,20.50L54.15,19.66L55.13,19.57L55.85,18.78L55.74,19.99L56.85,20.88L56.93,19.74L57.56,19.53L57.49,17.85L56.86,17.02L57.40,16.24L56.22,16.23L56.60,14.89L54.87,13.13L54.26,14.05L53.59,13.55L52.41,15.58L50.81,15.99L51.21,18.18L50.39,18.96L50.61,21.29L49.29,20.95L48.67,21.42L46.96,21.54L48.19,20.36L48.92,20.79L49.78,19.33L48.68,18.70L50.01,17.06L49.41,16.67L50.54,13.70L51.28,13.68L50.92,14.63L52.49,14.97L53.56,13.54L53.66,12.62L55.72,11.88L56.79,12.14L57.99,13.95L56.87,14.89L57.50,16.58L58.08,16.65L58.06,18.15L58.96,18.28L58.90,19.94L60.08,18.39L60.23,19.12L60.97,17.50L61.19,18.31L62.26,19.01L62.32,18.18L63.18,19.56L63.42,21.24L63.96,21.54ZM57.99,5.37L58.72,5.92L57.29,7.42L56.74,6.90L57.99,5.37Z","viewBox":"0 0 100 58"}],"regions":[{"code":"10002","name":"宜蘭縣","path":"M571.46,143.87L571.86,146.33L568.18,146.24L565.48,143.71L568.59,142.23L571.46,143.87ZM572.94,108.49L563.44,112.23L558.55,119.56L554.72,120.51L554.03,124.93L548.20,131.16L546.07,132.31L541.18,142.43L538.46,156.01L538.91,168.72L542.59,178.22L542.96,188.06L546.02,198.89L549.50,204.02L553.93,205.60L551.23,207.41L552.52,212.05L550.34,212.87L551.29,223.41L550.09,225.08L543.85,226.97L543.43,232.66L548.12,236.36L543.67,238.41L538.80,242.05L539.10,243.33L534.79,248.49L531.93,255.66L531.05,264.56L527.20,275.02L527.93,279.45L524.53,279.77L521.17,277.56L513.61,276.45L506.79,272.93L504.94,273.79L502.08,270.71L498.65,270.76L494.30,265.30L492.23,268.75L494.82,274.48L491.48,271.73L491.34,274.69L486.13,275.26L488.74,279.94L480.45,278.75L477.76,277.56L474.08,273.67L469.68,272.56L463.34,273.33L452.43,266.81L449.11,262.14L437.95,264.08L434.22,265.95L432.01,260.54L429.72,259.48L425.81,260.31L423.34,258.21L423.35,249.03L420.94,247.13L422.35,243.29L425.29,240.42L426.85,236.68L430.26,235.66L433.50,232.62L434.04,229.59L436.44,229.51L440.60,224.76L439.03,217.83L443.14,213.41L440.97,208.69L443.28,205.60L446.71,205.12L448.65,199.62L452.27,193.32L451.42,191.72L454.18,187.82L458.99,187.66L462.06,187.82L466.46,184.95L472.27,183.96L472.55,181.02L476.92,178.06L481.23,178.38L482.16,175.20L486.32,174.09L484.89,165.40L486.56,162.40L485.58,158.63L493.18,156.54L493.18,153.10L501.30,152.52L508.06,150.96L507.68,149.16L518.32,141.05L520.40,141.95L524.87,140.84L530.47,135.88L529.73,132.47L536.72,128.09L541.30,128.54L546.66,123.20L544.99,120.17L543.34,118.95L544.99,114.31L554.79,113.58L560.93,109.43L567.99,107.18L572.94,108.49Z","label":[502.7,218.15],"layer":"main","callout":null},{"code":"10007","name":"彰化縣","path":"M219.10,307.12L230.30,311.21L235.30,321.92L234.79,324.41L239.91,330.37L246.37,332.45L255.64,333.89L256.26,338.60L258.66,342.46L258.39,352.13L263.25,353.52L263.62,351.43L271.16,356.55L268.22,358.15L261.65,358.24L261.46,361.72L264.47,364.47L263.71,369.55L259.19,372.51L261.33,376.19L259.28,377.92L261.44,379.43L260.17,383.09L260.93,386.07L257.42,394.60L258.44,396.07L257.30,398.66L261.22,402.88L262.11,405.96L264.67,408.17L270.05,406.25L272.38,411.01L262.17,414.94L259.93,413.99L249.59,413.42L241.45,411.08L231.62,411.33L218.02,406.95L213.61,403.63L208.02,404.60L198.87,404.03L196.49,405.43L184.30,406.16L172.09,402.72L167.60,399.27L163.72,394.40L165.25,391.44L170.01,388.69L172.49,385.91L172.14,383.74L175.17,377.92L177.62,376.81L178.64,371.49L184.21,367.05L184.43,363.52L187.08,359.30L190.40,356.60L192.10,350.00L191.67,344.95L197.25,339.46L202.12,337.70L201.09,335.90L205.09,330.07L206.27,324.75L207.51,324.41L209.60,316.76L211.62,313.22L216.15,311.79L219.10,307.12Z","label":[215.93,371.19],"layer":"main","callout":null},{"code":"10008","name":"南投縣","path":"M426.89,302.94L428.45,308.92L422.72,309.99L420.51,312.78L413.55,315.02L414.08,319.78L412.43,325.36L415.84,326.26L420.54,330.37L423.48,330.86L421.26,335.77L422.26,338.36L412.71,346.93L413.46,350.05L407.61,361.72L408.58,366.48L411.63,368.90L410.25,375.98L410.90,383.86L407.68,385.10L409.41,389.93L408.65,392.71L405.76,394.11L402.58,401.08L401.48,408.26L399.88,409.11L399.99,415.18L394.45,418.42L394.88,420.92L401.18,424.62L400.12,425.64L403.02,434.73L402.63,440.24L400.94,442.86L401.77,446.54L399.01,452.61L399.20,455.52L396.54,462.40L392.10,462.40L388.27,467.00L382.44,465.94L382.08,469.13L384.06,470.28L380.74,474.18L381.92,476.71L380.93,481.18L378.19,484.34L374.55,482.70L369.29,482.62L367.97,484.47L362.53,483.44L361.11,488.20L355.63,494.72L360.32,497.91L358.67,500.75L350.06,504.68L350.20,500.54L346.50,497.83L338.94,495.45L336.53,495.99L334.11,496.55L327.19,494.38L320.03,494.38L318.54,496.44L314.42,494.92L308.83,495.53L306.04,492.62L305.00,485.24L301.65,478.97L302.88,473.80L304.45,472.13L305.56,466.01L302.81,462.33L300.38,463.44L294.32,461.92L291.30,459.46L283.39,459.78L280.61,455.02L280.56,455.00L277.34,458.14L272.89,457.91L272.32,459.78L267.14,459.92L264.76,458.43L265.28,455.16L263.30,454.62L261.03,457.49L259.52,453.60L263.71,443.96L264.05,441.34L262.17,435.18L262.03,430.15L263.17,427.56L265.81,428.01L265.84,423.09L262.17,414.94L272.38,411.01L270.05,406.25L264.67,408.17L262.11,405.96L261.22,402.88L257.30,398.66L258.44,396.07L257.42,394.60L260.93,386.07L260.17,383.09L261.44,379.43L259.28,377.92L261.33,376.19L259.19,372.51L263.71,369.55L264.47,364.47L261.46,361.72L261.65,358.24L268.22,358.15L271.16,356.55L277.64,358.81L283.93,357.99L286.88,360.50L292.71,357.83L300.37,346.84L301.70,343.19L306.47,341.88L306.24,336.10L307.70,331.38L310.12,328.27L313.31,330.41L316.58,330.23L318.71,334.38L318.81,337.54L320.90,335.29L321.25,330.41L327.56,332.69L334.45,328.07L340.69,330.23L344.58,329.22L347.22,326.01L349.36,320.89L355.40,319.67L358.70,320.53L367.89,313.39L372.10,309.45L378.20,309.94L381.20,305.61L384.25,305.02L385.79,302.45L389.02,305.88L392.61,303.01L395.26,303.42L397.99,301.46L402.12,303.87L403.63,303.26L405.95,298.25L408.68,297.24L412.09,301.34L422.62,300.51L426.89,302.94Z","label":[346.25,406.47],"layer":"main","callout":null},{"code":"10009","name":"雲林縣","path":"M131.07,481.97L134.55,485.45L131.48,484.95L123.03,493.86L120.38,492.51L117.38,495.94L117.83,498.33L113.04,498.16L112.16,495.08L131.07,481.97ZM135.37,477.50L137.95,480.98L133.44,480.16L135.37,477.50ZM143.08,472.00L139.06,476.39L136.69,475.90L141.27,472.04L143.08,472.00ZM262.17,414.94L265.84,423.09L265.81,428.01L263.17,427.56L262.03,430.15L262.17,435.18L264.05,441.34L263.71,443.96L259.52,453.60L261.03,457.49L263.30,454.62L265.28,455.16L264.76,458.43L267.14,459.92L272.32,459.78L272.89,457.91L277.34,458.14L280.56,455.00L280.61,455.02L283.39,459.78L281.93,461.59L284.63,470.12L280.50,470.48L274.64,468.56L270.64,470.08L269.08,467.98L264.59,469.62L262.89,468.18L264.24,464.46L258.15,465.11L257.17,466.63L247.27,466.80L242.54,464.38L237.43,463.55L233.57,459.94L230.27,453.55L226.47,454.70L216.26,454.75L212.86,457.86L206.46,455.65L202.70,457.16L201.09,460.03L197.99,460.57L196.25,463.85L190.26,464.75L190.16,467.91L187.31,469.62L184.02,469.13L184.88,471.63L180.05,472.20L180.27,475.16L176.94,476.92L175.92,480.21L172.11,476.35L168.77,477.82L169.98,484.25L164.45,487.05L158.15,484.84L154.50,485.65L146.27,482.83L147.29,480.00L144.81,475.45L145.68,469.71L144.19,457.37L144.39,453.67L141.03,456.96L139.01,453.26L141.14,451.50L146.32,438.84L146.52,435.23L150.95,426.25L151.73,421.87L148.83,415.30L160.37,402.59L160.39,398.91L162.31,398.37L163.72,394.40L167.60,399.27L172.09,402.72L184.30,406.16L196.49,405.43L198.87,404.03L208.02,404.60L213.61,403.63L218.02,406.95L231.62,411.33L241.45,411.08L249.59,413.42L259.93,413.99L262.17,414.94Z","label":[204.99,441.45],"layer":"main","callout":null},{"code":"10013","name":"屏東縣","path":"M201.08,781.03L203.03,784.43L196.44,789.69L194.85,788.94L196.68,783.62L201.08,781.03ZM314.74,656.32L314.04,660.46L316.41,663.57L320.93,664.36L323.44,666.53L323.95,673.62L321.49,675.92L322.03,682.28L319.23,688.55L310.99,688.62L307.89,693.83L299.05,695.76L296.49,694.82L297.62,698.14L296.40,702.44L290.54,710.85L288.55,715.48L289.01,718.26L286.90,721.21L287.71,724.37L285.33,730.33L287.88,735.45L288.73,741.35L291.14,746.43L288.25,749.34L288.25,754.80L294.09,757.10L293.74,758.45L297.16,765.25L293.36,768.00L288.68,768.45L289.36,772.67L286.36,778.09L290.96,780.25L292.09,783.24L296.11,783.69L298.81,790.95L294.49,793.17L294.36,795.83L299.51,801.20L299.10,806.12L303.21,804.77L307.70,809.37L313.42,810.59L315.17,813.34L322.17,809.08L322.87,812.23L321.68,815.67L322.20,820.07L320.85,822.15L321.70,827.97L321.30,833.68L322.25,836.14L320.19,838.01L321.27,844.04L323.49,845.10L321.65,849.50L321.63,859.79L323.35,863.40L317.95,869.43L317.38,872.45L310.40,875.68L309.36,882.41L311.09,889.09L314.28,893.28L315.34,897.05L311.58,898.68L310.40,894.26L308.08,893.53L304.07,888.81L295.63,886.60L291.33,882.61L288.63,883.60L286.76,886.81L285.47,892.79L282.82,893.08L278.66,889.02L279.34,877.13L274.70,871.51L272.70,866.06L277.21,857.82L277.50,854.04L276.00,851.10L280.09,848.30L278.29,840.72L275.80,837.11L276.05,833.75L272.53,818.13L269.56,812.39L264.47,807.56L264.92,803.50L262.73,797.63L262.74,794.93L260.33,791.00L255.17,786.12L252.47,781.07L249.34,777.59L240.92,771.68L231.28,766.64L219.56,759.67L211.57,752.18L211.86,744.84L211.19,739.42L213.05,732.95L215.69,728.80L216.88,721.91L214.64,716.70L214.46,701.78L217.78,693.63L218.91,688.22L218.43,675.22L220.85,667.27L221.94,659.53L223.72,657.59L231.62,660.05L236.44,658.90L241.75,660.09L254.09,648.61L263.27,645.54L266.33,646.98L267.00,652.10L270.72,652.71L278.10,646.44L282.02,646.64L289.11,650.84L294.46,658.29L297.95,656.69L304.99,650.54L308.40,650.95L309.88,653.70L312.06,652.60L314.74,656.32Z","label":[274.83,756.41],"layer":"main","callout":null},{"code":"10017","name":"基隆市","path":"M534.82,69.30L534.54,72.98L531.71,75.44L527.68,73.40L526.26,75.37L522.69,75.73L524.61,78.40L524.42,82.55L528.31,86.23L525.18,89.59L517.58,90.49L513.50,86.77L510.45,86.93L500.17,80.20L496.63,70.94L493.41,68.40L498.81,67.04L500.74,65.20L505.32,64.29L512.85,58.97L512.27,61.67L517.67,62.17L521.93,64.18L525.45,62.17L532.41,66.55L535.67,65.98L534.82,69.30Z","label":[517.6,70.88],"layer":"main","callout":{"anchor":[517.6,70.88],"label":[571.6,44.88]}},{"code":"63000","name":"臺北市","path":"M483.31,54.34L483.15,59.26L481.75,61.43L484.75,62.24L486.13,67.41L488.91,71.11L486.55,76.10L490.77,77.58L493.83,82.05L490.91,87.79L492.83,89.88L490.99,91.85L492.98,94.51L498.09,97.02L502.59,96.56L502.16,98.24L494.74,97.58L492.60,99.77L489.26,98.82L486.55,100.38L487.18,110.09L491.09,112.47L487.37,114.19L481.16,112.63L478.03,113.20L476.00,107.51L471.11,106.56L471.65,103.25L468.73,99.59L465.74,98.73L462.01,101.77L459.88,95.30L465.15,90.41L465.33,85.94L463.68,81.89L459.26,78.32L453.69,76.77L454.04,72.71L464.30,59.79L468.31,60.86L468.79,58.27L473.73,55.81L476.64,50.77L479.14,53.03L483.31,54.34Z","label":[477.75,86.24],"layer":"main","callout":null},{"code":"65000","name":"新北市","path":"M512.85,58.97L505.32,64.29L500.74,65.20L498.81,67.04L493.41,68.40L496.63,70.94L500.17,80.20L510.45,86.93L513.50,86.77L517.58,90.49L525.18,89.59L528.31,86.23L524.42,82.55L524.61,78.40L522.69,75.73L526.26,75.37L527.68,73.40L531.71,75.44L534.54,72.98L534.82,69.30L540.26,69.34L539.29,73.07L542.92,71.22L555.41,73.56L563.73,71.18L561.41,74.42L563.68,76.48L560.84,81.19L561.06,84.22L564.89,87.99L564.38,93.97L568.49,98.78L575.72,97.34L580.40,99.14L582.45,101.35L574.97,107.92L572.94,108.49L567.99,107.18L560.93,109.43L554.79,113.58L544.99,114.31L543.34,118.95L544.99,120.17L546.66,123.20L541.30,128.54L536.72,128.09L529.73,132.47L530.47,135.88L524.87,140.84L520.40,141.95L518.32,141.05L507.68,149.16L508.06,150.96L501.30,152.52L493.18,153.10L493.18,156.54L485.58,158.63L486.56,162.40L484.89,165.40L486.32,174.09L482.16,175.20L481.23,178.38L476.92,178.06L472.55,181.02L472.27,183.96L466.46,184.95L462.06,187.82L458.99,187.66L457.66,181.95L452.05,179.53L445.70,164.98L451.05,160.03L452.03,157.64L449.29,156.62L448.83,152.27L443.90,146.20L440.92,144.19L435.11,146.54L425.53,142.97L429.83,141.25L427.45,137.96L429.58,136.58L426.69,131.66L421.56,129.72L422.92,127.35L420.92,125.59L426.13,122.47L421.97,122.59L420.51,119.93L423.92,118.37L423.16,112.68L423.16,109.88L426.80,108.69L433.07,110.09L436.87,107.67L436.49,105.30L441.03,104.10L438.44,100.33L442.49,99.43L438.52,93.04L438.54,90.09L434.96,87.26L429.67,87.50L426.31,84.63L428.58,83.27L422.67,80.45L417.43,79.39L412.74,75.98L412.90,74.02L419.08,71.92L421.51,72.58L429.34,70.49L432.10,68.28L437.85,66.35L438.28,61.13L440.79,63.52L444.67,58.76L441.25,57.29L444.67,55.11L444.86,52.82L449.07,48.35L452.61,39.46L456.02,39.33L458.51,35.65L467.14,30.97L470.38,30.68L472.55,27.32L475.22,29.49L481.83,27.61L486.51,29.58L492.55,34.04L495.12,37.61L495.07,42.65L501.41,50.73L504.25,52.41L509.62,52.08L507.27,55.73L508.86,58.06L512.85,58.97ZM483.31,54.34L479.14,53.03L476.64,50.77L473.73,55.81L468.79,58.27L468.31,60.86L464.30,59.79L454.04,72.71L453.69,76.77L459.26,78.32L463.68,81.89L465.33,85.94L465.15,90.41L459.88,95.30L462.01,101.77L465.74,98.73L468.73,99.59L471.65,103.25L471.11,106.56L476.00,107.51L478.03,113.20L481.16,112.63L487.37,114.19L491.09,112.47L487.18,110.09L486.55,100.38L489.26,98.82L492.60,99.77L494.74,97.58L502.16,98.24L502.59,96.56L498.09,97.02L492.98,94.51L490.99,91.85L492.83,89.88L490.91,87.79L493.83,82.05L490.77,77.58L486.55,76.10L488.91,71.11L486.13,67.41L484.75,62.24L481.75,61.43L483.15,59.26L483.31,54.34Z","label":[451.97,119.52],"layer":"main","callout":null},{"code":"67000","name":"臺南市","path":"M265.25,558.67L265.90,560.43L261.28,567.49L261.17,571.37L253.06,579.20L250.01,584.58L249.96,586.88L245.77,594.26L241.99,598.59L236.30,601.88L230.15,608.81L225.09,612.45L224.25,615.25L220.04,615.20L218.07,621.88L216.43,621.39L209.70,637.59L207.87,638.61L205.63,636.08L201.55,636.44L195.22,644.31L189.91,644.47L188.08,641.65L178.78,640.54L176.16,642.96L173.08,641.27L171.04,642.96L166.71,640.37L166.39,637.84L162.47,639.15L157.54,636.48L153.03,638.77L152.41,629.06L149.27,622.58L143.70,616.35L137.99,611.39L132.48,607.78L125.61,605.07L121.22,598.72L118.76,599.13L120.33,589.90L124.19,583.96L125.94,575.48L130.24,564.87L130.88,555.96L133.98,548.21L134.18,540.63L138.06,536.70L138.09,531.33L139.76,529.07L146.90,534.36L146.89,535.62L152.14,538.17L153.96,541.49L156.27,541.90L156.83,539.16L159.96,541.45L163.87,540.38L168.12,532.30L172.19,531.40L174.66,528.94L174.62,525.75L179.19,526.45L178.59,523.50L180.29,520.70L184.96,520.05L184.97,517.43L190.21,517.38L193.25,513.66L201.43,512.87L207.27,510.95L210.91,512.01L214.88,510.34L223.01,514.23L224.37,516.89L227.17,514.88L229.11,516.86L225.90,518.78L226.52,520.66L230.36,521.69L232.19,525.10L230.11,526.41L237.14,530.05L238.64,532.23L234.57,536.32L235.40,541.33L234.08,546.61L236.86,550.83L233.74,554.90L242.13,560.47L244.57,559.57L247.61,561.17L251.28,554.85L251.99,557.36L254.98,559.07L259.33,557.44L265.25,558.67Z","label":[190.22,581.53],"layer":"main","callout":null},{"code":"68000","name":"桃園市","path":"M412.90,74.02L412.74,75.98L417.43,79.39L422.67,80.45L428.58,83.27L426.31,84.63L429.67,87.50L434.96,87.26L438.54,90.09L438.52,93.04L442.49,99.43L438.44,100.33L441.03,104.10L436.49,105.30L436.87,107.67L433.07,110.09L426.80,108.69L423.16,109.88L423.16,112.68L423.92,118.37L420.51,119.93L421.97,122.59L426.13,122.47L420.92,125.59L422.92,127.35L421.56,129.72L426.69,131.66L429.58,136.58L427.45,137.96L429.83,141.25L425.53,142.97L435.11,146.54L440.92,144.19L443.90,146.20L448.83,152.27L449.29,156.62L452.03,157.64L451.05,160.03L445.70,164.98L452.05,179.53L457.66,181.95L458.99,187.66L454.18,187.82L451.42,191.72L452.27,193.32L448.65,199.62L446.71,205.12L443.28,205.60L440.97,208.69L437.42,210.04L431.63,205.65L430.61,202.13L432.37,198.44L429.05,195.20L429.36,189.21L425.99,189.53L425.94,186.26L421.07,181.47L416.76,182.24L418.60,175.81L416.48,173.06L418.60,166.99L417.16,164.82L411.35,162.72L407.42,159.99L407.57,157.19L404.47,156.08L403.45,153.13L398.42,155.52L396.88,152.27L394.46,153.51L394.13,150.92L387.22,148.30L387.83,147.15L381.63,143.99L384.16,139.20L384.00,138.50L383.00,134.69L378.28,135.39L371.75,133.33L372.06,130.35L367.83,131.45L359.99,128.21L360.00,121.37L355.44,117.87L352.55,119.40L348.17,117.92L344.77,120.79L342.26,119.52L349.06,109.72L348.93,107.38L353.19,98.89L358.67,93.04L366.80,89.71L367.59,88.03L375.79,84.51L384.14,82.26L392.84,77.50L407.38,72.50L412.90,74.02Z","label":[393.37,129.76],"layer":"main","callout":null},{"code":"10020","name":"嘉義市","path":"M217.00,483.53L220.80,488.32L223.07,486.39L225.47,489.17L229.03,490.45L231.38,494.52L228.12,500.25L221.85,498.04L218.32,502.13L215.08,503.61L212.70,498.11L208.56,497.18L204.47,497.75L205.63,495.53L203.35,488.52L207.92,486.48L213.65,485.85L214.07,483.73L217.00,483.53Z","label":[217.56,493.28],"layer":"main","callout":{"anchor":[217.56,493.28],"label":[151.56,509.28]}},{"code":"10010","name":"嘉義縣","path":"M283.39,459.78L291.30,459.46L294.32,461.92L300.38,463.44L302.81,462.33L305.56,466.01L304.45,472.13L302.88,473.80L301.65,478.97L305.00,485.24L306.04,492.62L308.83,495.53L314.42,494.92L318.54,496.44L320.03,494.38L327.19,494.38L334.11,496.55L336.53,495.99L329.68,499.19L326.03,498.77L321.17,501.81L319.95,504.84L311.13,508.85L311.15,510.70L306.80,517.31L305.53,521.04L300.73,522.10L295.55,528.58L289.65,528.21L287.50,533.66L285.63,534.11L283.34,537.92L279.01,537.15L277.20,538.87L276.05,543.34L266.33,540.38L262.60,541.04L262.54,550.11L264.25,553.02L265.25,558.67L259.33,557.44L254.98,559.07L251.99,557.36L251.28,554.85L247.61,561.17L244.57,559.57L242.13,560.47L233.74,554.90L236.86,550.83L234.08,546.61L235.40,541.33L234.57,536.32L238.64,532.23L237.14,530.05L230.11,526.41L232.19,525.10L230.36,521.69L226.52,520.66L225.90,518.78L229.11,516.86L227.17,514.88L224.37,516.89L223.01,514.23L214.88,510.34L210.91,512.01L207.27,510.95L201.43,512.87L193.25,513.66L190.21,517.38L184.97,517.43L184.96,520.05L180.29,520.70L178.59,523.50L179.19,526.45L174.62,525.75L174.66,528.94L172.19,531.40L168.12,532.30L163.87,540.38L159.96,541.45L156.83,539.16L156.27,541.90L153.96,541.49L152.14,538.17L146.89,535.62L146.90,534.36L139.76,529.07L142.08,523.09L142.93,517.68L148.63,517.68L150.43,515.58L149.59,512.17L147.57,514.15L146.43,504.18L147.51,499.51L143.31,500.54L146.52,497.09L146.00,495.49L149.08,489.42L143.39,491.18L140.04,489.14L139.95,484.14L146.27,482.83L154.50,485.65L158.15,484.84L164.45,487.05L169.98,484.25L168.77,477.82L172.11,476.35L175.92,480.21L176.94,476.92L180.27,475.16L180.05,472.20L184.88,471.63L184.02,469.13L187.31,469.62L190.16,467.91L190.26,464.75L196.25,463.85L197.99,460.57L201.09,460.03L202.70,457.16L206.46,455.65L212.86,457.86L216.26,454.75L226.47,454.70L230.27,453.55L233.57,459.94L237.43,463.55L242.54,464.38L247.27,466.80L257.17,466.63L258.15,465.11L264.24,464.46L262.89,468.18L264.59,469.62L269.08,467.98L270.64,470.08L274.64,468.56L280.50,470.48L284.63,470.12L281.93,461.59L283.39,459.78ZM217.00,483.53L214.07,483.73L213.65,485.85L207.92,486.48L203.35,488.52L205.63,495.53L204.47,497.75L208.56,497.18L212.70,498.11L215.08,503.61L218.32,502.13L221.85,498.04L228.12,500.25L231.38,494.52L229.03,490.45L225.47,489.17L223.07,486.39L220.80,488.32L217.00,483.53Z","label":[276.16,500.96],"layer":"main","callout":null},{"code":"64000","name":"高雄市","path":"M350.06,504.68L353.28,507.88L353.14,512.75L346.80,515.96L348.30,517.18L343.64,521.28L343.45,524.31L346.36,524.85L348.92,527.63L350.77,526.48L352.22,529.03L357.92,532.89L357.38,537.02L353.12,540.09L348.96,541.20L343.22,544.40L339.51,544.33L331.94,553.47L329.16,553.59L325.79,557.69L324.54,565.80L325.95,568.43L322.68,571.05L321.87,575.03L317.52,577.40L319.71,579.20L319.52,585.48L320.50,590.44L315.82,600.89L318.66,604.84L318.34,607.08L313.93,608.52L313.83,614.10L307.21,621.18L304.50,626.15L304.72,632.74L307.40,638.70L306.27,640.50L309.10,646.40L313.60,647.30L313.47,651.07L315.88,652.51L314.74,656.32L312.06,652.60L309.88,653.70L308.40,650.95L304.99,650.54L297.95,656.69L294.46,658.29L289.11,650.84L282.02,646.64L278.10,646.44L270.72,652.71L267.00,652.10L266.33,646.98L263.27,645.54L254.09,648.61L241.75,660.09L236.44,658.90L231.62,660.05L223.72,657.59L221.94,659.53L220.85,667.27L218.43,675.22L218.91,688.22L217.78,693.63L214.46,701.78L214.64,716.70L216.88,721.91L215.69,728.80L213.05,732.95L211.19,739.42L211.86,744.84L211.57,752.18L206.27,750.87L199.57,746.40L190.31,738.68L190.21,736.79L185.32,740.37L180.79,734.37L187.51,737.04L184.16,732.61L182.07,732.00L183.07,729.38L174.62,718.55L172.14,714.01L173.81,712.41L170.65,705.55L170.95,702.68L174.08,699.32L173.55,693.43L170.74,685.84L161.88,665.42L158.47,666.00L156.73,663.46L160.64,661.99L156.54,651.81L157.29,650.79L153.03,638.77L157.54,636.48L162.47,639.15L166.39,637.84L166.71,640.37L171.04,642.96L173.08,641.27L176.16,642.96L178.78,640.54L188.08,641.65L189.91,644.47L195.22,644.31L201.55,636.44L205.63,636.08L207.87,638.61L209.70,637.59L216.43,621.39L218.07,621.88L220.04,615.20L224.25,615.25L225.09,612.45L230.15,608.81L236.30,601.88L241.99,598.59L245.77,594.26L249.96,586.88L250.01,584.58L253.06,579.20L261.17,571.37L261.28,567.49L265.90,560.43L265.25,558.67L264.25,553.02L262.54,550.11L262.60,541.04L266.33,540.38L276.05,543.34L277.20,538.87L279.01,537.15L283.34,537.92L285.63,534.11L287.50,533.66L289.65,528.21L295.55,528.58L300.73,522.10L305.53,521.04L306.80,517.31L311.15,510.70L311.13,508.85L319.95,504.84L321.17,501.81L326.03,498.77L329.68,499.19L336.53,495.99L338.94,495.45L346.50,497.83L350.20,500.54L350.06,504.68Z","label":[264.83,613.18],"layer":"main","callout":null},{"code":"10014","name":"臺東縣","path":"M489.88,886.76L488.17,884.35L490.33,883.65L489.88,886.76ZM464.82,850.47L466.84,851.58L479.27,850.56L480.32,856.88L478.65,858.30L479.46,862.05L487.75,867.08L485.51,871.71L479.97,869.91L475.13,865.57L472.47,865.82L466.23,859.45L464.82,850.47ZM461.72,698.71L465.93,698.62L466.31,700.72L463.58,706.83L464.85,709.41L462.39,710.06L460.23,707.28L457.48,706.66L457.89,703.54L455.67,699.00L461.72,698.71ZM462.77,504.84L458.53,514.97L457.18,521.04L457.15,526.00L454.85,536.12L452.61,536.07L447.94,542.39L446.67,548.05L443.73,556.00L444.98,558.30L439.85,562.86L440.08,569.29L442.03,574.62L440.19,581.59L443.44,584.37L439.12,587.12L436.25,591.71L432.42,591.46L428.09,599.63L425.53,611.02L422.21,614.95L420.68,620.98L415.44,628.00L413.08,629.10L409.63,638.74L405.04,645.70L402.72,646.98L401.18,650.86L395.48,651.20L391.53,654.40L390.57,658.29L393.64,667.97L388.89,672.03L387.78,677.92L383.24,680.84L375.49,688.78L365.42,693.50L359.46,699.07L355.75,700.52L351.76,705.80L349.44,713.56L348.68,721.26L342.82,726.75L341.18,730.11L336.91,743.11L333.99,755.00L330.81,763.82L326.52,773.62L325.11,780.21L321.84,786.60L321.16,801.29L322.17,809.08L315.17,813.34L313.42,810.59L307.70,809.37L303.21,804.77L299.10,806.12L299.51,801.20L294.36,795.83L294.49,793.17L298.81,790.95L296.11,783.69L292.09,783.24L290.96,780.25L286.36,778.09L289.36,772.67L288.68,768.45L293.36,768.00L297.16,765.25L293.74,758.45L294.09,757.10L288.25,754.80L288.25,749.34L291.14,746.43L288.73,741.35L287.88,735.45L285.33,730.33L287.71,724.37L286.90,721.21L289.01,718.26L288.55,715.48L290.54,710.85L296.40,702.44L297.62,698.14L296.49,694.82L299.05,695.76L307.89,693.83L310.99,688.62L319.23,688.55L322.03,682.28L321.49,675.92L323.95,673.62L323.44,666.53L320.93,664.36L316.41,663.57L314.04,660.46L314.74,656.32L315.88,652.51L313.47,651.07L313.60,647.30L309.10,646.40L306.27,640.50L307.40,638.70L304.72,632.74L304.50,626.15L307.21,621.18L313.83,614.10L313.93,608.52L318.34,607.08L318.66,604.84L315.82,600.89L320.50,590.44L319.52,585.48L319.71,579.20L317.52,577.40L321.87,575.03L322.68,571.05L325.95,568.43L324.54,565.80L325.79,557.69L329.16,553.59L331.94,553.47L339.51,544.33L343.22,544.40L348.96,541.20L353.12,540.09L355.55,539.19L359.62,541.78L361.11,548.10L364.77,556.29L368.23,556.29L372.01,558.96L376.95,559.12L379.17,564.49L382.82,565.14L387.60,562.36L390.86,563.96L393.15,571.13L395.78,575.23L396.16,579.25L400.69,580.56L402.44,583.22L404.87,582.49L409.11,586.88L408.44,589.54L410.82,590.98L413.13,588.88L420.54,587.89L422.10,585.57L421.59,580.89L423.16,577.20L420.88,573.88L422.26,570.40L425.00,570.60L427.70,560.56L430.15,558.84L429.15,556.86L430.72,551.46L435.07,547.15L434.69,540.43L438.39,533.79L440.12,533.41L442.51,527.59L445.52,525.13L441.25,522.06L440.23,517.54L446.27,507.38L451.05,502.58L457.43,503.37L459.04,505.87L462.77,504.84Z","label":[360.2,656.25],"layer":"main","callout":null},{"code":"10015","name":"花蓮縣","path":"M527.93,279.45L526.85,282.68L522.53,287.15L521.01,292.90L517.20,297.28L514.27,298.23L512.10,302.24L504.40,307.08L501.97,310.48L500.84,316.51L502.17,320.37L502.08,325.72L499.85,329.30L493.88,333.73L490.82,341.02L491.96,347.75L494.25,352.37L498.36,357.88L493.76,367.95L490.77,367.13L488.74,372.26L489.91,377.09L486.70,396.77L481.64,408.58L480.30,415.71L480.69,422.48L475.36,432.72L476.21,437.40L471.01,455.77L469.85,468.61L466.50,474.63L464.49,483.15L465.50,490.41L466.95,491.43L463.63,499.44L462.77,504.84L459.04,505.87L457.43,503.37L451.05,502.58L446.27,507.38L440.23,517.54L441.25,522.06L445.52,525.13L442.51,527.59L440.12,533.41L438.39,533.79L434.69,540.43L435.07,547.15L430.72,551.46L429.15,556.86L430.15,558.84L427.70,560.56L425.00,570.60L422.26,570.40L420.88,573.88L423.16,577.20L421.59,580.89L422.10,585.57L420.54,587.89L413.13,588.88L410.82,590.98L408.44,589.54L409.11,586.88L404.87,582.49L402.44,583.22L400.69,580.56L396.16,579.25L395.78,575.23L393.15,571.13L390.86,563.96L387.60,562.36L382.82,565.14L379.17,564.49L376.95,559.12L372.01,558.96L368.23,556.29L364.77,556.29L361.11,548.10L359.62,541.78L355.55,539.19L353.12,540.09L357.38,537.02L357.92,532.89L352.22,529.03L350.77,526.48L348.92,527.63L346.36,524.85L343.45,524.31L343.64,521.28L348.30,517.18L346.80,515.96L353.14,512.75L353.28,507.88L350.06,504.68L358.67,500.75L360.32,497.91L355.63,494.72L361.11,488.20L362.53,483.44L367.97,484.47L369.29,482.62L374.55,482.70L378.19,484.34L380.93,481.18L381.92,476.71L380.74,474.18L384.06,470.28L382.08,469.13L382.44,465.94L388.27,467.00L392.10,462.40L396.54,462.40L399.20,455.52L399.01,452.61L401.77,446.54L400.94,442.86L402.63,440.24L403.02,434.73L400.12,425.64L401.18,424.62L394.88,420.92L394.45,418.42L399.99,415.18L399.88,409.11L401.48,408.26L402.58,401.08L405.76,394.11L408.65,392.71L409.41,389.93L407.68,385.10L410.90,383.86L410.25,375.98L411.63,368.90L408.58,366.48L407.61,361.72L413.46,350.05L412.71,346.93L422.26,338.36L421.26,335.77L423.48,330.86L420.54,330.37L415.84,326.26L412.43,325.36L414.08,319.78L413.55,315.02L420.51,312.78L422.72,309.99L428.45,308.92L426.89,302.94L429.12,297.89L432.52,295.59L436.76,294.91L435.68,288.59L440.87,284.44L441.44,281.25L445.36,281.46L448.41,277.69L448.59,271.24L452.43,266.81L463.34,273.33L469.68,272.56L474.08,273.67L477.76,277.56L480.45,278.75L488.74,279.94L486.13,275.26L491.34,274.69L491.48,271.73L494.82,274.48L492.23,268.75L494.30,265.30L498.65,270.76L502.08,270.71L504.94,273.79L506.79,272.93L513.61,276.45L521.17,277.56L524.53,279.77L527.93,279.45Z","label":[439.34,425.21],"layer":"main","callout":null},{"code":"10018","name":"新竹市","path":"M331.35,177.73L326.24,176.51L324.44,170.52L322.46,172.40L317.09,171.14L321.58,165.11L321.20,157.44L323.82,148.95L326.75,144.82L326.89,141.86L328.97,141.32L332.53,142.56L336.24,146.70L346.65,149.74L352.51,155.59L351.33,155.68L354.22,164.98L351.25,166.46L349.68,162.81L344.80,160.35L343.77,163.46L339.24,164.57L335.69,169.87L333.73,169.37L331.35,177.73Z","label":[339.45,155.36],"layer":"main","callout":{"anchor":[339.45,155.36],"label":[277.45,135.36]}},{"code":"66000","name":"臺中市","path":"M452.43,266.81L448.59,271.24L448.41,277.69L445.36,281.46L441.44,281.25L440.87,284.44L435.68,288.59L436.76,294.91L432.52,295.59L429.12,297.89L426.89,302.94L422.62,300.51L412.09,301.34L408.68,297.24L405.95,298.25L403.63,303.26L402.12,303.87L397.99,301.46L395.26,303.42L392.61,303.01L389.02,305.88L385.79,302.45L384.25,305.02L381.20,305.61L378.20,309.94L372.10,309.45L367.89,313.39L358.70,320.53L355.40,319.67L349.36,320.89L347.22,326.01L344.58,329.22L340.69,330.23L334.45,328.07L327.56,332.69L321.25,330.41L320.90,335.29L318.81,337.54L318.71,334.38L316.58,330.23L313.31,330.41L310.12,328.27L307.70,331.38L306.24,336.10L306.47,341.88L301.70,343.19L300.37,346.84L292.71,357.83L286.88,360.50L283.93,357.99L277.64,358.81L271.16,356.55L263.62,351.43L263.25,353.52L258.39,352.13L258.66,342.46L256.26,338.60L255.64,333.89L246.37,332.45L239.91,330.37L234.79,324.41L235.30,321.92L230.30,311.21L219.10,307.12L223.72,302.72L227.04,294.82L228.87,292.61L234.84,279.32L238.84,274.28L240.00,274.44L250.34,257.92L257.85,247.42L261.98,250.63L264.16,255.34L267.70,257.22L274.32,266.04L277.86,268.55L283.29,270.10L289.87,276.04L293.65,277.96L300.99,279.29L307.66,285.88L313.17,286.13L317.15,284.64L323.52,285.34L328.27,282.56L327.03,274.19L331.21,272.39L338.63,274.82L344.56,275.79L347.60,275.18L350.71,280.47L354.92,284.16L358.06,284.37L359.56,280.60L365.61,277.19L366.78,278.87L375.26,273.58L379.50,268.09L386.03,267.72L387.11,264.64L391.07,262.48L392.70,258.62L395.78,258.73L397.07,263.00L400.90,261.82L403.58,256.25L404.06,252.02L407.47,250.34L409.60,250.74L418.10,249.43L420.94,247.13L423.35,249.03L423.34,258.21L425.81,260.31L429.72,259.48L432.01,260.54L434.22,265.95L437.95,264.08L449.11,262.14L452.43,266.81Z","label":[327.24,299.21],"layer":"main","callout":null},{"code":"10005","name":"苗栗縣","path":"M331.35,177.73L335.54,179.53L339.88,177.77L340.40,181.22L338.15,185.15L340.31,184.59L341.09,187.70L345.80,192.58L348.92,192.17L348.39,195.20L351.81,195.85L356.62,199.58L358.57,202.66L361.16,200.98L363.83,203.19L365.96,209.14L363.02,215.98L360.13,217.34L365.37,221.67L364.80,224.83L362.18,226.27L363.38,232.59L366.66,231.85L369.53,233.07L375.41,229.55L386.17,231.49L396.91,228.20L398.91,230.54L397.75,232.55L401.48,235.26L403.80,239.88L408.06,243.65L407.47,250.34L404.06,252.02L403.58,256.25L400.90,261.82L397.07,263.00L395.78,258.73L392.70,258.62L391.07,262.48L387.11,264.64L386.03,267.72L379.50,268.09L375.26,273.58L366.78,278.87L365.61,277.19L359.56,280.60L358.06,284.37L354.92,284.16L350.71,280.47L347.60,275.18L344.56,275.79L338.63,274.82L331.21,272.39L327.03,274.19L328.27,282.56L323.52,285.34L317.15,284.64L313.17,286.13L307.66,285.88L300.99,279.29L293.65,277.96L289.87,276.04L283.29,270.10L277.86,268.55L274.32,266.04L267.70,257.22L264.16,255.34L261.98,250.63L257.85,247.42L267.92,236.16L268.75,232.21L272.57,226.68L274.61,219.64L276.48,216.14L279.86,206.30L285.10,201.22L289.27,198.52L289.68,195.94L294.08,190.98L296.92,189.42L305.00,187.95L312.77,180.32L313.98,175.44L317.09,171.14L322.46,172.40L324.44,170.52L326.24,176.51L331.35,177.73Z","label":[328.21,240.29],"layer":"main","callout":null},{"code":"10004","name":"新竹縣","path":"M440.97,208.69L443.14,213.41L439.03,217.83L440.60,224.76L436.44,229.51L434.04,229.59L433.50,232.62L430.26,235.66L426.85,236.68L425.29,240.42L422.35,243.29L420.94,247.13L418.10,249.43L409.60,250.74L407.47,250.34L408.06,243.65L403.80,239.88L401.48,235.26L397.75,232.55L398.91,230.54L396.91,228.20L386.17,231.49L375.41,229.55L369.53,233.07L366.66,231.85L363.38,232.59L362.18,226.27L364.80,224.83L365.37,221.67L360.13,217.34L363.02,215.98L365.96,209.14L363.83,203.19L361.16,200.98L358.57,202.66L356.62,199.58L351.81,195.85L348.39,195.20L348.92,192.17L345.80,192.58L341.09,187.70L340.31,184.59L338.15,185.15L340.40,181.22L339.88,177.77L335.54,179.53L331.35,177.73L333.73,169.37L335.69,169.87L339.24,164.57L343.77,163.46L344.80,160.35L349.68,162.81L351.25,166.46L354.22,164.98L351.33,155.68L352.51,155.59L346.65,149.74L336.24,146.70L332.53,142.56L328.97,141.32L333.03,137.06L339.37,122.47L342.26,119.52L344.77,120.79L348.17,117.92L352.55,119.40L355.44,117.87L360.00,121.37L359.99,128.21L367.83,131.45L372.06,130.35L371.75,133.33L378.28,135.39L383.00,134.69L384.00,138.50L384.16,139.20L381.63,143.99L387.83,147.15L387.22,148.30L394.13,150.92L394.46,153.51L396.88,152.27L398.42,155.52L403.45,153.13L404.47,156.08L407.57,157.19L407.42,159.99L411.35,162.72L417.16,164.82L418.60,166.99L416.48,173.06L418.60,175.81L416.76,182.24L421.07,181.47L425.94,186.26L425.99,189.53L429.36,189.21L429.05,195.20L432.37,198.44L430.61,202.13L431.63,205.65L437.42,210.04L440.97,208.69Z","label":[398.05,180.96],"layer":"main","callout":null}]}</script>
+  <script>
+    const DATA = JSON.parse(document.getElementById("election-data").textContent);
+    const PATHS = JSON.parse(document.getElementById("map-paths").textContent);
+    const PARTY_META = {
+      blue:  { label: "國民黨", color: "#114fff", vote: "#00d8ff", rate: "#ffde43", background: "#0d1525", headerText: "#ffffff" },
+      green: { label: "民進黨", color: "#30ff48", vote: "#30ff48", rate: "#ffde43", background: "#0d2410", headerText: "#06172b" },
+      white: { label: "民眾黨", color: "#6ffdff", vote: "#6ffdff", rate: "#ffde43", background: "#031c1c", headerText: "#06172b" },
+      other: { label: "無黨籍", color: "#454545", vote: "#cdcdcd", rate: "#ffde43", background: "#1e1e1e", headerText: "#ffffff" }
+    };
+    const PARTY_ORDER = ["blue", "green", "white", "other"];
+    const LABEL_INK = { blue: "#f9fbff", green: "#06172b", white: "#06172b", other: "#f9fbff" };
+    const $ = (id) => document.getElementById(id);
+    const byCode = Object.fromEntries(DATA.counties.map((c) => [c.code, c]));
+    let lastFocus = null;
+
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[ch]));
+    }
+    function formatNumber(value) {
+      return Math.round(Number(value) || 0).toLocaleString("zh-TW");
+    }
+    function formatPct(value) {
+      if (value === null || value === undefined || Number.isNaN(Number(value))) return "—";
+      return Number(value).toLocaleString("zh-TW", { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + "%";
+    }
+    function formatTime(iso) {
+      if (!iso) return "時間未提供";
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return iso;
+      const parts = new Intl.DateTimeFormat("zh-TW", {
+        timeZone: "Asia/Taipei",
+        year: "numeric", month: "numeric", day: "numeric",
+        hour: "2-digit", minute: "2-digit", hour12: false
+      }).formatToParts(d);
+      const g = (t) => parts.find((p) => p.type === t)?.value;
+      return `${g("year")}年${g("month")}月${g("day")}日 ${g("hour")}:${g("minute")}（台北時間）`;
+    }
+    function shortName(name) {
+      if (["新竹市", "新竹縣", "嘉義市", "嘉義縣", "基隆市"].includes(name)) return name;
+      return String(name).replace(/[縣市]$/, "");
+    }
+    function svgEl(name, attrs) {
+      const el = document.createElementNS("http://www.w3.org/2000/svg", name);
+      for (const [k, v] of Object.entries(attrs || {})) el.setAttribute(k, v);
+      return el;
+    }
+
+    function scaleLabels() {
+      const svg = $("partyMap");
+      const w = svg.clientWidth || 900;
+      const px = w < 420 ? 11 : w < 700 ? 12 : 13;
+      const vbW = PATHS.width || 700;
+      const user = (px * vbW) / w;
+      svg.style.setProperty("--label-size", `${user}px`);
+      svg.style.setProperty("--label-stroke", `${Math.max(2.2, user * 0.22)}px`);
+    }
+
+    function renderMap() {
+      const svg = $("partyMap");
+      svg.setAttribute("viewBox", PATHS.viewBox);
+      svg.innerHTML = "";
+      const defs = svgEl("defs");
+      const pat = svgEl("pattern", { id: "closeHatch", patternUnits: "userSpaceOnUse", width: "8", height: "8", patternTransform: "rotate(45)" });
+      pat.appendChild(svgEl("line", { x1: "0", y1: "0", x2: "0", y2: "8", stroke: "rgba(7,18,38,0.45)", "stroke-width": "3" }));
+      defs.appendChild(pat);
+      svg.appendChild(defs);
+
+      const gCounties = svgEl("g", { class: "counties" });
+      const gHatch = svgEl("g", { class: "hatches", "aria-hidden": "true" });
+      for (const r of PATHS.regions) {
+        const city = byCode[r.code];
+        if (!city) continue;
+        const meta = PARTY_META[city.winner_camp] || PARTY_META.other;
+        const path = svgEl("path", {
+          id: `county-${r.code}`,
+          class: `county${city.close ? " is-close" : ""}`,
+          d: r.path,
+          fill: meta.color,
+          "data-code": r.code,
+          "data-camp": city.winner_camp,
+          tabindex: "0",
+          role: "button",
+          "aria-label": `${city.county}當選 ${city.winner}（${city.winner_party_short}）${formatNumber(city.candidates[0].votes)}票，得票率 ${formatPct(city.candidates[0].vote_pct)}。開啟詳細票數`
+        });
+        gCounties.appendChild(path);
+        if (city.close) {
+          gHatch.appendChild(svgEl("path", { class: "hatch", d: r.path }));
+        }
+      }
+      svg.appendChild(gCounties);
+      svg.appendChild(gHatch);
+
+      const gLabels = svgEl("g", { class: "labels", "aria-hidden": "true" });
+      for (const r of PATHS.regions) {
+        const city = byCode[r.code];
+        if (!city) continue;
+        const label = shortName(r.name);
+        if (r.callout) {
+          const a = r.callout.anchor, l = r.callout.label;
+          gLabels.appendChild(svgEl("line", { class: "callout-line", x1: a[0], y1: a[1], x2: l[0], y2: l[1] }));
+          const t = svgEl("text", { class: "map-label", x: l[0], y: l[1], "text-anchor": "middle", fill: "#f9fbff" });
+          t.textContent = label;
+          gLabels.appendChild(t);
+        } else {
+          const t = svgEl("text", { class: "map-label", x: r.label[0], y: r.label[1], "text-anchor": "middle", "dominant-baseline": "middle", fill: "#f9fbff" });
+          t.textContent = label;
+          gLabels.appendChild(t);
+        }
+      }
+      svg.appendChild(gLabels);
+      bindMap(svg);
+      scaleLabels();
+    }
+
+    function renderIslands() {
+      const root = $("islandsRows");
+      root.innerHTML = (PATHS.islands || []).map((isl) => {
+        const city = byCode[isl.code];
+        if (!city) return "";
+        const meta = PARTY_META[city.winner_camp] || PARTY_META.other;
+        const label = `${city.county}當選 ${city.winner}（${city.winner_party_short}）${formatNumber(city.candidates[0].votes)}票，得票率 ${formatPct(city.candidates[0].vote_pct)}。開啟詳細票數`;
+        return `<button type="button" class="island-row${city.close ? " is-close" : ""}" id="island-${isl.code}" data-code="${escapeHtml(isl.code)}" aria-label="${escapeHtml(label)}">
+          <svg viewBox="${escapeHtml(isl.viewBox)}" aria-hidden="true"><path class="island-shape" data-code="${escapeHtml(isl.code)}" data-camp="${escapeHtml(city.winner_camp)}" fill="${meta.color}" d="${isl.path}"></path></svg>
+          <span class="island-name">${escapeHtml(isl.name)}</span>
+        </button>`;
+      }).join("");
+      root.querySelectorAll(".island-row").forEach((el) => {
+        const code = el.dataset.code;
+        el.addEventListener("pointerenter", (e) => showTipFor(code, e.clientX, e.clientY));
+        el.addEventListener("pointermove", (e) => showTipFor(code, e.clientX, e.clientY));
+        el.addEventListener("pointerleave", hideTip);
+        el.addEventListener("focus", () => showTipFor(code, null, null, el));
+        el.addEventListener("blur", hideTip);
+        el.addEventListener("click", () => openDialog(code));
+      });
+    }
+
+    function tipContent(city) {
+      const w = city.candidates[0];
+      const meta = PARTY_META[city.winner_camp] || PARTY_META.other;
+      return `<div class="tip-row">
+        <img src="${escapeHtml(w.portrait.file)}" alt="">
+        <div>
+          <div class="tip-county">${escapeHtml(city.county)}</div>
+          <div class="tip-name">${escapeHtml(w.name)}<span class="cand-win">當選</span></div>
+          <div class="tip-party">${escapeHtml(w.party_short)}</div>
+          <div class="tip-votes" style="--tip-vote:${meta.vote}">${escapeHtml(formatNumber(w.votes))}</div>
+          <div class="tip-share">得票率 ${escapeHtml(formatPct(w.vote_pct))}</div>
+          <div class="tip-margin">差距 ${escapeHtml(formatNumber(city.margin))} 票（${escapeHtml(formatPct(city.margin_pct))}）</div>
+        </div>
+      </div>`;
+    }
+
+    function showTipFor(code, clientX, clientY, anchorEl) {
+      const city = byCode[code];
+      if (!city) return;
+      const tip = $("mapTip");
+      tip.innerHTML = tipContent(city);
+      tip.hidden = false;
+      const tw = tip.offsetWidth, th = tip.offsetHeight;
+      let x, y;
+      if (clientX != null) {
+        x = clientX + 14; y = clientY + 14;
+      } else if (anchorEl) {
+        const r = anchorEl.getBoundingClientRect();
+        x = r.right + 8; y = r.top;
+      } else { x = 16; y = 16; }
+      if (x + tw > window.innerWidth - 8) x = Math.max(8, (clientX ?? x) - tw - 14);
+      if (y + th > window.innerHeight - 8) y = Math.max(8, (clientY ?? y) - th - 14);
+      tip.style.left = `${x}px`;
+      tip.style.top = `${y}px`;
+    }
+    function hideTip() { $("mapTip").hidden = true; }
+
+    function bindMap(svg) {
+      svg.querySelectorAll(".county").forEach((el) => {
+        const code = el.dataset.code;
+        el.addEventListener("pointerenter", (e) => showTipFor(code, e.clientX, e.clientY));
+        el.addEventListener("pointermove", (e) => showTipFor(code, e.clientX, e.clientY));
+        el.addEventListener("pointerleave", hideTip);
+        el.addEventListener("focus", () => showTipFor(code, null, null, el));
+        el.addEventListener("blur", hideTip);
+        el.addEventListener("click", () => openDialog(code));
+        el.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDialog(code); }
+        });
+      });
+    }
+
+    function openDialog(code) {
+      const city = byCode[code];
+      if (!city) return;
+      lastFocus = document.activeElement;
+      const winner = city.candidates[0];
+      const runner = city.candidates[1];
+      $("dialogTitle").textContent = `${city.county} ${city.type}選舉`;
+      $("dialogSub").textContent = `當選：${winner.name}（${winner.party_short}） · 有效票 ${formatNumber(city.total_votes)} 票 · 開票完畢`;
+      $("dialogMargin").textContent = runner
+        ? `第一名與第二名差距 ${formatNumber(city.margin)} 票（${formatPct(city.margin_pct)}）。票數來源：中選會。`
+        : "票數來源：中選會。";
+      const topVotes = winner.votes || 1;
+      $("dialogCands").innerHTML = city.candidates.map((c) => {
+        const meta = PARTY_META[c.camp] || PARTY_META.other;
+        const win = c.rank === 1;
+        const width = Math.max(2, (c.votes / topVotes) * 100);
+        return `<li class="cand-row ${win ? "is-winner" : ""}" style="--row-color:${meta.color};--row-vote:${meta.vote};--row-outline:url(#portraitOutline-${c.camp})">
+          <div class="cand-photo" aria-hidden="true"><img src="${escapeHtml(c.portrait.file)}" alt=""></div>
+          <div class="cand-main">
+            <div class="cand-name">${escapeHtml(c.name)}${win ? '<span class="cand-win">當選</span>' : ""}</div>
+            <div class="cand-party">${escapeHtml(c.party_short)}${c.no ? ` · 號次 ${c.no}` : ""}</div>
+          </div>
+          <div class="cand-votes">
+            <div class="n">${escapeHtml(formatNumber(c.votes))}</div>
+            <span class="p">${escapeHtml(formatPct(c.vote_pct))}</span>
+          </div>
+          <div class="bar" aria-hidden="true"><span style="width:${width}%"></span></div>
+        </li>`;
+      }).join("");
+      hideTip();
+      const dlg = $("detailDialog");
+      if (!dlg.open) dlg.showModal();
+      $("dialogClose").focus();
+    }
+    function closeDialog() {
+      const dlg = $("detailDialog");
+      if (dlg.open) dlg.close();
+    }
+
+    function renderChrome() {
+      $("snapshotTime").innerHTML = `<span class="dot"> · </span><span class="snap">資料快照 ${escapeHtml(formatTime(DATA.updated_at))}</span>`;
+      $("tallySeats").innerHTML = PARTY_ORDER.map((id) => {
+        const meta = PARTY_META[id];
+        const n = DATA.tally[meta.label] || 0;
+        return `<div class="seat" style="--seat-color:${meta.color}">
+          <span class="label">${meta.label}</span>
+          <div class="count">${n}<span>席</span></div>
+        </div>`;
+      }).join("");
+      $("seatBlocks").innerHTML = DATA.counties.map((c) => {
+        const color = (PARTY_META[c.winner_camp] || PARTY_META.other).color;
+        return `<span style="--seat-color:${color}" title="${escapeHtml(c.county + " " + c.winner)}"></span>`;
+      }).join("");
+      $("siteFooter").innerHTML = `票數來源：中選會。資料快照 ${escapeHtml(formatTime(DATA.updated_at))}，22 縣市開票率皆為 100%。本頁未顯示已送投票所數。<br>縣市界線來源：內政部國土測繪中心「直轄市、縣市界線」COUNTY_MOI_1140318（2025-03-18），依<a href="https://data.gov.tw/license">政府資料開放授權條款第 1 版</a>提供；經 plotdb/pdmaptw 轉為 GeoJSON 後，由本頁投影為示意地圖。已省略宜蘭縣釣魚臺、高雄市東沙島等遠離本島之屬島。連江縣、金門縣、澎湖縣改列於離島地區面板，不依真實地理位置套疊在本島地圖上。地圖僅供選舉結果示意，不適合作面積量測。`;
+    }
+
+    $("shadeToggle").addEventListener("click", () => {
+      const on = $("shadeToggle").getAttribute("aria-pressed") !== "true";
+      $("shadeToggle").setAttribute("aria-pressed", on ? "true" : "false");
+      $("partyMap").classList.toggle("shade-margin", on);
+    });
+    $("dialogClose").addEventListener("click", closeDialog);
+    $("detailDialog").addEventListener("close", () => {
+      if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+    });
+    $("detailDialog").addEventListener("click", (e) => {
+      if (e.target === $("detailDialog")) closeDialog();
+    });
+    const WESTMOST_X = 112.16;
+    const PANEL_GAP = 12;
+
+    function placeIslandsPanel() {
+      const panel = document.querySelector(".islands-panel");
+      const wrap = document.querySelector(".map-wrap");
+      const stage = document.querySelector(".map-stage");
+      const svg = $("partyMap");
+      if (!panel || !wrap || !stage || !svg) return;
+
+      panel.style.left = "";
+      panel.style.top = "";
+      stage.style.paddingLeft = "";
+      wrap.style.width = "";
+
+      if (window.matchMedia("(max-width: 559px)").matches) return;
+
+      const avail = stage.parentElement.clientWidth;
+      const panelW = panel.offsetWidth;
+      const panelH = panel.offsetHeight;
+      const gap = PANEL_GAP;
+      const oceanRatio = WESTMOST_X / 700;
+      let mapW = Math.min(820, avail);
+      let overflow = Math.max(0, panelW + gap - oceanRatio * mapW);
+      if (mapW + overflow > avail) {
+        mapW = Math.max(280, (avail - panelW - gap) / (1 - oceanRatio));
+        overflow = Math.max(0, panelW + gap - oceanRatio * mapW);
+      }
+      wrap.style.width = `${mapW}px`;
+      stage.style.paddingLeft = overflow ? `${overflow}px` : "";
+
+      const sr = svg.getBoundingClientRect();
+      const st = stage.getBoundingClientRect();
+      const scale = sr.width / 700;
+      const westX = sr.left - st.left + WESTMOST_X * scale;
+      const westY = sr.top - st.top + 495.08 * scale;
+      let left = westX - gap - panelW;
+      let top = westY - panelH * 0.55;
+      const minTop = sr.top - st.top + 8;
+      const maxTop = sr.top - st.top + sr.height - panelH - 8;
+      top = Math.max(minTop, Math.min(maxTop, top));
+      panel.style.left = `${Math.round(left * 10) / 10}px`;
+      panel.style.top = `${Math.round(top * 10) / 10}px`;
+    }
+
+    function onMapResize() {
+      scaleLabels();
+      placeIslandsPanel();
+    }
+
+    window.addEventListener("resize", onMapResize);
+
+    renderChrome();
+    renderMap();
+    renderIslands();
+    placeIslandsPanel();
+    const preview = new URLSearchParams(location.search);
+    const previewCity = preview.get("city") || "10009";
+    if (preview.get("preview") === "modal") {
+      requestAnimationFrame(() => openDialog(previewCity));
+    } else if (preview.get("preview") === "tooltip") {
+      requestAnimationFrame(() => {
+        const el = document.getElementById(`county-${previewCity}`) || document.getElementById(`island-${previewCity}`);
+        if (el) {
+          el.focus();
+          const r = el.getBoundingClientRect();
+          showTipFor(previewCity, r.left + r.width / 2, r.top + r.height / 2, el);
+        }
+      });
+    }
+  </script>
+</body>
+</html>
